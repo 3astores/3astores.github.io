@@ -1298,7 +1298,7 @@ function openPost(p){
   if(p&&can&&['Brief','Changes Requested'].includes(st)) btns.push(['▶ Start design','',()=>saveForm({Status:'In Design'})]);
   if(p&&can&&['Brief','In Design','Changes Requested'].includes(st)) btns.push(['✓ Design done – send for approval','ok',()=>{if(!fid){toast('Upload the design first (⬆ Upload design above)',5000);return}saveForm({Status:'Waiting Approval'})}]);
   if(p&&lead&&st==='Waiting Approval'){btns.push(['Request changes','warn',()=>{const fb=document.querySelector('#mForm [name="Feedback"]');if(!fb.value.trim()){toast('Write the feedback for the designer first');fb.focus();return}saveForm({Status:'Changes Requested'})}]);btns.push(['✓ Approve','ok',()=>saveForm({Status:'Approved'})])}
-  if(p&&lead&&['Approved','Scheduled','Publish Failed'].includes(st)){btns.push([st==='Scheduled'?'Reschedule':'Schedule','',schedulePost]);btns.push(['Publish now','ok',publishNow])}
+  if(p&&lead&&['Approved','Scheduled','Publish Failed'].includes(st)){btns.push([st==='Scheduled'?'Reschedule':'Schedule','',schedulePost]);if(st==='Scheduled')btns.push(['✕ Unschedule','warn',unschedulePost]);btns.push(['Publish now','ok',publishNow])}
   setActions(btns,can&&!(des&&done),'Save',!!(p&&lead));
   const f=document.getElementById('designFile'); if(f) f.onchange=uploadDesign;
 }
@@ -1315,7 +1315,7 @@ async function schedulePost(){
   const j=await api({action:'schedule',id:current.row.ID,time:new Date(v).toISOString()}); if(!j) return;
   closeModal(); toast((current.row.Status==='Scheduled'?'Rescheduled':'Scheduled')+(j.facebook?' – Facebook post is in Meta Business Suite › Planner':' – it will be posted automatically')+(j.note&&!j.facebook?' ('+j.note+')':''),6000); await reload();
 }
-async function publishNow(){
+async function unschedulePost(){ if(!confirm('Remove the schedule for this post? It will be removed from Meta Business Suite Planner and will NOT be posted to Facebook or Instagram. The post goes back to Approved so you can schedule it again later.')) return; const j=await api({action:'unschedule',id:current.row.ID}); if(!j) return; closeModal(); toast('Schedule removed'+(j.note?' ('+j.note+')':' - post is back to Approved'),6000); await reload(); } async function publishNow(){
   if(!confirm('Publish this post to '+current.row.Platform+' now?')) return;
   toast('Publishing… this can take up to a minute');
   const j=await api({action:'publish',id:current.row.ID}); closeModal(); if(j) toast('Published to '+current.row.Platform); await reload();
