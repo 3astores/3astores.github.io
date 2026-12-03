@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3A Marketing Department</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABEBAMAAADD1i77AAAAMFBMVEX///////39/v7v+PvP3uNXyPEPsu4Cr+4Br+4Bru4Aru8Aru4TquYAq+1laWoEBATIgn2oAAAEO0lEQVR42n2UT2gcVRzHP+9lWiTUnW0qFms6fZ2KPZRumyZ6aNM4pqsHDx2oJ0FCsaDgRVMQBC+CILQXxUMPHjRIIRcRxepBK8QlVC9qtUJRYniZHQMJNjOabSmyvp+H2d3sJqu/w/D+fN/vfef7+/6eoh36aQBk+m2Qj1x7WXX29S8AvDn4Mtw93AF4nQzq7xmA6Qvvwr7K9S0AN0YVaKo8iKiVjW1nbgPM7ssAurbyLLBzg1pnVC7myz4wHiZbAPWSKQb+B+CeY/NfaH1jBsAb33shiJr7nrKbSYbbnwdwCyoP8GYNthfg3AtFxndkZQLYuSXDwgIADzPrBynBst2iZMHxUEXffCOlubfiNgu1CGDKBMuXSlHXQbpD14fN8HQOOqmYfgD0lEHlBn3N9M3g9oN35e44MGT7AczBy9AQYPy87ntFGdzx7LLFqb5X1He4xcXg+8SCqmw2DKDVS3X+EckDvNmWJXoAbkCuwh+sTHTK3xbkQDFVZWBNJbUU++37bgMwcK6HylqX2Koww80esp//WoqawaEukqo5063G419U8GqRtW1AcH9S7QI09aqB5XKXDgdr3Td4s6UNsTXQdtdG+MDxQmxVGLYnA+nyYMU0g8OuzUER9gDCBy5Yo5cq11sAN/bW5ivyAD1fNraV4dZ3GzpKDrB+MW052wP4rTj3aAisfgWwDRi/80lHSQPgTp41cC4BSF6ZpGDpbThal68aN1FzACadi1CB7S631i+mNKU16/Rflx8UkH7Y6peOJTaq6EYSSG4Vdk9+CMDsst0As7sG5K2ZAHumdY9py9B8xtpWs1+aa9Whu+tA2k9P0O4/j3Yd6lMpWtodR15Bz5vreLBYrGwH5m8sdip6MYUhi4ceKRgMzhsYONViqRRwYnjGKa1vpGiH278EzEWtBMm1e46aZnDYaRTkDtFfA7T32TP9V9F/OhipUQaF6bWEysGbLRvNwYQ+oZdWpoAy2tI39De+g2BXor3Xov4QX8HwedS2n2b6A5qre2DqpDdSPMFb4+6rrwMV9aTpv4/8eBS2/6z25/8BUFm51WP/H4rQWUJnQRsWQ2BRG2dDKD7o9jNOSKGmNsVSsa7MfTvmwqEd1sLpO1erwEK6emZurEyzNglCSdwxk62HhBMiiYjIaCbuWCziRkWkQewye0AaISZLY7eWubWKq2Y2dmtiZW2tThbF1nNOY7LIc/jrxBa/EVtiKwDVsSwqNbLImMxVCY80wmxytOTi+mhmJa1OQiyTsc2s0SWReug3yCbDh1wsIqMiYr3w9/w93/9zCMJHvnzQ3gvAIEi+0+cJHNlRf11EGnpAGBDjN4gtpUZsyawAmk8jJWNHBtmXpyckAZ0Ho0sOfewsVKuniEVON/SARGEs0gj9hvZEJIqtiRMRaXhXsjtzmXExfJZxxknmgsc+vj03cZZMZXD7X+h6vzifLAzpAAAAAElFTkSuQmCC">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef7fc; --surface:#ffffff; --surface-2:#f5fafd; --line:#dfe9f1; --logo:#00AEEE; --logo-d:#0077b6;
+  --text:#191919; --text-2:#5f6672; --brand:#0085c7; --brand-2:#0077b6;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --good:#1a7f37; --good-bg:#e6f4ea; --warn:#9a6700; --warn-bg:#fff4d6; --bad:#c62828; --bad-bg:#fdecea; --info-bg:#e8f1fc;
+  --radius:16px; --shadow:0 1px 2px rgba(0,60,100,.04),0 4px 14px rgba(0,90,140,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+/* ---------- layout: logo-blue sidebar ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.live{background:#d7f5e3;color:#0d5c2b;border:1px solid #b6e8c8}.badge.demo{background:#fff1c7;color:#7a5200}.badge.wait{background:#eef1f5;color:#5f6672;border:1px solid #dfe3ea}
+#side{position:fixed;inset:0 auto 0 0;width:256px;background:linear-gradient(180deg,#00AEEE 0%,#0096d6 30%,#0072b5 75%,#0a5d98 100%);color:#fff;display:flex;flex-direction:column;gap:14px;padding:18px 14px;overflow-y:auto;z-index:30;box-shadow:4px 0 24px rgba(0,80,130,.18)}
+.brandbox{text-align:center;padding:4px 0 6px}
+.logocard{width:128px;margin:0 auto 12px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 10px 28px rgba(0,50,90,.28),0 0 0 6px rgba(255,255,255,.18);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both, glow 3.5s ease-in-out 1s infinite;transition:transform .25s}
+.logocard:hover{transform:translateY(-3px) scale(1.06) rotate(-2deg)}
+.logocard img{width:100%;display:block}
+@keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes glow{0%,100%{box-shadow:0 10px 28px rgba(0,50,90,.28),0 0 0 6px rgba(255,255,255,.18)}50%{box-shadow:0 14px 34px rgba(0,50,90,.32),0 0 0 11px rgba(255,255,255,.10)}}
+.apptitle{font-size:16px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,40,80,.35)}
+.appsub{font-size:12px;opacity:.92;margin-top:2px}
+.projbox{background:rgba(0,40,80,.22);border-radius:14px;padding:10px 12px}
+.projbox:has(select.hidden){display:none}
+.projbox label{display:block;font-size:10.5px;letter-spacing:.08em;font-weight:700;opacity:.9;margin-bottom:6px}
+.projsel{width:100%;background:#fff;color:#0b3550;border:0;font-weight:700;border-radius:10px;padding:9px 10px}
+#nav{display:flex;flex-direction:column;gap:3px}
+#nav button{display:flex;align-items:center;gap:12px;border:0;background:none;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:11px 14px;border-radius:12px;cursor:pointer;text-align:left;text-shadow:0 1px 2px rgba(0,40,80,.3);transition:background .15s,transform .15s}
+#nav button .ic{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.18);font-size:14px;text-shadow:none}
+#nav button:hover{background:rgba(255,255,255,.14);transform:translateX(3px)}
+#nav button.active{background:#fff;color:#0b4f7c;text-shadow:none;box-shadow:0 6px 16px rgba(0,40,80,.22)}
+#nav button.active .ic{background:#e2f5fd}
+.navlbl{font-size:10.5px;letter-spacing:.08em;font-weight:700;opacity:.85;padding:0 6px;margin-top:2px}
+.sidefoot{margin-top:auto;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.shell{margin-left:256px;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(238,247,252,.88);backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 28px;border-bottom:1px solid var(--line)}
+.topbar h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#0b3550}
+.topbar .sub{font-size:12.5px;color:var(--text-2);margin-top:2px}
+.topbar .right{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--text-2)}
+@media(max-width:900px){#side{position:relative;width:auto;inset:auto;padding:12px}.brandbox{display:flex;align-items:center;gap:12px;text-align:left;padding:0}.logocard{width:64px;padding:6px 8px;border-radius:14px;margin:0}.appsub,.navlbl{display:none}#side{gap:10px}#nav{flex-direction:row;overflow-x:auto}#nav button{white-space:nowrap}.shell{margin-left:0}.topbar{position:relative;padding:12px 16px}.sidefoot{margin-top:0}#bellPanel{left:12px!important;right:12px;width:auto!important}}
+main{max-width:1360px;margin:0 auto;padding:22px 28px}
+section.page{display:none}section.page.active{display:block}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar h2{margin:0 auto 0 0;font-size:20px}
+select,input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--text)}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:linear-gradient(180deg,#0096d6,#0077b6);border-color:#0077b6;color:#fff;box-shadow:0 4px 12px rgba(0,119,182,.25)}.btn.primary:hover{background:var(--brand-2)}
+.btn.sm{padding:4px 10px;font-size:12px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;transition:box-shadow .2s,transform .2s}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,90,140,.12)}
+.kpi{position:relative;overflow:hidden}.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#00AEEE,#0077b6)}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:700}
+.card h3 small{font-weight:500;color:var(--text-2);margin-left:6px}
+.kpi .label{color:var(--text-2);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.kpi .value{color:#0b3550;font-size:27px;font-weight:700;margin:6px 0 4px;letter-spacing:-.02em}
+.kpi .note{font-size:12px;color:var(--text-2)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+.two{grid-template-columns:2fr 1fr}.half{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.two,.half,.three{grid-template-columns:1fr}nav{top:0;position:relative}header{position:relative}}
+.chart{position:relative;height:280px}
+.chart.tall{height:320px}
+.progress{height:10px;background:#eceff4;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress > div{height:100%;background:var(--s1);border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:#3f5b70;font-weight:700;font-size:12px;padding:9px 8px;border-bottom:1px solid var(--line);background:#eaf6fc;position:sticky;top:0}
+td:first-child{white-space:nowrap}
+td{padding:8px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-info{background:var(--info-bg);color:#1d5fae}.p-neutral{background:#eef0f3;color:#4a5160}
+.insights{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.insights li{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);line-height:1.45}
+.insights .ic{flex:0 0 26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px}
+.ic.good{background:var(--good-bg)}.ic.warn{background:var(--warn-bg)}.ic.bad{background:var(--bad-bg)}.ic.info{background:var(--info-bg)}
+.itin{display:grid;gap:8px}
+.itin .row{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px}
+.itin .time{font-weight:700;min-width:48px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);flex-wrap:wrap;margin-bottom:8px}
+.kanban{display:flex;gap:12px;overflow-x:auto;align-items:flex-start}
+.kanban .col{flex:var(--w,1) 1 150px;min-width:150px}
+.col{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:120px}
+.col h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;color:var(--text-2);display:flex;justify-content:space-between}
+.task{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;font-size:12px;cursor:pointer}
+.task:hover{border-color:var(--s1)}
+.task b{display:block;font-size:13px;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;flex-direction:column;align-items:center;min-width:44px;padding:5px 6px;border:1px solid var(--line);border-top:3px solid var(--c,#8a919e);border-radius:8px;background:#fff;cursor:pointer;line-height:1.15;transition:transform .12s,box-shadow .12s}
+.chip:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.chip .dw{font-size:10px;color:var(--text-2);text-transform:uppercase}
+.chip .dn{font-size:15px;font-weight:700}
+.chip .mo{font-size:10px;color:var(--text-2)}
+.chip.bad{border-color:var(--bad)}
+.chip.today{outline:2px solid var(--accent,#257de0)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-size:11px;font-weight:700;color:var(--text-2);text-align:center;padding:4px}
+.cal .day{min-height:86px;border:1px solid var(--line);border-radius:8px;padding:5px;background:#fff;font-size:11px}
+.cal .day.out{background:transparent;border-style:dashed;opacity:.5}
+.cal .day.today{outline:2px solid var(--brand)}
+.cal .num{font-weight:700;font-size:12px;margin-bottom:3px}
+.cal .ev{border-left:3px solid;padding:2px 4px;margin-bottom:3px;background:var(--surface-2);border-radius:3px;cursor:pointer;line-height:1.3}
+.feed{list-style:none;padding:0;margin:0;max-height:360px;overflow:auto}
+.feed li{padding:9px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
+.feed .t{color:var(--text-2);font-size:11px}
+.muted{color:var(--text-2)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:1100;padding:16px}
+.modal{background:#fff;border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.modal h3{margin:0 0 14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-2)}
+.form label.full{grid-column:1/-1}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:1200;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 12px;font:inherit;cursor:pointer;color:var(--text-2);font-weight:600}
+.seg button.on{background:var(--brand);color:#fff}
+.empty{padding:20px;text-align:center;color:var(--text-2)}
+footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px}
+.hidden{display:none!important}
+#login{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#3cc8f5 0,transparent 45%),linear-gradient(135deg,#00AEEE,#0077b6 70%,#0a5d98);display:none;align-items:center;justify-content:center;z-index:1300;padding:16px}
+#login .box{background:#fff;border-radius:22px;padding:30px;animation:rise .6s ease both;width:100%;max-width:380px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#login .logocard{width:150px;margin:-4px auto 8px;box-shadow:0 10px 30px rgba(0,119,182,.25),0 0 0 8px #e6f6fd}
+#login h2,#login p{text-align:center}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#login h2{margin:14px 0 4px;font-size:20px}
+#login p{margin:0 0 16px;color:var(--text-2);font-size:13px;line-height:1.45}
+#login label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:12px}
+#login .err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:8px}
+#login .btn{width:100%;padding:11px}
+.userchip{display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.userchip .who{display:flex;align-items:center;gap:10px}.userchip .av{width:34px;height:34px;border-radius:50%;background:#fff;color:#0077b6;display:grid;place-items:center;font-weight:800}
+.userchip .acts{display:flex;gap:6px}.userchip .acts .btn{flex:1;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}.userchip .acts .btn:hover{background:rgba(255,255,255,.28)}
+.userchip .role{opacity:.85;text-transform:capitalize}
+.modal .actions .btn.ok{background:var(--good);border-color:var(--good);color:#fff}
+.modal .actions .btn.warn{background:#fff4d6;border-color:#f2c94c;color:#7a5200}
+.form input:disabled,.form select:disabled,.form textarea:disabled{background:#f4f6f9;color:#4a5160}
+.modal.wide{max-width:900px}
+.bell{display:flex;align-items:center;gap:10px;width:100%;background:rgba(0,40,80,.22);border:0;color:#fff;border-radius:12px;padding:11px 14px;cursor:pointer;font:inherit;font-weight:700;font-size:14px}.bell:hover{background:rgba(0,40,80,.32)}
+.bell b{margin-left:auto;background:#ec4647;color:#fff;font-size:11px;border-radius:999px;padding:2px 7px;min-width:20px;animation:pop .5s both}
+#bellPanel{position:fixed;top:150px;left:270px;width:360px;max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);z-index:40;color:var(--text)}
+#bellPanel .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);font-weight:700}
+#bellPanel .it{padding:10px 14px;border-bottom:1px solid #f0f2f5;cursor:pointer;font-size:13px}
+#bellPanel .it.unread{background:#eef5fd}
+#bellPanel .it small{display:block;color:var(--text-2);margin-top:3px}
+.navbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:auto;background:#e8483c;color:#fff;border-radius:9px;font-size:11px;font-weight:700}
+.msgwrap{display:flex;gap:14px;height:calc(100vh - 170px);min-height:420px}
+.msgside{width:270px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-y:auto}
+.msgmain{flex:1;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.thread{padding:11px 14px;border-bottom:1px solid #f0f2f5;cursor:pointer}
+.thread:hover{background:#f6f8fb}
+.thread.on{background:#eef5fd}
+.thread.unread .th-top b{font-weight:800}
+.th-top{display:flex;align-items:center;gap:8px;font-size:14px}
+.th-badge{margin-left:auto;background:#e8483c;color:#fff;border-radius:9px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;padding:0 5px}
+.th-snip{color:var(--text-2);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msghead{padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
+.msghead small{color:var(--text-2);font-weight:500;text-transform:capitalize}
+.msghead select{margin-left:6px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.msgbody{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#f7f9fc}
+.bubble{max-width:72%}
+.bubble.me{align-self:flex-end;text-align:right}
+.bubble.them{align-self:flex-start}
+.bubble .bt{display:inline-block;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word;text-align:left}
+.bubble.me .bt{background:linear-gradient(180deg,#0096d6,#0077b6);color:#fff;border-bottom-right-radius:4px}
+.bubble.them .bt{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble .bm{font-size:11px;color:var(--text-2);margin-top:3px}
+.msgcompose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.msgcompose textarea{flex:1;resize:none;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;max-height:120px}
+@media(max-width:720px){.msgwrap{flex-direction:column;height:auto}.msgside{width:auto;max-height:200px}.msgmain{min-height:400px}}
+.projsel option{color:#191919}
+.pv{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.pv .img{width:280px;min-height:180px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;background:var(--surface-2);overflow:hidden}
+.pv .img img{width:100%;display:block}
+.pv .meta{flex:1;min-width:220px;display:grid;gap:8px;font-size:13px}
+.thumb{width:100%;height:90px;object-fit:cover;border-radius:6px;margin:4px 0;background:#eef0f3;display:block}
+.cal .ev img{width:100%;height:46px;object-fit:cover;border-radius:3px;margin-top:2px}
+.chks{display:flex;flex-wrap:wrap;gap:8px 16px;grid-column:1/-1}
+.chks label{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:600!important;color:var(--text)!important;font-size:14px!important;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff;user-select:none}
+.chks label:has(input:checked){background:var(--info-bg);border-color:var(--s1);color:#1d5fae!important}
+.chks input{width:18px;height:18px;margin:0;padding:0;cursor:pointer;accent-color:var(--brand)}
+.conn{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+.conn .pj{min-width:130px;font-weight:700;font-size:15px}
+.conn .st{flex:1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:240px}
+.conn .acc{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:600;font-size:13px}
+.conn .acc img,.conn .acc .ph{width:26px;height:26px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.conn.on{border-color:#b6e8c8;background:#effaf3}
+.btn.fb{background:#1877F2;border-color:#1877F2;color:#fff;box-shadow:0 4px 12px rgba(24,119,242,.28)}.btn.fb:hover{background:#166fe0}
+.btn.fbbig{font-size:15px;padding:13px 20px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px}
+.form .pgpick,.pgpick{flex-direction:row!important;text-align:left;color:var(--text);font-size:14px;font-weight:400;display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.pgpick:has(input:checked){border-color:#1877F2;background:#f0f6ff}
+.pgpick img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.ig-g{background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)}.fb-g{background:#1877F2}
+.dr{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-2)}
+#vMap{height:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#cfe9f5}
+#vPickMap{height:230px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#cfe9f5}
+.vpin{background:none;border:0}
+.vpin .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center}
+.vpin .pin span{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800}
+.leaflet-tooltip.vtip{border-radius:10px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.18);border:0;font:13px Inter,system-ui,sans-serif;line-height:1.45}
+.vres{border:1px solid var(--line);border-radius:12px;max-height:220px;overflow:auto;background:#fff}
+.vres div{padding:9px 12px;border-bottom:1px solid #f0f2f5;cursor:pointer;font-size:13px}.vres div:hover{background:#eef7fc}
+.vres small{display:block;color:var(--text-2)}
+.vsec{grid-column:1/-1;font-weight:700;font-size:13px;color:#0b4f7c;margin:6px 0 -4px;border-top:1px solid var(--line);padding-top:10px}
+.steps{margin:0;padding-left:18px;line-height:1.7;font-size:13px}
+.sect{margin:24px 0 10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.sect small{font-weight:500;color:var(--text-2);font-size:12px}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.grid.four{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid.four{grid-template-columns:1fr}}
+.blist .r{display:grid;grid-template-columns:minmax(100px,1.6fr) 1fr auto;gap:10px;align-items:center;font-size:13px;margin-bottom:10px}
+.blist .r .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.blist .bar{height:10px;background:#eceff4;border-radius:99px;overflow:hidden}
+.blist .bar>div{height:100%;border-radius:99px;background:var(--s1)}
+.blist .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.blist .v small{display:block;color:var(--text-2);font-size:11px}
+.kpi .big-note{font-size:13px;margin-top:4px}
+.att li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f0f2f5;font-size:13px}
+.att ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.att li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;grid-column:1/-1}
+.hint{grid-column:1/-1;font-size:12px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<aside id="side">
+  <div class="brandbox">
+    <div class="logocard"><img src="data:image/png;base64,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" alt="3A Store"></div>
+    <div class="apptitle" id="appTitle">3A Marketing Department</div>
+    <div class="appsub">Team progress &amp; performance</div>
+  </div>
+  <div class="projbox"><label>PROJECT</label><select id="projSel" class="projsel hidden" title="Project"></select></div>
+  <button class="bell hidden" id="bellBtn" title="Notifications">🔔 Notifications<b id="bellCount" class="hidden"></b></button>
+  <div class="navlbl">MENU</div>
+  <nav id="nav">
+    <button data-page="overview" class="active"><span class="ic">📊</span><span class="t">Overview</span></button>
+    <button data-page="visits"><span class="ic">🚗</span><span class="t">Sales Rep · Visits</span></button>
+    <button data-page="design"><span class="ic">🎨</span><span class="t">Social Media</span></button>
+    <button data-page="sales"><span class="ic">💰</span><span class="t">Sales Performance</span></button>
+    <button data-page="promos"><span class="ic">📣</span><span class="t">Promotions</span></button>
+    <button data-page="messages"><span class="ic">💬</span><span class="t">Messages</span><span class="navbadge hidden" id="msgNav"></span></button>
+    <button data-page="admin" class="hidden"><span class="ic">⚙️</span><span class="t">Admin</span></button>
+  </nav>
+  <div class="sidefoot">
+    <div class="userchip hidden" id="userChip">
+      <div class="who"><div class="av" id="uAv">A</div><div><b id="uName"></b><br><span class="role" id="uRole"></span></div></div>
+      <div class="acts"><button class="btn sm" onclick="openPw()">🔑 Password</button><button class="btn sm" onclick="logout()">Log out</button></div>
+    </div>
+  </div>
+</aside>
+<div class="shell">
+<div class="topbar">
+  <div><h1 id="pageTitle">Overview</h1><div class="sub" id="pageSub">Everything at a glance</div></div>
+  <div class="right">
+    <span id="modeBadge" class="badge wait">Connecting…</span>
+    <span id="lastUpdated"></span>
+    <button class="btn sm" onclick="delete SALES[PROJECT];reload()">↻ Refresh</button>
+  </div>
+</div>
+<main>
+
+<!-- OVERVIEW -->
+<section class="page active" id="page-overview">
+  <div class="toolbar"><h2>Team overview</h2><span class="muted" id="ovMonth"></span></div>
+  <div class="grid kpis" id="ovKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>Key insights this month</h3><ul class="insights" id="ovInsights"></ul></div>
+    <div class="card"><h3>Latest team updates</h3><ul class="feed" id="ovFeed"></ul></div>
+  </div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h3>Today's visit itinerary <small id="ovToday"></small></h3><div class="itin" id="ovItin"></div></div>
+    <div class="card"><h3>Social media posting progress <small id="ovDesignMonth"></small></h3><div id="ovDesign"></div></div>
+  </div>
+</section>
+
+<!-- VISITS -->
+<section class="page" id="page-visits">
+  <div id="vOldBanner" class="hint hidden" style="margin:0 0 12px;display:flex;align-items:center;gap:10px"></div>
+  <div class="toolbar">
+    <h2>Customer visits</h2>
+    <div class="seg" id="vRange"><button data-v="today">Today</button><button data-v="week">This week</button><button data-v="month" class="on">This month</button><button data-v="last">Last month</button><button data-v="all">All</button></div>
+    <label class="dr">From<input type="date" id="vFrom"></label><label class="dr">To<input type="date" id="vTo"></label>
+  </div>
+  <div class="toolbar" style="margin-top:-6px">
+    <select id="vRep"></select>
+    <select id="vIslandF"><option value="">All islands</option></select>
+    <select id="vCat"><option value="">Retail &amp; wholesale</option><option value="Retail">Retail</option><option value="Wholesale">Wholesale</option></select>
+    <select id="vType"><option value="">All customers</option><option value="New Client">New customers</option><option value="Existing Customer">Existing customers</option></select>
+    <select id="vOrd"><option value="">Orders: all</option><option value="Yes">Ordered</option><option value="No">No order</option></select>
+    <span style="margin-left:auto"></span>
+    <select id="vUpload" class="hidden" title="Choose which Excel upload to show" onchange="pickUpload(this.value)"></select>
+    <button class="btn hidden" id="vDelUpload" style="color:var(--bad)" onclick="deleteUpload()" title="Delete the whole Excel upload shown in the list">🗑 Delete upload</button>
+    <button class="btn" data-write="Sales Visits" id="vImportBtn" onclick="document.getElementById('vXlsx').click()">⬆ Import Excel</button>
+    <input type="file" id="vXlsx" accept=".xlsx,.xls" hidden onchange="importXlsx(this.files[0]);this.value=''">
+    <button class="btn primary" data-write="Sales Visits" onclick="openVisit()">+ Add visit</button>
+  </div>
+  <div class="grid kpis" id="vKpis"></div>
+  <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">🗺️ Visits map <small id="vMapNote" style="font-weight:500"></small></h3>
+    <div class="legend" style="margin-bottom:10px"><span><i class="dot" style="background:#f47230"></i>New customer</span><span><i class="dot" style="background:#0085c7"></i>Existing customer</span><span>★ ordered on that visit</span><span class="muted">Point at a pin to see the details · click to open</span></div>
+    <div id="vMap"></div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>New customers per month <small>shops visited for the first time</small></h3>
+      <div class="legend"><span><i class="dot" style="background:#00b894"></i>Ordered on first visit</span><span><i class="dot" style="background:#f9b27c"></i>No order yet</span></div>
+      <div class="chart"><canvas id="vNewChart"></canvas></div></div>
+    <div class="card"><h3>Visit insights</h3><ul class="insights" id="vInsights"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">Visit log <small class="muted" id="vLogNote"></small></h3><div class="tablewrap" id="vTable"></div></div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section class="page" id="page-design">
+  <div class="toolbar">
+    <h2>Social media posts</h2>
+    <select id="dMonth"></select>
+    <select id="dPlatform"><option value="">All platforms</option><option>Facebook</option><option>Instagram</option></select>
+    <button class="btn" data-write="__lead" onclick="downloadBriefTemplate()">Calendar template</button>
+    <label class="btn" data-write="__lead" style="display:inline-block">⬆ Import content calendar<input type="file" id="briefInput" accept=".xlsx,.xls,.csv" hidden></label>
+    <select id="dUpload" class="hidden" title="Uploaded content calendars"></select>
+    <button class="btn hidden" id="dDelUpload" data-write="__lead" style="color:var(--bad)" onclick="deletePostUpload()">🗑 Delete this Excel</button>
+    <button class="btn primary" data-write="Social Posts" onclick="openPost()">+ New post</button>
+  </div>
+  <div class="grid kpis" id="dKpis"></div>
+  <div class="card" style="margin-bottom:16px"><h3>Content calendar <small>click a post to open it</small></h3>
+    <div class="legend" id="dLegend"></div>
+    <div class="cal" id="dCal"></div></div>
+  <div class="card hidden" id="dSheetCard" style="margin-bottom:16px"><h3 id="dSheetTitle">Uploaded calendar</h3><div style="overflow:auto;max-height:520px"><table id="dSheet"></table></div></div>
+  <div class="card" style="margin-bottom:16px"><h3>Workflow <small>Brief → Design → Waiting approval → Approved → Scheduled → Published</small></h3><div class="kanban" id="dKanban"></div></div>
+  <div class="grid half">
+    <div class="card"><h3>Reach of published posts</h3><div class="chart"><canvas id="dChart"></canvas></div></div>
+    <div class="card"><h3>Social media insights</h3><ul class="insights" id="dInsights"></ul></div>
+  </div>
+</section>
+
+<!-- SALES -->
+<section class="page" id="page-sales">
+  <div class="toolbar">
+    <h2>Sales performance</h2>
+    <select id="sPeriod" title="Period"></select>
+    <select id="sArea" title="Area"></select>
+    <select id="sGroup" title="Customer group"></select>
+    <select id="sSeg" title="Customer type"></select>
+    <select id="sBrand" title="Brand"></select>
+    <button class="btn" data-write="__lead" onclick="openTargets()">🎯 Monthly targets</button>
+    <select id="sUpload" class="hidden" title="Choose which sales upload to show" onchange="pickSalesUpload(this.value)"></select>
+    <button class="btn hidden" id="sDelUpload" style="color:var(--bad)" onclick="deleteSalesUpload()" title="Delete the sales upload shown in the list">🗑 Delete upload</button>
+    <label class="btn primary" data-write="__lead" style="display:inline-block">⬆ Upload sales Excel<input type="file" id="xlsxInput" accept=".xlsx,.xls" hidden></label>
+  </div>
+  <div class="muted" id="sSource" style="margin:-6px 0 14px;font-size:12px"></div>
+  <div id="sBody"></div>
+</section>
+
+<!-- PROMOS -->
+<section class="page" id="page-promos">
+  <div class="toolbar">
+    <h2>Sales promotions · Shop &amp; Social Media</h2>
+    <div class="seg" id="pChan"><button data-v="" class="on">All</button><button data-v="Shop">Shop</button><button data-v="Social Media">Social Media</button></div>
+    <button class="btn primary" data-write="Promotions" onclick="openForm('Promotions')">+ Add promotion</button>
+  </div>
+  <div class="grid kpis" id="pKpis"></div>
+  <div class="grid two">
+    <div class="card"><h3>Return on ad/promo spend (ROAS) <small>revenue ÷ budget</small></h3><div class="chart"><canvas id="pChart"></canvas></div></div>
+    <div class="card"><h3>Promotion insights</h3><ul class="insights" id="pInsights"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Performance metrics</h3><div class="tablewrap" id="pTable"></div></div>
+</section>
+
+<!-- MESSAGES -->
+<section class="page" id="page-messages">
+  <div class="toolbar">
+    <h2>Messages <small>team members in this project</small></h2>
+    <button class="btn" id="alertBtn" onclick="enableAlerts()" style="display:none">🔔 Turn on desktop alerts</button>
+    <button class="btn primary" onclick="newMessage()">✎ New message</button>
+  </div>
+  <div class="msgwrap">
+    <div class="msgside"><div id="threadList"></div></div>
+    <div class="msgmain">
+      <div class="msghead" id="msgHead">Select a conversation or start a new message.</div>
+      <div class="msgbody" id="msgBody"></div>
+      <div class="msgcompose" id="msgCompose" style="display:none">
+        <textarea id="msgInput" rows="2" placeholder="Write a message…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();doSend()}"></textarea>
+        <button class="btn primary" onclick="doSend()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="page-admin">
+  <div class="toolbar"><h2>Admin</h2><button class="btn" onclick="openProject()">+ New project</button><button class="btn primary" onclick="openUserA()">+ New user</button></div>
+  <div class="grid kpis" id="aKpis"></div>
+  <div class="card" style="margin-bottom:16px"><h3>📘 Facebook &amp; Instagram <small>connect each project to its Page – approved posts are then scheduled automatically</small></h3>
+    <div id="aConn"></div>
+    <details id="aMetaApp" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--brand)">⚙️ Meta app settings <span id="aMetaState"></span></summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-2)">App ID<input id="mApp" placeholder="e.g. 1234567890123456" autocomplete="off"></label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--text-2)">App secret <span id="mSecState"></span><input id="mSec" type="password" placeholder="leave blank to keep" autocomplete="off"></label>
+        <button class="btn primary" onclick="saveMetaApp()">Save</button>
+      </div>
+      <ol class="steps" style="margin-top:12px">
+        <li>At <b>developers.facebook.com</b> → My Apps → <b>Create app</b> → use case <i>“Other”</i> → type <b>Business</b>.</li>
+        <li>Add the product <b>Facebook Login for Business</b> (or Facebook Login) → Settings → add <b>https://3astoresmarketing.github.io/</b> to <i>Valid OAuth Redirect URIs</i> and <i>Allowed Domains for the JavaScript SDK</i>.</li>
+        <li>App settings → Basic → copy the <b>App ID</b> and <b>App secret</b> here. The secret makes the connection permanent (no 60-day expiry) and is kept only in Apps Script.</li>
+        <li>The Instagram account must be a <b>Professional</b> (Business/Creator) account linked to the Facebook Page.</li>
+      </ol>
+    </details>
+  </div>
+  <div class="card"><h3>Projects <small>each project has its own visits, social posts, sales and promotions</small></h3><div class="tablewrap" id="aProjects"></div></div>
+  <div class="card" style="margin-top:16px"><h3>Users <small>people only see the projects you tick for them</small></h3><div class="tablewrap" id="aUsers"></div></div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h3>What each role can do</h3><div class="tablewrap"><table><thead><tr><th>Role</th><th>Can do (in their projects)</th></tr></thead><tbody>
+      <tr><td><b>Admin</b></td><td>Everything in every project, create projects and users, connect Facebook/Instagram</td></tr>
+      <tr><td><b>Manager</b></td><td>Edit visits, posts, promotions, upload sales Excel, import content calendar, approve designs, schedule and publish posts</td></tr>
+      <tr><td><b>Boss</b></td><td>View only</td></tr>
+      <tr><td><b>Sales Representative</b></td><td>Own visit itinerary and visit reports</td></tr>
+      <tr><td><b>Graphic Designer</b></td><td>See briefs, upload designs (goes to approval automatically), fix requested changes</td></tr>
+    </tbody></table></div></div>
+    <div class="card"><h3>How automatic posting works</h3><ol class="steps">
+      <li>Designer uploads → <b>Waiting Approval</b> → Admin/Manager approves.</li>
+      <li>Open the post → <b>Schedule</b> → pick date &amp; time.</li>
+      <li><b>Facebook:</b> the post is handed to Facebook's own scheduler right away – you will see it in <b>Meta Business Suite → Planner</b>, and Facebook posts it on time.</li>
+      <li><b>Instagram:</b> the dashboard posts it automatically at the scheduled time (checked every 15 minutes).</li>
+      <li>Status changes to <b>Published</b> and everyone gets a 🔔 notification.</li>
+    </ol></div>
+  </div>
+</section>
+</main>
+<footer>3A Marketing Department · data saved to Google Drive via Apps Script · <span id="footMode"></span></footer>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"><h3 id="mTitle"></h3><div class="form" id="mForm"></div>
+  <div class="actions"><button class="btn" id="mDelete" style="margin-right:auto;color:var(--bad)">Delete</button><button class="btn" onclick="closeModal()">Close</button><span id="mExtra" style="display:contents"></span><button class="btn primary" id="mSave">Save</button></div></div></div>
+<div id="toast"></div>
+<div id="bellPanel" class="hidden"><div class="hd">Notifications <button class="btn sm" onclick="markAllRead()">Mark all read</button></div><div id="bellList"></div></div>
+<div id="login"><div class="box">
+  <div class="logocard"><img src="data:image/png;base64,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" alt="3A Store"></div>
+  <h2 id="lgTitle">Sign in</h2><p id="lgSub">3A Marketing Department dashboard</p>
+  <label>Username<input id="lgUser" autocomplete="username" autocapitalize="none"></label>
+  <label>Password<input id="lgPass" type="password" autocomplete="current-password"></label>
+  <div class="err" id="lgErr"></div>
+  <button class="btn primary" id="lgBtn">Sign in</button>
+</div></div>
+
+<script>
+const CFG = window.APP_CONFIG || {};
+const CUR = CFG.CURRENCY || 'MVR';
+const PLAT_COLOR = {Facebook:'var(--s1)', Instagram:'var(--s2)', TikTok:'var(--s3)'};
+const PLAT_HEX = {Facebook:'#257de0', Instagram:'#f47230', TikTok:'#00b894'};
+const POST_STATUSES = ['Brief','In Design','Waiting Approval','Changes Requested','Approved','Scheduled','Published'];
+const STATUS_PILL = {'Brief':'p-neutral','In Design':'p-info','Waiting Approval':'p-warn','Changes Requested':'p-bad','Approved':'p-info','Scheduled':'p-info','Published':'p-good','Publish Failed':'p-bad'};
+const PLATFORM_OPTS = ['Facebook + Instagram','Facebook','Instagram'];
+const ROLE_LABEL = {admin:'Admin',manager:'Manager',boss:'Boss',sales:'Sales Representative',designer:'Graphic Designer'};
+const PAGES = {admin:['overview','visits','design','sales','promos','messages','admin'],manager:['overview','visits','design','sales','promos','messages'],boss:['overview','visits','design','sales','promos','messages'],sales:['visits','messages'],designer:['design','messages']};
+const LEAD = ['Sales Visits','Social Posts','Promotions','__lead'];
+const CAN_WRITE = {admin:LEAD,manager:LEAD,boss:[],sales:['Sales Visits'],designer:['Social Posts']};
+let SESSION=null; try{SESSION=JSON.parse(localStorage.getItem('session3A')||'null')}catch(_){}
+let TEAM=[], PROJECTS=[], PROJECT=localStorage.getItem('project3A')||'', NOTIFS=[], PENDING_OPEN=null;
+let SEEN_NOTIFS=new Set(), NOTIFS_SEEDED=false, MSGS=[], MSG_MEMBERS=[], MSG_ME='', MSG_OPEN=null;
+const FAVICON_URL='https://3astoresmarketing.github.io/favicon.ico';
+function ROLE(){return SESSION?SESSION.user.role:(CFG.API_URL?'boss':'admin')}
+function myTabs(){const t=SESSION&&SESSION.user&&SESSION.user.tabs;return (t&&t.length)?t:(PAGES[ROLE()]||[])}
+function hasTab(t){return myTabs().includes(t)}
+function isLead(){return ['admin','manager'].includes(ROLE())}
+function canWrite(sheet){return (CAN_WRITE[ROLE()]||[]).includes(sheet)}
+function canEditRow(sheet,row){if(!canWrite(sheet))return false;if(ROLE()==='sales')return row['Sales Rep']===SESSION.user.name;return true}
+function teamNames(role,fallback){const n=TEAM.filter(t=>t.role===role).map(t=>t.name);return n.length?n:(fallback||[])}
+// real sales reps only: people with a Sales Representative login + names in the visit data (placeholder names like "Sales Rep 1" are ignored)
+const isPlaceholderRep=n=>/^sales rep\s*\d*$/i.test(String(n||'').trim());
+function repNames(){return [...new Set([...TEAM.filter(t=>t.role==='sales').map(t=>t.name),...(DB['Sales Visits']||[]).map(r=>r['Sales Rep']),...(CFG.SALES_REPS||[])].filter(n=>n&&!isPlaceholderRep(n)))]}
+let DB = {}; let LIVE = false; const charts = {};
+const TODAY = new Date(); const todayISO = iso(TODAY);
+document.getElementById('appTitle').textContent = CFG.TITLE || '3A Marketing Department';
+
+/* ---------- helpers ---------- */
+function iso(d){const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function toISO(v){ if(v instanceof Date) return iso(new Date(v.getTime()+12*3600e3)); if(typeof v==='number'&&v>20000&&v<80000){const d=new Date(Math.round((v-25569)*864e5));return d.toISOString().slice(0,10)} const s=String(v||'').trim(); if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); const m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; const d=new Date(s); return isNaN(d)?'':iso(d)}
+function localDT(v){if(!v)return '';const s=String(v);if(!/T\d\d:\d\d/.test(s))return s;const d=new Date(s);if(isNaN(d))return s;const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
+function fmtDT(v){return localDT(v).replace('T',' ')}
+function num(v){ if(typeof v==='number') return v; const n=parseFloat(String(v||'').replace(/[^0-9.\-]/g,'')); return isNaN(n)?0:n }
+function money(v){return CUR+' '+Math.round(v).toLocaleString()}
+function kfmt(v){return v>=1e6?(v/1e6).toFixed(2)+'M':v>=1e3?(v/1e3).toFixed(1)+'K':Math.round(v).toString()}
+function pct(v,d=0){return (isFinite(v)?(v*100).toFixed(d):'0')+'%'}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function monthOf(d){return String(d).slice(0,7)}
+function monthName(m){if(!m)return'';const [y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleString('en',{month:'long',year:'numeric'})}
+function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
+function groupSum(a,k,f){const o={};a.forEach(x=>{const key=typeof k==='function'?k(x):x[k];o[key]=(o[key]||0)+f(x)});return o}
+function toast(m,ms){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms||3200)}
+function kpi(label,value,note){return `<div class="card kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="note">${note||''}</div></div>`}
+function insight(type,html){const ic={good:'▲',warn:'!',bad:'▼',info:'i'}[type];return `<li><span class="ic ${type}">${ic}</span><span>${html}</span></li>`}
+function delta(cur,prev){if(!prev)return '';const d=(cur-prev)/prev;return `<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${pct(Math.abs(d),1)}</span> vs last month`}
+function startOfWeek(d){const x=new Date(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return iso(x)} // week = Monday–Sunday (same as the Excel dashboard)
+function addDays(s,n){const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)}
+
+/* ---------- data loading ---------- */
+async function loadCSV(path){const t=await (await fetch(path+'?v='+Date.now())).text();const wb=XLSX.read(t,{type:'string',raw:true});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+async function loadDemo(){
+  const [v,t,c,p]=await Promise.all(['sales_visits','design_tasks','content_calendar','promotions'].map(n=>loadCSV('data/'+n+'.csv')));
+  const parsed={sales:[],targets:[]};
+  let i=0; [v,t,c,p].forEach(a=>a.forEach(r=>{if(!r.ID)r.ID='demo'+(i++)}));
+  return {'Sales Visits':v,'Social Posts':[],'Promotions':p,'Sales':parsed.sales,'Targets':parsed.targets,'Activity Log':[]};
+}
+function emptyDB(){return {'Sales Visits':[],'Social Posts':[],'Promotions':[],'Sales':[],'Targets':[],'Activity Log':[]}}
+async function post(body){const r=await fetch(CFG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+async function reload(){
+  if(CFG.API_URL&&!SESSION){DB=emptyDB();showLogin();return}
+  try{
+    if(CFG.API_URL){
+      if(!PROJECTS.length){const pj=await post({action:'projects',token:SESSION.token}); if(!pj.ok){ if(/^AUTH/.test(pj.error)){toast(pj.error.replace('AUTH: ',''));logout(true);return} throw new Error(pj.error)} PROJECTS=pj.projects}
+      if(!PROJECTS.length){DB=emptyDB();LIVE=true;applyRole();renderProjSel();initFilters();renderAll();toast(ROLE()==='admin'?'Create your first project in Admin':'You have not been given access to any project yet');return}
+      if(!PROJECTS.some(p=>p.id===PROJECT)){PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT)}
+      const j=await post({action:'all',token:SESSION.token,project:PROJECT});
+      if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return} throw new Error(j.error) }
+      DB=j.data; LIVE=true; TEAM=j.data.team||[]; PROJECTS=j.data.projects||PROJECTS; setBell(j.data.unread||0); renderProjSel();
+      if(j.data.me){SESSION.user=j.data.me;localStorage.setItem('session3A',JSON.stringify(SESSION))}
+      DB.Sales=(DB.Sales||[]).map(r=>({...r,Date:toISO(r.Date)}));
+    } else { try{DB=await loadDemo()}catch(_){DB=emptyDB()} LIVE=false; }
+  }catch(e){ console.error(e); toast('Could not reach Google Drive – check your connection'); if(!DB['Sales Visits'])DB=emptyDB(); LIVE=false; }
+  applyRole();
+  const b=document.getElementById('modeBadge');
+  b.className='badge '+(LIVE?'live':'demo'); b.textContent=LIVE?'● Live · Google Drive':'Offline – click Refresh';
+  document.getElementById('footMode').textContent=LIVE?'connected':'not connected';
+  document.getElementById('lastUpdated').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  OLD_VIEW=null; showOldBanner(); SALES_OLD=null; SUPL_P=''; initFilters(); renderAll(); loadUploads(); loadPostUploads();
+  if(PENDING_OPEN){const id=PENDING_OPEN;PENDING_OPEN=null;const p=(DB['Social Posts']||[]).find(x=>x.ID===id);if(p){showPage('design');renderAll();openPost(p)}}
+}
+
+/* ---------- Excel parsing (flexible headers) ---------- */
+const ALIASES={
+  Date:['date','sale date','invoice date','day','transaction date'],
+  Outlet:['outlet','shop','store','branch','channel','location'],
+  Category:['category','product category','department','group'],
+  Product:['product','item','item name','product name','description','sku'],
+  Units:['units','qty','quantity','units sold','pcs'],
+  'Unit Price (MVR)':['unit price (mvr)','unit price','price','rate'],
+  'Revenue (MVR)':['revenue (mvr)','revenue','sales','sales (mvr)','amount','total','net sales','sales amount','total sales','value'],
+  'Sales Rep':['sales rep','salesperson','sales person','rep','staff'],
+  Promotion:['promotion','promo','campaign','offer']
+};
+function mapRow(r,aliases){const keys=Object.keys(r);const norm=k=>k.toLowerCase().trim();const out={};
+  for(const [field,al] of Object.entries(aliases)){const k=keys.find(k=>al.includes(norm(k)));out[field]=k!==undefined?r[k]:''}return out}
+/* ---------- API ---------- */
+async function api(body){
+  if(!CFG.API_URL){toast('Sample mode – changes are not saved. Add the Apps Script URL in config.js');return {ok:true,demo:true}}
+  if(!SESSION){showLogin();return null}
+  try{const j=await post({project:PROJECT,...body,token:SESSION.token});
+    if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return null} toast(j.error); return null } return j;
+  }catch(e){toast('Network error – not saved');return null}
+}
+
+/* ---------- login / roles ---------- */
+async function showLogin(){
+  const L=document.getElementById('login'); L.style.display='flex'; document.getElementById('lgErr').textContent='';
+  document.getElementById('lgTitle').textContent='Sign in';
+  try{const st=await post({action:'status'}); document.getElementById('lgSub').textContent=st.adminConfigured?'3A Marketing Department dashboard':'Admin not set up yet – add ADMIN_USERNAME and ADMIN_PASSWORD in Apps Script, then sign in with them.'}catch(_){document.getElementById('lgErr').textContent='Cannot reach the server – check your internet connection.'}
+  document.getElementById('lgUser').focus();
+}
+async function doLogin(){
+  const err=document.getElementById('lgErr'); const btn=document.getElementById('lgBtn');
+  const body={action:'login',username:document.getElementById('lgUser').value.trim(),password:document.getElementById('lgPass').value};
+  if(!body.username||!body.password){err.textContent='Enter your username and password';return}
+  btn.disabled=true; err.textContent='';
+  try{const j=await post(body); if(!j.ok){err.textContent=j.error;return}
+    SESSION={token:j.token,user:j.user}; localStorage.setItem('session3A',JSON.stringify(SESSION)); PROJECTS=[];
+    document.getElementById('lgPass').value=''; document.getElementById('login').style.display='none'; reload();
+  }catch(e){err.textContent='Cannot reach the server – try again'}finally{btn.disabled=false}
+}
+document.getElementById('lgBtn').onclick=doLogin;
+['lgUser','lgPass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()}));
+function logout(silent){
+  if(SESSION&&!silent) post({action:'logout',token:SESSION.token}).catch(()=>{});
+  SESSION=null; localStorage.removeItem('session3A'); DB=emptyDB(); LIVE=false; TEAM=[]; PROJECTS=[];
+  SEEN_NOTIFS=new Set(); NOTIFS_SEEDED=false; MSGS=[]; MSG_MEMBERS=[]; MSG_OPEN=null;
+  ['userChip','bellBtn','projSel','bellPanel'].forEach(id=>document.getElementById(id).classList.add('hidden')); showLogin();
+}
+function showPage(page){
+  const b=document.querySelector(`#nav button[data-page="${page}"]`); if(!b) return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  setPageTitle(b);
+}
+const PAGE_SUB={overview:'Everything at a glance',visits:'Daily itinerary – existing customers & new clients',design:'Content calendar, designs, approvals & publishing',sales:'Monthly sales from the sales Excel, with insights',promos:'Shop & social media promotions and results',messages:'Send a message to anyone in this project',admin:'Projects, users & access'};
+function setPageTitle(b){b=b||document.querySelector('#nav button.active');if(!b)return;const t=b.querySelector('.t');document.getElementById('pageTitle').textContent=t?t.textContent:b.textContent;document.getElementById('pageSub').textContent=PAGE_SUB[b.dataset.page]||''}
+function applyRole(){
+  const r=ROLE(); const pages=CFG.API_URL?myTabs():PAGES.admin.filter(p=>p!=='admin');
+  document.getElementById('bellBtn').classList.toggle('hidden',!SESSION);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('hidden',!pages.includes(b.dataset.page)));
+  const act=document.querySelector('#nav button.active'); if(!act||!pages.includes(act.dataset.page)) showPage(pages[0]);
+  document.getElementById('nav').classList.toggle('hidden',pages.length<2);
+  document.querySelectorAll('[data-write]').forEach(el=>el.classList.toggle('hidden',!canWrite(el.dataset.write)));
+  document.getElementById('vRep').classList.toggle('hidden',r==='sales');
+  const chip=document.getElementById('userChip'); chip.classList.toggle('hidden',!SESSION);
+  if(SESSION){document.getElementById('uName').textContent=SESSION.user.name;document.getElementById('uAv').textContent=(SESSION.user.name||'?').trim().charAt(0).toUpperCase();document.getElementById('uRole').textContent=ROLE_LABEL[SESSION.user.role]||SESSION.user.role}
+}
+
+/* ---------- forms ---------- */
+const FORMS={
+  'Sales Visits':[['Date','date'],['Time','time'],['Sales Rep','select',()=>ROLE()==='sales'?[SESSION.user.name]:repNames()],['Visit Type','select',['Existing Customer','New Client']],['Customer','text'],['Location','text'],['Purpose','text'],['Status','select',['Planned','Completed','Cancelled']],['Outcome','text'],['Order Value (MVR)','number'],['Next Follow-up','date'],['Notes','textarea']],
+  'Promotions':[['Promotion','text'],['Channel','select',['Shop','Social Media']],['Platform / Outlet','text'],['Start','date'],['End','date'],['Budget (MVR)','number'],['Reach','number'],['Impressions','number'],['Clicks','number'],['Engagements','number'],['Leads','number'],['Redemptions / Orders','number'],['Revenue (MVR)','number'],['Status','select',['Planned','Running','Completed']]]
+};
+let current=null;
+function buildForm(fields,row,readonly,defaults){
+  return fields.map(([f,t,opts,extra])=>{
+    const v=row&&row[f]!==undefined?row[f]:((defaults||{})[f]||''); const val=t==='date'?toISO(v):v;
+    const ro=readonly||(extra&&extra.ro)?' disabled':''; const full=t==='textarea'?' full':'';
+    if(t==='select'){const o=typeof opts==='function'?opts():opts;const list=o.map(x=>typeof x==='object'?x:{v:x,l:x});if(val&&!list.some(x=>x.v==val))list.unshift({v:val,l:val});return `<label class="${full}">${f}<select name="${f}"${ro}>${list.map(x=>`<option value="${esc(x.v)}" ${x.v==val?'selected':''}>${esc(x.l)}</option>`).join('')}</select></label>`}
+    if(t==='textarea') return `<label class="full">${f}<textarea name="${f}" rows="2"${ro}>${esc(val)}</textarea></label>`;
+    return `<label${t==='password'?' class="full"':''}>${f}<input type="${t}" name="${f}" value="${t==='password'?'':esc(val)}"${ro}${t==='password'?' autocomplete="new-password"':''}></label>`}).join('');
+}
+function setActions(btns,showSave,saveLabel,showDelete){
+  const ex=document.getElementById('mExtra'); ex.innerHTML='';
+  btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=label;b.onclick=fn;ex.appendChild(b)});
+  const sv=document.getElementById('mSave'); sv.classList.toggle('hidden',!showSave); sv.textContent=saveLabel||'Save';
+  document.getElementById('mDelete').style.display=showDelete?'':'none';
+}
+function openForm(sheet,row){
+  if(sheet==='Sales Visits') return openVisit(row);
+  current={sheet,row};
+  const editable=row?canEditRow(sheet,row):canWrite(sheet);
+  const r=ROLE();
+  document.getElementById('mTitle').textContent=(row?(editable?'Update ':'View '):'Add ')+sheet.replace(/s$/,'').replace('Sales Visit','visit').toLowerCase();
+  document.getElementById('modal').classList.remove('wide');
+  const defaults={'Date':todayISO,'Status':'Planned'};
+  let fields=FORMS[sheet];
+  document.getElementById('mForm').innerHTML=buildForm(fields,row,!editable,defaults);
+  const btns=[];
+  if(editable&&sheet==='Sales Visits'&&row&&row.Status==='Planned') btns.push(['Submit visit report','ok',()=>{const o=document.querySelector('#mForm [name="Outcome"]');if(!o.value.trim()){toast('Write the visit outcome first');o.focus();return}saveForm({Status:'Completed'})}]);
+  setActions(btns,editable,'Save',editable&&row&&isLead());
+  document.getElementById('modalBg').style.display='flex';
+}
+function closeModal(){document.getElementById('modalBg').style.display='none'}
+function collect(){const d={};document.querySelectorAll('#mForm [name]').forEach(el=>{if(!el.disabled)d[el.name]=el.value});return d}
+async function saveForm(extra){
+  const btns=[...document.querySelectorAll('.modal .actions button')]; btns.forEach(b=>b.disabled=true);
+  try{
+    const data=Object.assign(collect(),extra||{});
+    if(current.sheet==='__user') return await saveUser(data);
+    if(current.sheet==='__pw') return await savePw(data);
+    if(current.sheet==='__project') return await saveProject(data);
+    if(current.sheet==='__meta') return await saveMetaConnect();
+    if(current.sheet==='__targets') return await saveTargets();
+    const res=current.row?await api({action:'update',sheet:current.sheet,id:current.row.ID,row:data}):await api({action:'add',sheet:current.sheet,row:data});
+    if(!res) return;
+    if(res.demo){const list=DB[current.sheet]; if(current.row) Object.assign(current.row,data); else list.push({...data,ID:'local'+Date.now()}); closeModal(); initFilters(); renderAll(); return}
+    closeModal(); toast(extra&&extra.Status?({'In Design':'Design started',Approved:'Approved','Changes Requested':'Sent back to the designer',Completed:'Visit report submitted'}[extra.Status]||'Saved'):'Saved to Google Drive'); await reload();
+  } finally { btns.forEach(b=>b.disabled=false) }
+}
+document.getElementById('mSave').onclick=()=>saveForm();
+document.getElementById('mDelete').onclick=async()=>{
+  if(!confirm('Delete this entry permanently?')) return;
+  const res=await api({action:'delete',sheet:current.sheet,id:current.row.ID}); if(!res) return;
+  DB[current.sheet]=DB[current.sheet].filter(r=>r!==current.row); closeModal(); if(res.demo) renderAll(); else reload();
+};
+
+/* ---------- admin: projects & users ---------- */
+let ADMIN={projects:[],users:[]};
+async function renderAdmin(){
+  const el=document.getElementById('aUsers'); el.innerHTML='<div class="empty">Loading…</div>';
+  const j=await api({action:'admin'}); if(!j) return; ADMIN=j;
+  const pname=id=>(ADMIN.projects.find(p=>p.id===id)||{}).name||id;
+  const active=u=>String(u.active).toLowerCase()!=='no';
+  document.getElementById('aKpis').innerHTML=kpi('Projects',ADMIN.projects.filter(p=>String(p.active).toLowerCase()!=='no').length,'active')+['manager','boss','sales','designer'].map(r=>kpi({manager:'Managers',boss:'Boss',sales:'Sales Reps',designer:'Graphic Designers'}[r],ADMIN.users.filter(u=>u.role===r&&active(u)).length,'active logins')).join('');
+  document.getElementById('aProjects').innerHTML=`<table><thead><tr><th>Project</th><th>Facebook Page ID</th><th>Instagram Account ID</th><th>Publishing token</th><th>Status</th><th></th></tr></thead><tbody>${ADMIN.projects.map((p,i)=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.description||'')}</span></td><td>${esc(p.fbPageId||'–')}</td><td>${esc(p.igId||'–')}</td><td>${p.hasToken?'<span class="pill p-good">Saved</span>':'<span class="pill p-neutral">Not set</span>'}</td><td>${String(p.active).toLowerCase()==='no'?'<span class="pill p-bad">Archived</span>':'<span class="pill p-good">Active</span>'}</td><td><button class="btn sm" data-p="${i}">Edit</button></td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('#aProjects button').forEach(b=>b.onclick=()=>openProject(ADMIN.projects[+b.dataset.p]));
+  renderConnections();
+  el.innerHTML=`<table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Projects</th><th>Tabs</th><th>Status</th><th>Last sign-in</th><th></th></tr></thead><tbody>${ADMIN.users.map((u,i)=>`<tr><td><b>${esc(u.name)}</b><br><span class="muted">${esc(u.email||'')}</span></td><td>${esc(u.username)}</td><td>${esc(ROLE_LABEL[u.role]||u.role)}</td><td>${u.role==='admin'?'All projects':u.projects.map(pname).map(esc).join(', ')}</td><td style="font-size:12px">${u.role==='admin'?'All tabs':(u.tabs||[]).filter(t=>TAB_LABELS[t]).map(t=>esc(TAB_LABELS[t])).join('<br>')}</td><td>${active(u)?'<span class="pill p-good">Active</span>':'<span class="pill p-bad">Disabled</span>'}</td><td>${esc(fmtDT(u.lastLogin)||'–')}</td><td>${u.role==='admin'?'':`<button class="btn sm" data-u="${i}">Edit</button>`}</td></tr>`).join('')}</tbody></table>`;
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>openUserA(ADMIN.users[+b.dataset.u]));
+}
+/* ---------- Facebook & Instagram connection ---------- */
+const FB_SCOPES='pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish,business_management';
+let META_PAGES=[];
+function accChip(pic,label,cls){return `<span class="acc">${pic?`<img src="${esc(pic)}" alt="">`:`<span class="ph ${cls}">${cls==='ig-g'?'◎':'f'}</span>`}${esc(label)}</span>`}
+function renderConnections(){
+  const m=ADMIN.meta||{}; const el=document.getElementById('aConn'); if(!el) return;
+  document.getElementById('aMetaState').innerHTML=m.appId?`<span class="pill p-good">App ${esc(m.appId)}</span>`:'<span class="pill p-warn">not set up yet</span>';
+  document.getElementById('mApp').value=m.appId||''; document.getElementById('mSecState').innerHTML=m.hasSecret?'<span class="pill p-good">saved</span>':'';
+  if(!m.appId) document.getElementById('aMetaApp').open=true;
+  el.innerHTML=ADMIN.projects.filter(p=>String(p.active).toLowerCase()!=='no').map(p=>{const c=p.conn; const on=p.hasToken&&p.fbPageId;
+    return `<div class="conn ${on?'on':''}"><div class="pj">${esc(p.name)}</div><div class="st">${on?
+      accChip(c&&c.pagePic,(c&&c.pageName)||('Page '+p.fbPageId),'fb-g')+(p.igId?accChip(c&&c.igPic,'@'+((c&&c.igUser)||p.igId),'ig-g'):'<span class="pill p-warn">No Instagram linked to this Page</span>')+
+      `<span class="muted" style="font-size:12px">✓ Connected${c?` by ${esc(c.by)} · ${esc(fmtDT(c.at))}`:''}</span>`
+      :'<span class="muted">Not connected – posts cannot be scheduled to Facebook/Instagram yet</span>'}</div>
+      ${on?`<button class="btn" onclick="connectMeta('${p.id}')">Reconnect / change Page</button><button class="btn" style="color:var(--bad)" onclick="disconnectMeta('${p.id}')">Disconnect</button>`
+         :`<button class="btn fb" onclick="connectMeta('${p.id}')">🔗 Connect Facebook &amp; Instagram</button>`}</div>`}).join('')||'<div class="empty">Create a project first</div>';
+}
+async function saveMetaApp(){
+  const appId=document.getElementById('mApp').value.trim(), appSecret=document.getElementById('mSec').value.trim();
+  const j=await api({action:'metaApp',appId,appSecret:appSecret||undefined}); if(!j) return;
+  document.getElementById('mSec').value=''; toast('Meta app saved'); renderAdmin();
+}
+function loadFbSdk(appId){
+  return new Promise((res,rej)=>{
+    const init=()=>{FB.init({appId,version:'v21.0',cookie:false,xfbml:false});res(window.FB)};
+    if(window.FB){init();return}
+    window.fbAsyncInit=init; const s=document.createElement('script'); s.src='https://connect.facebook.net/en_US/sdk.js'; s.async=true; s.onerror=()=>rej(new Error('Could not load Facebook (blocked by the browser or network?)')); document.head.appendChild(s);
+  });
+}
+function connectMeta(pid){
+  const m=ADMIN.meta||{}; const p=ADMIN.projects.find(x=>x.id===pid);
+  current={sheet:'__meta',row:p}; META_PAGES=[];
+  openModal(`Connect ${p.name} to Facebook & Instagram`,`<div class="full" id="metaStep">
+    ${m.appId?`<p style="margin:0 0 14px;line-height:1.6">Log in with the Facebook account that manages the <b>${esc(p.name)}</b> Page. When Facebook asks, <b>tick the Page and its Instagram account</b> and allow all permissions.</p>
+      <button class="btn fb fbbig" onclick="fbLogin()"><b style="font-size:18px">f</b> Continue with Facebook</button>`
+      :`<div class="hint" style="margin:0">First add your Meta <b>App ID</b> under <b>⚙️ Meta app settings</b> on the Admin page, then come back here.</div>`}
+    <details style="margin-top:16px"><summary style="cursor:pointer;color:var(--text-2);font-size:13px">Or paste an access token (System User token from Business Settings)</summary>
+      <div style="display:flex;gap:8px;margin-top:8px"><input id="metaTok" type="password" placeholder="EAA…" style="flex:1" autocomplete="off"><button class="btn" onclick="metaFromToken(document.getElementById('metaTok').value)">Find my Pages</button></div></details>
+  </div>`,'Connect',true);
+  document.getElementById('mSave').classList.add('hidden');
+}
+async function fbLogin(){
+  try{ const FB=await loadFbSdk(ADMIN.meta.appId);
+    FB.login(r=>{ if(r&&r.authResponse&&r.authResponse.accessToken) metaFromToken(r.authResponse.accessToken); else toast('Facebook login was cancelled'); },{scope:FB_SCOPES,return_scopes:true,auth_type:'rerequest'});
+  }catch(e){toast(e.message)}
+}
+async function metaFromToken(tok){
+  tok=String(tok||'').trim(); if(!tok){toast('Paste the token first');return}
+  document.getElementById('metaStep').innerHTML='<div class="empty">Finding your Pages…</div>';
+  const j=await api({action:'metaPages',userToken:tok}); if(!j){connectMeta(current.row.id);return}
+  META_PAGES=j.pages;
+  document.getElementById('metaStep').innerHTML=`<p style="margin:0 0 10px">Choose the Page for <b>${esc(current.row.name)}</b>:</p>`+j.pages.map((pg,i)=>`<label class="pgpick"><input type="radio" name="pg" value="${esc(pg.id)}" ${i===0?'checked':''}>${pg.pic?`<img src="${esc(pg.pic)}" alt="">`:''}<div style="flex:1"><b>${esc(pg.name)}</b><br><span class="muted" style="font-size:12px">${pg.ig?'Instagram: @'+esc(pg.ig.username):'⚠ no Instagram account linked to this Page'}${pg.canPost?'':' · ⚠ you cannot post on this Page'}</span></div></label>`).join('')+
+    (j.longLived?'':'<div class="hint">Tip: add the App secret in Meta app settings so the connection never expires.</div>');
+  document.getElementById('mSave').classList.remove('hidden');
+}
+async function saveMetaConnect(){
+  const r=document.querySelector('#metaStep input[name=pg]:checked'); if(!r){toast('Choose a Page');return}
+  const j=await api({action:'metaConnect',projectId:current.row.id,pageId:r.value}); if(!j) return;
+  closeModal(); toast(`Connected to ${j.conn.pageName}${j.conn.igUser?' and @'+j.conn.igUser:''} ✓`); PROJECTS=[]; await reload(); renderAdmin();
+}
+async function disconnectMeta(pid){
+  const p=ADMIN.projects.find(x=>x.id===pid); if(!confirm(`Disconnect ${p.name} from Facebook & Instagram?\nScheduled Instagram posts will not be published until you connect again.`)) return;
+  const j=await api({action:'metaDisconnect',projectId:pid}); if(!j) return; toast('Disconnected'); PROJECTS=[]; await reload(); renderAdmin();
+}
+function openModal(title,html,saveLabel,wide){document.getElementById('modal').classList.toggle('wide',!!wide);document.getElementById('mTitle').textContent=title;document.getElementById('mForm').innerHTML=html;setActions([],true,saveLabel,false);document.getElementById('modalBg').style.display='flex'}
+function openProject(p){
+  current={sheet:'__project',row:p||null};
+  openModal(p?'Edit project':'New project',buildForm([['Project name','text'],['Description','text'],['Facebook Page ID','text'],['Instagram Account ID','text']].concat(p?[['Status','select',['Active','Archived']]]:[]),p?{'Project name':p.name,Description:p.description,'Facebook Page ID':p.fbPageId,'Instagram Account ID':p.igId,Status:String(p.active).toLowerCase()==='no'?'Archived':'Active'}:null,false)+
+    `<label class="full">Facebook Page access token ${p&&p.hasToken?'<span class="pill p-good">saved – leave blank to keep</span>':''}<input type="password" name="Page access token" autocomplete="off" placeholder="${p&&p.hasToken?'••••••••':'Paste the long-lived Page access token'}"></label><div class="hint">The token is stored only in your Apps Script and is never shown again. Needed for automatic Facebook/Instagram publishing.</div>`,p?'Save':'Create project');
+}
+async function saveProject(d){
+  const p=current.row; if(!d['Project name']){toast('Enter the project name');return}
+  const j=await api({action:'saveProject',id:p?p.id:undefined,name:d['Project name'],description:d.Description,fbPageId:d['Facebook Page ID'],igId:d['Instagram Account ID'],pageToken:d['Page access token']||undefined,active:d.Status==='Archived'?'No':'Yes'});
+  if(!j) return; closeModal(); toast(p?'Project saved':'Project created'); PROJECTS=[]; await reload(); renderAdmin();
+}
+const ROLE_OPTS=['manager','boss','sales','designer'].map(k=>({v:k,l:ROLE_LABEL[k]}));
+const TAB_LABELS={overview:'📊 Overview',visits:'🚗 Sales Rep · Visits',design:'🎨 Social Media',sales:'💰 Sales Performance',promos:'📣 Promotions',messages:'💬 Messages'};
+function tabChks(sel){return `<div class="chks" id="tabChks"><b style="width:100%;font-size:12px;color:var(--text-2)">Tabs this person can see – tick to give access</b>${Object.keys(TAB_LABELS).map(t=>`<label><input type="checkbox" class="tabChk" value="${t}" ${sel.includes(t)?'checked':''}> ${TAB_LABELS[t]}</label>`).join('')}<span class="muted" style="width:100%;font-size:12px">The role still decides what they can change inside a tab (e.g. Boss = view only).</span></div>`}
+async function openUserA(u){
+  if(!ADMIN.projects.length){const j=await api({action:'admin'});if(j)ADMIN=j}
+  current={sheet:'__user',row:u||null};
+  const fields=[['Name','text'],['Username','text',null,{ro:!!u}],['Email','email'],['Role','select',ROLE_OPTS]].concat(u?[['Access','select',['Active','Disabled']]]:[]).concat([[u?'New password (leave blank to keep)':'Password','password']]);
+  const chks=`<div class="chks"><b style="width:100%;font-size:12px;color:var(--text-2)">Projects this person can access – click to select</b>${ADMIN.projects.filter(p=>String(p.active).toLowerCase()!=='no').length?'':'<span class=\"muted\">No projects yet – create one with + New project first.</span>'}${ADMIN.projects.filter(p=>String(p.active).toLowerCase()!=='no').map(p=>`<label><input type="checkbox" class="projChk" value="${esc(p.id)}" ${u&&u.projects.includes(p.id)?'checked':''}> ${esc(p.name)}</label>`).join('')}</div>`;
+  openModal(u?'Edit user':'New user',`<div class="hint">${u?'Resetting the password or disabling the account signs this person out everywhere.':'Share the username and password with the person privately. They can change the password after signing in.'}</div>`+buildForm(fields,u?{Name:u.name,Username:u.username,Email:u.email,Role:u.role,Access:String(u.active).toLowerCase()==='no'?'Disabled':'Active'}:null,false,{Role:'designer'})+chks+tabChks(u?(u.tabs||[]):(PAGES.designer||[])),u?'Save':'Create user');
+  const rs=document.querySelector('#mForm [name="Role"]');
+  if(rs){ if(!u) document.querySelectorAll('.tabChk').forEach(c=>c.checked=(PAGES[rs.value]||[]).includes(c.value));
+    rs.addEventListener('change',()=>document.querySelectorAll('.tabChk').forEach(c=>c.checked=(PAGES[rs.value]||[]).includes(c.value))); }
+}
+async function saveUser(d){
+  const u=current.row; const pw=d['Password']||d['New password (leave blank to keep)']||'';
+  const projects=[...document.querySelectorAll('.projChk:checked')].map(x=>x.value);
+  if(!d.Name){toast('Enter the name');return}
+  if(!projects.length){toast('Tick at least one project');return}
+  const tabs=[...document.querySelectorAll('.tabChk:checked')].map(x=>x.value);
+  if(!tabs.length){toast('Tick at least one tab');return}
+  if(!u&&(!d.Username||pw.length<6)){toast('Enter a username and a password of at least 6 characters');return}
+  if(pw&&pw.length<6){toast('Password must be at least 6 characters');return}
+  const body={action:'saveUser',username:u?u.username:d.Username,name:d.Name,email:d.Email,role:d.Role,projects,tabs,password:pw||undefined};
+  if(u) body.active=d.Access==='Disabled'?'No':'Yes';
+  const j=await api(body); if(!j) return; closeModal(); toast(u?'User updated':'User created'); renderAdmin();
+}
+
+/* ---------- projects switcher & notifications ---------- */
+function renderProjSel(){
+  const el=document.getElementById('projSel');
+  el.innerHTML=PROJECTS.map(p=>`<option value="${esc(p.id)}" ${p.id===PROJECT?'selected':''}>${esc(p.name)}</option>`).join('');
+  el.classList.toggle('hidden',!SESSION||PROJECTS.length<1);
+}
+document.getElementById('projSel').onchange=e=>{PROJECT=e.target.value;localStorage.setItem('project3A',PROJECT);reload()};
+function setBell(n){const b=document.getElementById('bellCount');b.textContent=n>99?'99+':n;b.classList.toggle('hidden',!n)}
+async function pollNotifs(){
+  if(!SESSION||!CFG.API_URL) return;
+  try{const j=await post({action:'notifications',token:SESSION.token}); if(j.ok){
+    const prevSeeded=NOTIFS_SEEDED; NOTIFS=j.items; setBell(j.unread);
+    const unread=NOTIFS.filter(n=>!n.read);
+    if(!prevSeeded){ unread.forEach(n=>SEEN_NOTIFS.add(n.id)); NOTIFS_SEEDED=true; }
+    else { unread.forEach(n=>{ if(!SEEN_NOTIFS.has(n.id)){ SEEN_NOTIFS.add(n.id); popupNotif(n); } }); }
+    setBell(j.unread);
+    if(!document.getElementById('bellPanel').classList.contains('hidden'))renderNotifs();
+    const mUnread=NOTIFS.filter(n=>!n.read&&/^msg:/.test(n.ref||'')).length;
+    const nb=document.getElementById('msgNav'); if(nb){nb.textContent=mUnread>99?'99+':mUnread;nb.classList.toggle('hidden',!mUnread);}
+    if(mUnread && document.querySelector('.page.active')&&document.querySelector('.page.active').id==='page-messages') renderMessages();
+  }}catch(_){}
+}
+function popupNotif(n){
+  toast(n.text);
+  try{ if('Notification' in window && Notification.permission==='granted'){
+    const nt=new Notification('3A Marketing Department',{body:n.text,icon:FAVICON_URL,tag:n.id});
+    nt.onclick=()=>{ window.focus(); if(/^msg:/.test(n.ref||'')){ showPage('messages'); location.hash='messages'; openThread(n.ref.slice(4)); } nt.close(); };
+  }}catch(_){}
+}
+function enableAlerts(){
+  if(!('Notification' in window)){toast('This browser does not support desktop alerts');return}
+  Notification.requestPermission().then(p=>{ updateAlertBtn(); if(p==='granted')toast('Desktop alerts are on'); else if(p==='denied')toast('Alerts are blocked — enable them in your browser site settings'); });
+}
+function updateAlertBtn(){ const b=document.getElementById('alertBtn'); if(!b)return; b.style.display=('Notification' in window && Notification.permission==='default')?'':'none'; }
+
+/* ---------- messages tab ---------- */
+async function renderMessages(){
+  updateAlertBtn();
+  const list=document.getElementById('threadList');
+  if(!CFG.API_URL){list.innerHTML='<div class="empty">Add the Apps Script URL to use messages.</div>';return}
+  const j=await post({action:'messages',project:PROJECT,token:SESSION.token});
+  if(!j||!j.ok){list.innerHTML='<div class="empty">Could not load messages.</div>';return}
+  MSGS=j.items; MSG_MEMBERS=j.members||[]; MSG_ME=j.me;
+  // build threads keyed by the other person
+  const th={};
+  MSGS.forEach(m=>{const other=m.from===MSG_ME?m.to:m.from; const otherName=m.from===MSG_ME?m.toName:m.fromName;
+    (th[other]=th[other]||{other,otherName,last:null,unread:0,msgs:[]});
+    th[other].msgs.push(m); th[other].last=m;
+    if(m.to===MSG_ME&&!m.read) th[other].unread++;});
+  const threads=Object.values(th).sort((a,b)=>new Date(b.last.time)-new Date(a.last.time));
+  list.innerHTML=threads.map(t=>`<div class="thread ${t.other===MSG_OPEN?'on':''} ${t.unread?'unread':''}" onclick="openThread('${esc(t.other)}')">
+      <div class="th-top"><b>${esc(t.otherName)}</b>${t.unread?`<span class="th-badge">${t.unread}</span>`:''}</div>
+      <div class="th-snip">${esc(t.last.from===MSG_ME?'You: ':'')}${esc(t.last.text.length>42?t.last.text.slice(0,42)+'…':t.last.text)}</div>
+    </div>`).join('')||'<div class="empty">No conversations yet. Tap “New message”.</div>';
+  if(MSG_OPEN) renderThread(MSG_OPEN); else if(threads.length===0) newMessage();
+}
+function renderThread(other){
+  const m=MSG_MEMBERS.find(x=>x.username===other);
+  const name=m?m.name:(MSGS.find(x=>x.from===other)||{}).fromName||other;
+  document.getElementById('msgHead').innerHTML='<b>'+esc(name)+'</b>'+(m?` <small>${esc(m.role)}</small>`:'');
+  const body=document.getElementById('msgBody');
+  const conv=MSGS.filter(x=>x.from===other||x.to===other).sort((a,b)=>new Date(a.time)-new Date(b.time));
+  body.innerHTML=conv.map(x=>`<div class="bubble ${x.from===MSG_ME?'me':'them'}"><div class="bt">${esc(x.text)}</div><div class="bm">${esc(fmtDT(x.time))}</div></div>`).join('')||'<div class="empty">No messages yet — say hello.</div>';
+  body.scrollTop=body.scrollHeight;
+  document.getElementById('msgCompose').style.display='flex';
+}
+async function openThread(other){
+  MSG_OPEN=other;
+  if(!MSGS.length){await renderMessages();}
+  document.querySelectorAll('#threadList .thread').forEach(el=>el.classList.remove('on'));
+  renderThread(other);
+  document.querySelectorAll('#threadList .thread').forEach(el=>{if(el.getAttribute('onclick').includes("'"+other+"'")){el.classList.add('on');el.classList.remove('unread');}});
+  // mark read on the server + refresh bell
+  post({action:'readMessages',project:PROJECT,token:SESSION.token,withUser:other}).then(pollNotifs);
+}
+function newMessage(){
+  MSG_OPEN=null;
+  const opts=MSG_MEMBERS.length?MSG_MEMBERS:TEAM.filter(t=>t.username&&t.username!==MSG_ME);
+  if(!opts.length){toast('No other members in this project yet');return}
+  document.getElementById('msgHead').innerHTML='<b>New message</b> to <select id="msgTo">'+
+    opts.map(t=>`<option value="${esc(t.username)}">${esc(t.name)} · ${esc(t.role)}</option>`).join('')+'</select>';
+  document.getElementById('msgBody').innerHTML='<div class="empty">Pick a person, type your message, and press Send.</div>';
+  document.getElementById('msgCompose').style.display='flex';
+  const inp=document.getElementById('msgInput'); if(inp)inp.focus();
+}
+async function doSend(){
+  const inp=document.getElementById('msgInput'); const text=inp.value.trim(); if(!text){toast('Type a message first');return}
+  let to=MSG_OPEN; const sel=document.getElementById('msgTo'); if(sel&&!to) to=sel.value;
+  if(!to){toast('Choose who to send to');return}
+  inp.disabled=true;
+  const j=await api({action:'sendMessage',to,text});
+  inp.disabled=false;
+  if(!j||!j.ok) return;
+  inp.value=''; MSG_OPEN=to; toast('Message sent');
+  await renderMessages();
+}
+function renderNotifs(){
+  document.getElementById('bellList').innerHTML=NOTIFS.map((n,i)=>`<div class="it ${n.read?'':'unread'}" data-i="${i}">${esc(n.text)}<small>${esc(n.projectName)} · ${esc(fmtDT(n.time))}</small></div>`).join('')||'<div class="empty">No notifications yet</div>';
+  document.querySelectorAll('#bellList .it').forEach(el=>el.onclick=async()=>{
+    const n=NOTIFS[+el.dataset.i]; document.getElementById('bellPanel').classList.add('hidden');
+    if(!n.read) post({action:'markRead',token:SESSION.token,ids:[n.id]}).then(pollNotifs);
+    if(n.project&&n.project!==PROJECT){PROJECT=n.project;localStorage.setItem('project3A',PROJECT);await reload();}
+    if(/^msg:/.test(n.ref||'')){ showPage('messages'); location.hash='messages'; await renderMessages(); openThread(n.ref.slice(4)); return; }
+    if(n.ref){PENDING_OPEN=n.ref}
+    await reload();
+  });
+}
+document.getElementById('bellBtn').onclick=async e=>{e.stopPropagation();const pn=document.getElementById('bellPanel');pn.classList.toggle('hidden');if(!pn.classList.contains('hidden')){renderNotifs();await pollNotifs()}};
+document.addEventListener('click',e=>{const pn=document.getElementById('bellPanel');if(!pn.contains(e.target)&&e.target.id!=='bellBtn')pn.classList.add('hidden')});
+async function markAllRead(){await post({action:'markRead',token:SESSION.token});await pollNotifs()}
+setInterval(pollNotifs,25000);
+
+function openPw(){
+  current={sheet:'__pw'}; document.getElementById('mTitle').textContent='Change your password';
+  document.getElementById('mForm').innerHTML=buildForm([['Current password','password'],['New password','password'],['Confirm new password','password']],null,false);
+  setActions([],true,'Change password',false); document.getElementById('modalBg').style.display='flex';
+}
+async function savePw(d){
+  if((d['New password']||'').length<6){toast('New password must be at least 6 characters');return}
+  if(d['New password']!==d['Confirm new password']){toast('The new passwords do not match');return}
+  const j=await api({action:'changePassword',oldPassword:d['Current password'],newPassword:d['New password']}); if(!j) return; closeModal(); toast('Password changed');
+}
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeModal()});
+
+/* ---------- filters / nav ---------- */
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{ showPage(b.dataset.page); location.hash=b.dataset.page; renderAll(); });
+function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));cb()})}
+seg('vRange',()=>{setVisitRange();renderVisits()}); seg('pChan',()=>renderPromos());
+function fillSelect(id,items,allLabel,keep=true){const el=document.getElementById(id);const prev=el.value;el.innerHTML=(allLabel?`<option value="">${allLabel}</option>`:'')+items.map(i=>`<option value="${esc(i.v??i)}">${esc(i.l??i)}</option>`).join('');if(keep&&[...el.options].some(o=>o.value===prev))el.value=prev}
+function initFilters(){
+  const reps=repNames();
+  fillSelect('vRep',reps,'All sales reps');
+  const islands=[...new Set(DB['Sales Visits'].map(r=>r.Island).filter(Boolean))].sort();
+  fillSelect('vIslandF',islands,'All islands');
+  const dMonths=[...new Set([...DB['Social Posts'].map(r=>monthOf(postDay(r))),monthOf(todayISO),iso(new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1)).slice(0,7)].filter(Boolean))].sort();
+  const dm=document.getElementById('dMonth'); const had=dm.value;
+  fillSelect('dMonth',dMonths.map(m=>({v:m,l:monthName(m)})),null); if(!had) dm.value=dMonths.includes(monthOf(todayISO))?monthOf(todayISO):dMonths[dMonths.length-1]||'';
+}
+['vRep','vType','vOrd','vIslandF','vCat'].forEach(id=>document.getElementById(id).onchange=renderVisits);
+['vFrom','vTo'].forEach(id=>document.getElementById(id).onchange=()=>{document.querySelectorAll('#vRange button').forEach(b=>b.classList.remove('on'));renderVisits()});
+['dMonth','dPlatform'].forEach(id=>document.getElementById(id).onchange=renderSocial);
+document.getElementById('dUpload').onchange=()=>{const b=document.getElementById('dUpload').value;const ps=(DB['Social Posts']||[]).filter(r=>r['Import Batch']===b).map(postDay).filter(Boolean).sort();if(b&&ps.length){const m=monthOf(ps[0]);const dm=document.getElementById('dMonth');if(![...dm.options].some(o=>o.value===m))dm.add(new Option(monthName(m),m));dm.value=m}renderSocial()};
+['sPeriod','sArea','sGroup','sSeg','sBrand'].forEach(id=>document.getElementById(id).onchange=renderSales);
+
+/* ---------- chart helpers ---------- */
+Chart.defaults.font.family='Inter,system-ui,sans-serif'; Chart.defaults.color='#5f6672'; Chart.defaults.font.size=12;
+function chart(id,cfg){if(charts[id])charts[id].destroy();const base={responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#1f2937',padding:10,cornerRadius:8}},scales:{x:{grid:{display:false},border:{color:'#d5dae2'}},y:{grid:{color:'#eef0f3'},border:{display:false},beginAtZero:true}}};
+  cfg.options=deepMerge(base,cfg.options||{}); charts[id]=new Chart(document.getElementById(id),cfg)}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])){a[k]=deepMerge(a[k]||{},b[k])}else a[k]=b[k]}return a}
+const BAR={borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:28,borderColor:'#fff',borderWidth:{left:1,right:1}};
+
+/* ---------- OVERVIEW ---------- */
+function renderOverview(){
+  const mo=monthOf(todayISO); document.getElementById('ovMonth').textContent=monthName(mo);
+  const S=SALES[PROJECT]&&!SALES[PROJECT].empty?SALES[PROJECT]:null;
+  if(!S&&CFG.API_URL&&SESSION&&(hasTab('sales')||hasTab('overview'))&&!SALES[PROJECT]) loadSales().then(()=>{if(document.querySelector('.page.active').id==='page-overview'&&SALES[PROJECT]&&!SALES[PROJECT].empty)renderOverview()});
+  const v=DB['Sales Visits'].filter(r=>monthOf(toISO(r.Date))===mo);
+  const done=v.filter(r=>r.Status==='Completed'); const newConv=done.filter(r=>r['Visit Type']==='New Client'&&/convert/i.test(r.Outcome));
+  const t=DB['Social Posts'].filter(r=>monthOf(postDay(r))===mo);
+  const up=t.filter(r=>r.Status==='Published').length; const planned=t.length;
+  const run=DB.Promotions.filter(r=>r.Status!=='Planned'); const ro=sum(run,r=>num(r['Revenue (MVR)']))/Math.max(1,sum(run,r=>num(r['Budget (MVR)'])));
+  document.getElementById('ovKpis').innerHTML=
+    (S?(()=>{const L=lastFull(S);return kpi('Sales · '+MON_FULL[L],mvr(S.tot[L]),(targetFor(S,L)?`${pct(S.tot[L]/targetFor(S,L))} of target · `:'')+(L>0?delta(S.tot[L],S.tot[L-1]):''))})():'')+
+    kpi('Customer visits',done.length,`${v.filter(r=>r.Status==='Planned').length} planned · ${v.filter(r=>r['Visit Type']==='Existing Customer'&&r.Status==='Completed').length} existing / ${v.filter(r=>r['Visit Type']==='New Client'&&r.Status==='Completed').length} new`)+
+    kpi('New clients won',newConv.length,`${pct(newConv.length/Math.max(1,done.filter(r=>r['Visit Type']==='New Client').length))} conversion of new-client visits`)+
+    kpi('Posts published',`${up}/${planned}`,`<div class="progress"><div style="width:${pct(up/Math.max(1,planned))}"></div></div>`)+
+    kpi('Promotion ROAS',ro.toFixed(1)+'×',`${money(sum(run,r=>num(r['Revenue (MVR)'])))} from ${money(sum(run,r=>num(r['Budget (MVR)'])))} spend`);
+  const ins=[];const pend=DB['Social Posts'].filter(r=>r.Status==='Waiting Approval').length;if(pend)ins.push(insight('warn',isLead()?`<b>${pend}</b> design(s) waiting for your approval.`:`<b>${pend}</b> design(s) waiting for approval.`));if(S){ins.push(...salesStory(S,{m:lastFull(S),single:true,f:()=>true}).slice(0,3))}
+  ins.push(...visitInsights(v).slice(0,1),...socialInsights(mo,'').slice(0,1),...promoInsights(DB.Promotions).slice(0,1));
+  document.getElementById('ovInsights').innerHTML=ins.join('');
+  // feed
+  let feed=(DB['Activity Log']||[]).slice(0,25).map(l=>({t:l.Time,txt:`<b>${esc(l.Who)}</b> ${esc(String(l.Action).toLowerCase())} · ${esc(l.Sheet)}<br>${esc(l.Details)}`}));
+  if(!feed.length){feed=[...done.map(r=>({d:toISO(r.Date)+' '+r.Time,txt:`<b>${esc(r['Sales Rep'])}</b> visited ${esc(r.Customer)} <span class="pill ${r['Visit Type']==='New Client'?'p-warn':'p-info'}">${esc(r['Visit Type'])}</span><br>${esc(r.Outcome)}${num(r['Order Value (MVR)'])?' · '+money(num(r['Order Value (MVR)'])):''}`})),
+    ...t.filter(r=>r.Status==='Published').map(r=>({d:fmtDT(r['Published At']),txt:`Published “${esc(r.Title)}” on ${esc(r.Platform)}`}))].sort((a,b)=>b.d.localeCompare(a.d)).filter(x=>x.d<=todayISO+' 99').slice(0,25).map(x=>({t:x.d,txt:x.txt}))}
+  document.getElementById('ovFeed').innerHTML=feed.map(f=>`<li>${f.txt}<div class="t">${esc(fmtDT(f.t).slice(0,16))}</div></li>`).join('')||'<div class="empty">No updates yet</div>';
+  // today itinerary
+  document.getElementById('ovToday').textContent=TODAY.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'});
+  const today=DB['Sales Visits'].filter(r=>toISO(r.Date)===todayISO).sort((a,b)=>String(a.Time).localeCompare(b.Time));
+  document.getElementById('ovItin').innerHTML=today.map(itinRow).join('')||'<div class="empty">No visits scheduled for today</div>';
+  // design progress
+  document.getElementById('ovDesignMonth').textContent=monthName(mo);
+  document.getElementById('ovDesign').innerHTML=['Facebook','Instagram'].map(p=>{const pt=t.filter(r=>String(r.Platform).includes(p));const pc=pt.length;const pu=pt.filter(r=>r.Status==='Published').length;return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span><i class="dot" style="background:${PLAT_COLOR[p]||'var(--s4)'}"></i><b>${p}</b></span><span class="muted">${pu} of ${pc} published</span></div><div class="progress"><div style="width:${pct(pu/Math.max(1,pc,pt.length))};background:${PLAT_COLOR[p]||'var(--s4)'}"></div></div></div>`}).join('')+
+    `<div class="legend" style="margin-top:6px">${POST_STATUSES.map(st=>`<span class="pill ${STATUS_PILL[st]}">${st}: ${t.filter(r=>r.Status===st).length}</span>`).join('')}</div>`;
+}
+function itinRow(r){const st={Completed:'p-good',Planned:'p-info',Cancelled:'p-bad'}[r.Status]||'p-neutral';
+  return `<div class="row"><div class="time">${esc(r.Time||'')}</div><div style="flex:1"><b>${esc(r.Customer)}</b> <span class="pill ${r['Visit Type']==='New Client'?'p-warn':'p-info'}">${esc(r['Visit Type'])}</span><div class="muted">${esc(r['Sales Rep'])} · ${esc(r.Location)} · ${esc(r.Purpose)}</div>${r.Outcome?`<div>${esc(r.Outcome)}</div>`:''}</div><span class="pill ${st}">${esc(r.Status)}</span></div>`}
+
+/* ---------- VISITS ---------- */
+function visitInsights(v){const out=[];const done=v.filter(r=>r.Status==='Completed');if(!v.length)return [insight('info','No visits in this period.')];
+  const n=done.filter(r=>r['Visit Type']==='New Client');const conv=n.filter(r=>/convert/i.test(r.Outcome));
+  out.push(insight(conv.length?'good':'warn',`<b>${conv.length}</b> of ${n.length} new-client visits converted to a first order (${pct(conv.length/Math.max(1,n.length))}).`));
+  const byRep=groupSum(done,'Sales Rep',r=>num(r['Order Value (MVR)']));const reps=Object.entries(byRep).sort((a,b)=>b[1]-a[1]);
+  if(reps.length) out.push(insight('info',`<b>${esc(reps[0][0])}</b> brought in the most order value from visits: ${money(reps[0][1])}.`));
+  const canc=v.filter(r=>r.Status==='Cancelled').length;if(canc)out.push(insight('warn',`${canc} visit(s) cancelled – reschedule them in the itinerary.`));
+  const fu=v.filter(r=>r['Next Follow-up']&&toISO(r['Next Follow-up'])>=todayISO&&toISO(r['Next Follow-up'])<=addDays(todayISO,7));
+  if(fu.length)out.push(insight('info',`${fu.length} follow-up(s) due in the next 7 days: ${fu.slice(0,4).map(r=>esc(r.Customer)).join(', ')}${fu.length>4?'…':''}.`));
+  const share=done.length?n.length/done.length:0;out.push(insight(share>=0.3?'good':'warn',`${pct(share)} of completed visits were to new clients${share<0.3?' – aim for at least 30% to grow the customer base':''}.`));
+  return out}
+/* ---------- maps (Leaflet + OpenStreetMap, free) ---------- */
+const MV_CENTER=[4.1755,73.5093], MV_BOUNDS=[[4.1,73.32],[4.35,73.63]];
+let LEAF=null, VMAP=null, VLAYER=null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(window.L); if(LEAF) return LEAF;
+  LEAF=new Promise((res,rej)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
+    const j=document.createElement('script');j.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';j.onload=()=>res(window.L);j.onerror=()=>{LEAF=null;rej(new Error('Map could not load'))};document.head.appendChild(j)});
+  return LEAF;
+}
+function baseTiles(L){return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'})}
+function pinIcon(L,color,star){return L.divIcon({className:'vpin',html:`<div class="pin" style="background:${color}"><span>${star?'★':''}</span></div>`,iconSize:[26,34],iconAnchor:[13,32],tooltipAnchor:[0,-30]})}
+const isNewV=r=>r['Visit Type']==='New Client';
+const orderedV=r=>r.Ordered==='Yes'||(!r.Ordered&&num(r['Order Value (MVR)'])>0);
+function setVisitRange(){
+  const b=document.querySelector('#vRange .on'); if(!b) return; const v=b.dataset.v; let f='',t='';
+  if(v==='today'){f=t=todayISO} else if(v==='week'){f=startOfWeek(TODAY);t=addDays(f,6)} else if(v==='month'){f=monthOf(todayISO)+'-01';t=addDays(monthOf(addDays(f,32))+'-01',-1)}
+  else if(v==='last'){const lm=monthOf(addDays(monthOf(todayISO)+'-01',-1));f=lm+'-01';t=addDays(monthOf(todayISO)+'-01',-1)}
+  document.getElementById('vFrom').value=f; document.getElementById('vTo').value=t;
+}
+async function renderVisitMap(list){
+  const note=document.getElementById('vMapNote');
+  let L; try{L=await loadLeaflet()}catch(e){note.textContent='Map could not load – check the internet connection';return}
+  if(!VMAP){VMAP=L.map('vMap',{zoomControl:true,minZoom:12,maxBounds:MV_BOUNDS,maxBoundsViscosity:1}).setView(MV_CENTER,12);baseTiles(L).addTo(VMAP);VLAYER=L.layerGroup().addTo(VMAP)}
+  setTimeout(()=>VMAP.invalidateSize(),50);
+  VLAYER.clearLayers(); const pts=[];
+  list.filter(r=>r.Lat!==''&&r.Lat!=null&&!isNaN(parseFloat(r.Lat))&&r.Status!=='Cancelled').forEach(r=>{
+    const ll=[parseFloat(r.Lat),parseFloat(r.Lng)]; pts.push(ll); const nw=isNewV(r), od=orderedV(r);
+    const m=L.marker(ll,{icon:pinIcon(L,nw?'#f47230':'#0085c7',od)}).addTo(VLAYER);
+    m.bindTooltip(`<b style="font-size:14px">${esc(r.Customer||'Shop')}</b><br>📅 ${esc(r._d)}${r.Time?' · '+esc(r.Time):''}<br>👤 ${esc(r['Sales Rep']||'')}${r.Contact?`<br>📞 ${esc(r.Contact)}`:''}${r['Area / Road']||r.Location?`<br>📍 ${esc(r['Area / Road']||r.Location)}`:''}<br>${nw?'<b style="color:#d35400">New customer</b>':'Existing customer'}${od?` · <b style="color:#1a7f37">Order ${num(r['Order Value (MVR)'])?'MVR '+Math.round(num(r['Order Value (MVR)'])).toLocaleString():'✓'}</b>`:''}`,{className:'vtip',direction:'top'});
+    m.on('click',()=>openVisit(r._ref));
+  });
+  const missing=list.filter(r=>!(r.Lat!==''&&r.Lat!=null&&!isNaN(parseFloat(r.Lat)))).length;
+  note.textContent=`${pts.length} pin${pts.length===1?'':'s'}${missing?` · ${missing} visit(s) without a location`:''}`;
+  // map stays locked on the main area; it does not auto-zoom to pins
+}
+function renderVisits(){
+  if(!document.getElementById('vFrom').value&&!document.getElementById('vTo').value&&document.querySelector('#vRange .on')) setVisitRange();
+  const from=document.getElementById('vFrom').value,to=document.getElementById('vTo').value,rep=document.getElementById('vRep').value,type=document.getElementById('vType').value,ord=document.getElementById('vOrd').value,island=document.getElementById('vIslandF').value,cat=document.getElementById('vCat').value;
+  const all=DB['Sales Visits'].map(r=>({...r,_d:toISO(r.Date),_ref:r}));
+  let v=all.filter(r=>(!from||r._d>=from)&&(!to||r._d<=to));
+  if(rep)v=v.filter(r=>r['Sales Rep']===rep); if(type)v=v.filter(r=>r['Visit Type']===type); if(ord)v=v.filter(r=>ord==='Yes'?orderedV(r):!orderedV(r));
+  if(island)v=v.filter(r=>(r.Island||'')===island); if(cat)v=v.filter(r=>(r.Category||'')===cat);
+  const live=v.filter(r=>r.Status!=='Cancelled'); const done=live.filter(r=>r.Status==='Completed');
+  const nw=live.filter(isNewV), ex=live.filter(r=>!isNewV(r)); const nwOrd=nw.filter(orderedV);
+  const shops=new Set(nw.map(r=>String(r.Customer).trim().toLowerCase())).size;
+  document.getElementById('vKpis').innerHTML=
+    kpi('New customers',shops,`${nw.length} new-customer visit${nw.length===1?'':'s'}`)+
+    kpi('Ordered on first visit',nwOrd.length,`${pct(nwOrd.length/Math.max(1,nw.length))} of new customers · ${money(sum(nw,r=>num(r['Order Value (MVR)'])))}`)+
+    kpi('Existing customer visits',ex.length,`${money(sum(ex,r=>num(r['Order Value (MVR)'])))} in orders`)+
+    kpi('Total visits',live.length,`${done.length} completed · ${live.filter(r=>r.Status==='Planned').length} planned`)+
+    kpi('Order value from visits',money(sum(live,r=>num(r['Order Value (MVR)']))),`${live.filter(orderedV).length} orders`);
+  renderVisitMap(v);
+  // new customers per month (last 12 months, respects rep filter)
+  const base=all.filter(r=>r.Status!=='Cancelled'&&isNewV(r)&&(!rep||r['Sales Rep']===rep));
+  const months=[];for(let i=11;i>=0;i--){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+  const shopsIn=m=>{const o={};base.filter(r=>monthOf(r._d)===m).forEach(r=>{const k=String(r.Customer).trim().toLowerCase();o[k]=o[k]||orderedV(r)});return o};
+  const cnt=(m,mode)=>{const o=shopsIn(m);return Object.keys(o).filter(k=>mode==='ordered'?o[k]:mode==='none'?!o[k]:true).length};   // each shop once: ordered if any of its visits that month ordered
+  chart('vNewChart',{type:'bar',data:{labels:months.map(m=>new Date(m+'-01T00:00').toLocaleDateString('en',{month:'short',year:'2-digit'})),datasets:[
+    {label:'Ordered on first visit',data:months.map(m=>cnt(m,'ordered')),backgroundColor:'#00b894',...BAR,stack:'a'},
+    {label:'No order yet',data:months.map(m=>cnt(m,'none')),backgroundColor:'#f9b27c',...BAR,stack:'a'}]},
+    options:{scales:{x:{stacked:true},y:{stacked:true,ticks:{precision:0}}}}});
+  const ins=visitInsights(v); const tm=months[11],lm=months[10]; const a=cnt(tm,'all'),b=cnt(lm,'all');
+  ins.unshift(insight(a>=b?'good':'warn',`<b>${a}</b> new customer${a===1?'':'s'} this month${b?` (last month: ${b})`:''}.`));
+  document.getElementById('vInsights').innerHTML=ins.join('');
+  const catPill=r=>r.Category?`<span class="pill ${r.Category==='Wholesale'?'p-info':'p-neutral'}">${esc(r.Category)}</span>`:'<span class="muted">–</span>';
+  const rows=v.slice().sort((a,b)=>(b._d+(b.Time||'')).localeCompare(a._d+(a.Time||'')));
+  document.getElementById('vLogNote').textContent=`${rows.length} visit${rows.length===1?'':'s'} shown`;
+  document.getElementById('vTable').innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Sales Rep</th><th>Island / division</th><th>Customer / business</th><th>Contact</th><th>Type</th><th>Purpose</th><th class="num">Order (MVR)</th><th>Outcome</th><th>Next visit</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r._d}${r.Time?`<br><span class="muted">${esc(r.Time)}</span>`:''}</td><td>${esc(r['Sales Rep']||'')}</td><td>${esc(r.Island||r['Area / Road']||r.Location||'')}</td><td><b>${esc(r.Customer||'')}</b> ${isNewV(r)?'<span class="pill p-good">New</span>':''}${r.Lat?' 📍':''}</td><td>${esc(r.Contact||'')}</td><td>${catPill(r)}</td><td>${esc(r.Purpose||'')}</td><td class="num">${num(r['Order Value (MVR)'])?kfmt(num(r['Order Value (MVR)'])):orderedV(r)?'✓':'–'}</td><td>${esc(r.Outcome||'')}</td><td>${esc(toISO(r['Next Follow-up'])||'')}</td><td><button class="btn sm" data-id="${esc(r.ID)}">${canEditRow('Sales Visits',r)?'Edit':'View'}</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No visits in this view</div>';
+  document.querySelectorAll('#vTable button').forEach(b=>b.onclick=()=>openVisit(DB['Sales Visits'].find(r=>String(r.ID)===b.dataset.id)));
+}
+/* ---------- visit form with Google shop search + pin ---------- */
+const ISLANDS=['Malé','Hulhumalé','Villingili','Hulhulé','Thilafushi','Gulhifalhu','Maafushi','Guraidhoo','Thulusdhoo','Himmafushi','Kaashidhoo','Dhiffushi','Huraa','Addu City','Fuvahmulah','Kulhudhuffushi','Thinadhoo','Naifaru','Eydhafushi','Hithadhoo'];
+let PICK=null;
+function vf(name,label,input,cls){return `<label class="${cls||''}">${label}${input}</label>`}
+function openVisit(row){
+  current={sheet:'Sales Visits',row:row||null};
+  const editable=row?canEditRow('Sales Visits',row):canWrite('Sales Visits'); const ro=editable?'':' disabled';
+  const r=row||{}; const val=k=>esc(r[k]!==undefined&&r[k]!==null?r[k]:'');
+  const now=new Date(); const reps=ROLE()==='sales'?[SESSION&&SESSION.user.name||'']:repNames();
+  if(r['Sales Rep']&&!reps.includes(r['Sales Rep'])) reps.unshift(r['Sales Rep']);
+  const sel=(n,opts,cur)=>`<select name="${n}"${ro}>${opts.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${v==cur?'selected':''}>${esc(l)}</option>`}).join('')}</select>`;
+  const ordered=r.Ordered||(num(r['Order Value (MVR)'])>0?'Yes':'No');
+  openModal(row?(editable?'Update visit':'Visit'):'New visit',
+    vf('Date','Date',`<input type="date" name="Date" value="${esc(row?toISO(r.Date):todayISO)}"${ro}>`)+
+    vf('Time','Time',`<input type="time" name="Time" value="${row?val('Time'):String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')}"${ro}>`)+
+    vf('','Sales Rep',sel('Sales Rep',reps,r['Sales Rep']||(ROLE()==='sales'?reps[0]:'')))+
+    vf('','New lead?',sel('Visit Type',[['New Client','New customer (first visit)'],['Existing Customer','Existing customer']],r['Visit Type']||'New Client'))+
+    vf('','Business type',sel('Category',[['','— select —'],['Retail','Retail'],['Wholesale','Wholesale']],r.Category||''))+
+    `<div class="vsec">🏪 Shop</div>
+    <label class="full">Shop name – type it and pick from Google<div style="display:flex;gap:8px"><input name="Customer" id="vShop" value="${val('Customer')}" placeholder="e.g. Fihaara Shop" autocomplete="off" style="flex:1"${ro}>${editable?'<button class="btn" type="button" onclick="vSearch()">🔎 Search</button>':''}</div></label>
+    <div class="full vres hidden" id="vRes"></div>
+    <label>Road / area ${editable?'<small class="muted">(if the shop is not on Google)</small>':''}<input name="Area / Road" id="vArea" value="${val('Area / Road')}" placeholder="e.g. Majeedhee Magu"${ro}></label>
+    <label>Island / division<input name="Island" id="vIsland" list="islandList" value="${val('Island')||(row?'':'Malé')}"${ro}><datalist id="islandList">${ISLANDS.map(i=>`<option value="${i}">`).join('')}</datalist></label>
+    ${editable?`<div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" onclick="vFindArea()">📍 Find road/area on map</button><button class="btn sm" type="button" onclick="vMyLocation()">📌 Use my current location</button><span class="muted" style="font-size:12px;align-self:center">You can also drag the pin or click the map.</span></div>`:''}
+    <div class="full" id="vPickMap"></div>
+    <input type="hidden" name="Lat" id="vLat" value="${val('Lat')}"><input type="hidden" name="Lng" id="vLng" value="${val('Lng')}"><input type="hidden" name="Place ID" id="vPid" value="${val('Place ID')}"><input type="hidden" name="Location" id="vLoc" value="${val('Location')}">
+    <label>Contact number<input type="tel" name="Contact" id="vTel" value="${val('Contact')}" placeholder="e.g. 7771234"${ro}></label>
+    <label>Purpose<input name="Purpose" value="${val('Purpose')}" placeholder="Introduce products, take order…"${ro}></label>
+    <div class="vsec">🧾 Visit result</div>
+    <label>Status${sel('Status',['Completed','Planned','Cancelled'],r.Status||'Completed')}</label>
+    <label>Order on this visit?${sel('Ordered',[['Yes','Yes – they ordered / bought'],['No','No order']],ordered)}</label>
+    <label>Order value (MVR)<input type="number" name="Order Value (MVR)" value="${val('Order Value (MVR)')}" min="0"${ro}></label>
+    <label>Next follow-up<input type="date" name="Next Follow-up" value="${esc(toISO(r['Next Follow-up'])||'')}"${ro}></label>
+    <label class="full">Order details<textarea name="Order Details" rows="2" placeholder="Items and quantities">${val('Order Details')}</textarea></label>
+    <label class="full">Outcome / notes<textarea name="Outcome" rows="2"${ro}>${val('Outcome')}</textarea></label>`,
+    'Save visit',true);
+  if(!editable) document.querySelectorAll('#mForm textarea').forEach(t=>t.disabled=true);
+  setActions([],editable,'Save visit',editable&&row&&isLead());
+  const shop=document.getElementById('vShop'); if(editable) shop.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();vSearch()}});
+  initPickMap(editable);
+}
+async function initPickMap(editable){
+  let L; try{L=await loadLeaflet()}catch(e){document.getElementById('vPickMap').innerHTML='<div class="empty">Map could not load</div>';return}
+  if(PICK){PICK.map.remove();PICK=null}
+  const lat=parseFloat(document.getElementById('vLat').value), lng=parseFloat(document.getElementById('vLng').value); const has=!isNaN(lat)&&!isNaN(lng);
+  const map=L.map('vPickMap').setView(has?[lat,lng]:MV_CENTER,has?17:13); baseTiles(L).addTo(map);
+  const isNew=()=>document.querySelector('#mForm [name="Visit Type"]').value==='New Client';
+  const mk=L.marker(has?[lat,lng]:MV_CENTER,{draggable:editable,icon:pinIcon(L,isNew()?'#f47230':'#0085c7',false),opacity:has?1:.45}).addTo(map);
+  PICK={map,mk,L};
+  if(editable){mk.on('dragend',()=>setPin(mk.getLatLng().lat,mk.getLatLng().lng,true)); map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng,true));
+    document.querySelector('#mForm [name="Visit Type"]').onchange=()=>mk.setIcon(pinIcon(L,isNew()?'#f47230':'#0085c7',false));}
+  setTimeout(()=>map.invalidateSize(),80);
+}
+function setPin(lat,lng,manual,zoom){
+  document.getElementById('vLat').value=(+lat).toFixed(6); document.getElementById('vLng').value=(+lng).toFixed(6);
+  if(manual) document.getElementById('vPid').value='';
+  if(PICK){PICK.mk.setLatLng([lat,lng]).setOpacity(1); PICK.map.setView([lat,lng],zoom||Math.max(PICK.map.getZoom(),16))}
+}
+async function vSearch(){
+  const q=document.getElementById('vShop').value.trim(); const box=document.getElementById('vRes'); if(q.length<2){toast('Type the shop name');return}
+  box.classList.remove('hidden'); box.innerHTML='<div class="muted">Searching Google…</div>';
+  const isl=document.getElementById('vIsland').value.trim();
+  const j=await api({action:'placeSearch',q:q+(isl?', '+isl:'')}); if(!j){box.classList.add('hidden');return}
+  const res=(j.results||[]).filter(x=>x.kind!=='area'); const areas=(j.results||[]).filter(x=>x.kind==='area');
+  box.innerHTML=(res.map((x,i)=>`<div data-i="${i}"><b>${esc(x.name)}</b><small>${esc(x.address)}${x.phone?' · 📞 '+esc(x.phone):''}</small></div>`).join('')||`<div class="muted" style="cursor:default">Not found on Google – that's OK. Type the <b>road / area</b> and island below, then click <b>📍 Find road/area on map</b> (or use your location).</div>`)+
+    (areas.length&&!res.length?areas.slice(0,3).map((x,i)=>`<div data-a="${i}"><b>📍 ${esc(x.address)}</b><small>use this area for the pin</small></div>`).join(''):'');
+  box.querySelectorAll('[data-i]').forEach(d=>d.onclick=()=>{const x=res[+d.dataset.i];
+    document.getElementById('vShop').value=x.name; document.getElementById('vLoc').value=x.address; document.getElementById('vPid').value=x.placeId||'';
+    if(x.phone&&!document.getElementById('vTel').value) document.getElementById('vTel').value=x.phone;
+    const parts=x.address.split(',').map(t=>t.trim()); if(!document.getElementById('vArea').value&&parts.length>2) document.getElementById('vArea').value=parts[parts.length-3]||'';
+    setPin(x.lat,x.lng,false,18); box.classList.add('hidden'); toast('Shop found on Google ✓');});
+  box.querySelectorAll('[data-a]').forEach(d=>d.onclick=()=>{const x=areas[+d.dataset.a]; document.getElementById('vLoc').value=x.address; setPin(x.lat,x.lng,true,17); box.classList.add('hidden'); toast('Pin placed – drag it to the exact shop')});
+}
+async function vFindArea(){
+  const a=document.getElementById('vArea').value.trim(), isl=document.getElementById('vIsland').value.trim(); if(!a&&!isl){toast('Type the road / area first');return}
+  const j=await api({action:'placeSearch',q:[a,isl].filter(Boolean).join(', '),area:true}); if(!j) return;
+  const x=(j.results||[])[0]; if(!x){toast('Area not found – drag the pin to the right place');return}
+  document.getElementById('vLoc').value=x.address; setPin(x.lat,x.lng,true,17); toast('Pin placed on '+x.address.split(',')[0]+' – drag it to the exact shop');
+}
+function vMyLocation(){
+  if(!navigator.geolocation){toast('Location is not available on this device');return}
+  toast('Getting your location…');
+  navigator.geolocation.getCurrentPosition(p=>{setPin(p.coords.latitude,p.coords.longitude,true,18);toast('Pin set to your current location ✓')},()=>toast('Could not get your location – allow location access'),{enableHighAccuracy:true,timeout:15000});
+}
+/* ---------- import from the Daily Sales Visit Report Excel ---------- */
+const ISLAND_COORDS={'male':[4.1755,73.5093],'hulhumale':[4.2105,73.5407],'hulhumale phase 2':[4.238,73.552],'villimale':[4.1769,73.479],'villingili':[4.1769,73.479],'gulhifalhu':[4.18,73.47]};
+function islandLatLng(name){const k=String(name||'').toLowerCase().replace(/[éè]/g,'e').replace(/\s+/g,' ').trim();const c=ISLAND_COORDS[k];return c?[c[0]+(Math.random()-0.5)*0.008,c[1]+(Math.random()-0.5)*0.008]:null;}
+function xlNum(v){if(v==null||v==='')return '';const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?'':n;}
+function xlDate(v){return (v===''||v==null)?'':toISO(v);}
+function yesNo(v){return /^(y|yes|true|1|ordered|order recieved|order received)/i.test(String(v==null?'':v).trim())?'Yes':'No';}
+function importXlsx(file){
+  if(!file)return;
+  if(typeof XLSX==='undefined'){toast('Excel reader is still loading – try again in a moment');return;}
+  const fr=new FileReader();
+  fr.onerror=()=>toast('Could not read that file');
+  fr.onload=e=>{
+    let wb; try{wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});}catch(err){toast('That file is not a valid Excel workbook');return;}
+    let rows=null;
+    for(const nm of wb.SheetNames){
+      const aoa=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,blankrows:false,defval:''});
+      const idx=aoa.findIndex(r=>{const l=r.map(c=>String(c).toLowerCase().trim());return l.includes('date')&&l.some(c=>c.startsWith('customer'));});
+      if(idx>=0){rows=aoa.slice(idx);break;}
+    }
+    if(!rows||rows.length<2){toast('No visit table found. Use the Daily Sales Visit Report (Master Log sheet).');return;}
+    const H=rows[0].map(c=>String(c).toLowerCase().replace(/\s+/g,' ').trim());
+    const col=(...names)=>{for(const n of names){const i=H.indexOf(n);if(i>=0)return i;}for(const n of names){const i=H.findIndex(h=>h.startsWith(n));if(i>=0)return i;}return -1;};
+    const ci={date:col('date'),rep:col('sales rep'),island:col('shop / division','shop/division','division','island'),cust:col('customer / business name','customer'),contact:col('contact person','contact'),type:col('type'),purpose:col('purpose of visit','purpose'),ord:col('order placed'),val:col('order value'),out:col('outcome'),next:col('next visit / follow-up','next visit','follow-up'),lead:col('new lead')};
+    const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';
+    const visits=rows.slice(1).map(r=>{
+      const cust=g(r,ci.cust); if(!cust) return null;
+      const t=g(r,ci.type).toLowerCase(); const cat=/whole/.test(t)?'Wholesale':/retail/.test(t)?'Retail':g(r,ci.type);
+      const isNew=yesNo(g(r,ci.lead))==='Yes'||/new customer/i.test(g(r,ci.purpose));
+      const ll=islandLatLng(g(r,ci.island));
+      return {Date:xlDate(ci.date>=0?r[ci.date]:''),'Sales Rep':g(r,ci.rep),Island:g(r,ci.island),Customer:cust,Contact:g(r,ci.contact),Category:cat,Purpose:g(r,ci.purpose),'Visit Type':isNew?'New Client':'Existing Customer',Ordered:yesNo(g(r,ci.ord)),'Order Value (MVR)':xlNum(ci.val>=0?r[ci.val]:''),Outcome:g(r,ci.out),'Next Follow-up':xlDate(ci.next>=0?r[ci.next]:''),Status:'Completed',Lat:ll?ll[0].toFixed(6):'',Lng:ll?ll[1].toFixed(6):''};
+    }).filter(Boolean);
+    if(!visits.length){toast('No visit rows found in the file');return;}
+    confirmImport(visits,file.name);
+  };
+  fr.readAsArrayBuffer(file);
+}
+/* ---------- previous Excel uploads ---------- */
+let UPLOADS=[], UP_CURRENT='', OLD_VIEW=null, LIVE_VISITS=null;
+async function loadUploads(){
+  const sel=document.getElementById('vUpload'); if(!sel) return;
+  if(!CFG.API_URL||!SESSION||!hasTab('visits')){sel.classList.add('hidden');return}
+  const j=await post({action:'uploads',project:PROJECT,token:SESSION.token}).catch(()=>null);
+  if(!j||!j.ok){sel.classList.add('hidden');return}
+  UPLOADS=j.uploads||[]; UP_CURRENT=j.current||'';
+  const d=x=>{const t=localDT(x.at);return t?t.slice(0,10)+' '+t.slice(11,16):''};
+  sel.innerHTML=UPLOADS.map((x,i)=>`<option value="${esc(x.id)}">${i===0?'📄 Latest: ':'🗂 '}${esc(x.name)} · ${esc(d(x))} (${esc(x.rows)} rows)</option>`).join('');
+  sel.value=OLD_VIEW?OLD_VIEW.id:UP_CURRENT; sel.classList.toggle('hidden',UPLOADS.length<1);
+  document.getElementById('vDelUpload').classList.toggle('hidden',!(UPLOADS.length&&isLead()));
+}
+async function deleteUpload(){
+  const id=document.getElementById('vUpload').value; const u=UPLOADS.find(x=>x.id===id); if(!u) return;
+  const latest=id===UP_CURRENT, prev=UPLOADS[1];
+  if(!confirm(`Delete the whole upload "${u.name}" (${u.rows} visits)?\n\n`+(latest?(prev?`The previous upload "${prev.name}" will be shown again.`:'There is no earlier upload, so these visits will disappear from the dashboard.'):'It will be removed from the list of earlier uploads.')+`\n\nThe rows are kept in the "Visits Backup" tab of the Google Sheet.`)) return;
+  const j=await api({action:'deleteUpload',batch:id}); if(!j) return;
+  toast(`Upload deleted (${j.removed} visits)`+(j.restored?` – previous upload restored (${j.restored} visits)`:''),6000);
+  OLD_VIEW=null; LIVE_VISITS=null; await reload();
+}
+function showOldBanner(){
+  const b=document.getElementById('vOldBanner'); if(!b) return;
+  b.classList.toggle('hidden',!OLD_VIEW);
+  if(OLD_VIEW) b.innerHTML=`🗂 <span>Viewing an <b>earlier upload</b>: ${esc(OLD_VIEW.name)} – ${OLD_VIEW.rows.length} visits (read-only).</span><button class="btn sm" style="margin-left:auto" onclick="pickUpload(UP_CURRENT)">Back to latest</button>`;
+  const ib=document.getElementById('vImportBtn'); if(ib) ib.style.display=OLD_VIEW?'none':'';
+  document.querySelectorAll('#page-visits [data-write]').forEach(el=>{if(OLD_VIEW)el.dataset.oldhide='1',el.style.display='none';else if(el.dataset.oldhide){el.style.display='';delete el.dataset.oldhide}});
+}
+async function pickUpload(id){
+  const sel=document.getElementById('vUpload');
+  if(!id||id===UP_CURRENT){ if(OLD_VIEW&&LIVE_VISITS){DB['Sales Visits']=LIVE_VISITS;} OLD_VIEW=null; LIVE_VISITS=null; if(sel)sel.value=UP_CURRENT; showOldBanner(); initFilters(); renderVisits(); return; }
+  const u=UPLOADS.find(x=>x.id===id); toast('Loading '+(u?u.name:'upload')+'…');
+  const j=await api({action:'uploadRows',batch:id}); if(!j){if(sel)sel.value=OLD_VIEW?OLD_VIEW.id:UP_CURRENT;return}
+  if(!OLD_VIEW) LIVE_VISITS=DB['Sales Visits'];
+  OLD_VIEW={id,name:u?u.name+' · '+(localDT(u.at)||'').slice(0,10):'earlier upload',rows:j.rows};
+  DB['Sales Visits']=j.rows; showOldBanner(); initFilters();
+  const all=document.querySelector('#vRange button[data-v="all"]'); if(all) all.click(); else renderVisits();
+}
+function confirmImport(visits,fname){
+  const nNew=visits.filter(v=>v['Visit Type']==='New Client').length, nOrd=visits.filter(v=>v.Ordered==='Yes').length;
+  const prev=visits.slice(0,8).map(v=>`<tr><td>${esc(v.Date)}</td><td>${esc(v['Sales Rep'])}</td><td>${esc(v.Island)}</td><td><b>${esc(v.Customer)}</b></td><td>${esc(v.Category||'')}</td><td>${v['Visit Type']==='New Client'?'<span class="pill p-good">New</span>':'Existing'}</td><td class="num">${num(v['Order Value (MVR)'])?kfmt(num(v['Order Value (MVR)'])):v.Ordered==='Yes'?'✓':'–'}</td></tr>`).join('');
+  openModal('Import visits from Excel',
+    `<div class="full"><b>${visits.length}</b> visit${visits.length===1?'':'s'} found in <b>${esc(fname)}</b> — ${nNew} new customer${nNew===1?'':'s'}, ${nOrd} order${nOrd===1?'':'s'}.</div>
+     <div class="full muted" style="font-size:12px;line-height:1.5">Imported visits are saved as <b>Completed</b>. Pins are placed at the island centre — open a visit afterwards to pin the exact shop. This <b>replaces the visits from your previous Excel upload</b> — the old ones are backed up in the <b>Visits Backup</b> tab of the Google Sheet. Visits added by hand are kept. Every row of the file is imported (two identical orders are both kept); uploading a file that was already uploaded is refused.</div>
+     <div class="full tablewrap"><table><thead><tr><th>Date</th><th>Rep</th><th>Island</th><th>Customer</th><th>Type</th><th>New?</th><th class="num">Order</th></tr></thead><tbody>${prev}</tbody></table>${visits.length>8?`<div class="muted" style="padding:8px 12px">…and ${visits.length-8} more</div>`:''}</div>`,
+    '',true);
+  setActions([['Import '+visits.length+' visits','primary',()=>runImport(visits,fname)]],false,'',false);
+}
+async function runImport(visits,fname){
+  const btns=[...document.querySelectorAll('.modal .actions button')]; btns.forEach(b=>b.disabled=true); if(btns[0])btns[0].textContent='Importing… please wait';
+  try{
+    const res=await api({action:'importVisits',rows:visits,fileName:fname||''}); if(!res) return;
+    if(res.demo){visits.forEach((v,i)=>DB['Sales Visits'].push({...v,ID:'imp'+Date.now()+i}));closeModal();initFilters();renderAll();toast(visits.length+' visits imported (offline preview)');return;}
+    if(res.unchanged){closeModal();toast(res.duplicateOf?`Not uploaded – this file was already uploaded ("${res.duplicateOf}", ${(localDT(res.duplicateAt)||'').replace('T',' ')})`+(res.isLatest?'':'. Pick it from the upload list to view it.'):'This file is already uploaded – no changes made',8000);return;}
+    closeModal(); toast((res.imported!=null?res.imported:visits.length)+' visits imported ✓'+(res.replaced?` · ${res.replaced} from the previous upload backed up & replaced`:'')+(res.skippedDuplicates?` · ${res.skippedDuplicates} duplicate row(s) in the file skipped`:''),6000); await reload();
+  } finally { btns.forEach(b=>b.disabled=false) }
+}
+
+/* ---------- SOCIAL MEDIA ---------- */
+function postDay(p){return (localDT(p['Scheduled Time'])||toISO(p['Post Date'])||localDT(p['Published At'])||'').slice(0,10)}
+function thumb(p,w){return p['Design File ID']&&p['Design Type']!=='video'?`https://drive.google.com/thumbnail?id=${encodeURIComponent(p['Design File ID'])}&sz=w${w||400}`:''}
+function platColor(pl){pl=String(pl);return pl.includes('Facebook')&&pl.includes('Instagram')?'#6a4ce2':pl.includes('Instagram')?'#f47230':'#257de0'}
+function socialInsights(mo,plat){
+  const upSel=document.getElementById('dUpload').value;
+  const all=(DB['Social Posts']||[]).filter(r=>!upSel||r['Import Batch']===upSel); const t=all.filter(r=>monthOf(postDay(r))===mo&&(!plat||String(r.Platform).includes(plat))); const out=[];
+  const wait=all.filter(r=>r.Status==='Waiting Approval'); if(wait.length) out.push(insight('warn',isLead()?`<b>${wait.length}</b> design(s) waiting for your approval: ${wait.slice(0,3).map(r=>esc(r.Title)).join(', ')}.`:`<b>${wait.length}</b> design(s) waiting for approval.`));
+  const chg=all.filter(r=>r.Status==='Changes Requested'); if(chg.length) out.push(insight('bad',`<b>${chg.length}</b> design(s) need changes: ${chg.slice(0,3).map(r=>esc(r.Title)).join(', ')}.`));
+  const fail=all.filter(r=>r.Status==='Publish Failed'); if(fail.length) out.push(insight('bad',`<b>${fail.length}</b> post(s) failed to publish – open them to see why and retry.`));
+  const late=all.filter(r=>['Brief','In Design','Changes Requested'].includes(r.Status)&&toISO(r['Post Date'])&&toISO(r['Post Date'])<=addDays(todayISO,2)); if(late.length) out.push(insight('warn',`<b>${late.length}</b> brief(s) due within 2 days still not designed: ${late.slice(0,3).map(r=>`${esc(r.Title)} (${toISO(r['Post Date'])})`).join(', ')}.`));
+  const sch=all.filter(r=>r.Status==='Scheduled'&&postDay(r)<=addDays(todayISO,7)); if(sch.length) out.push(insight('info',`<b>${sch.length}</b> post(s) scheduled in the next 7 days.`));
+  const pub=t.filter(r=>r.Status==='Published'); out.push(insight(pub.length>=t.filter(r=>postDay(r)<=todayISO).length?'good':'warn',`<b>${pub.length}</b> of ${t.length} planned posts published this month.`));
+  const br=all.filter(r=>r.Status==='Brief').length; if(br&&ROLE()==='designer') out.push(insight('info',`<b>${br}</b> new brief(s) waiting for you to start.`));
+  const byP={}; pub.forEach(r=>{(byP[r.Platform]=byP[r.Platform]||[]).push(num(r.Engagements)/Math.max(1,num(r.Reach)))}); const er=Object.entries(byP).map(([p,a])=>[p,sum(a,x=>x)/a.length]).sort((a,b)=>b[1]-a[1]);
+  if(er.length&&er[0][1]>0) out.push(insight('good',`<b>${esc(er[0][0])}</b> posts have the best engagement rate (${pct(er[0][1],1)} of reach).`));
+  return out;
+}
+function postChip(r){const d=postDay(r);const dt=d?new Date(d+'T12:00'):null;const DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const tip=[d,r.Platform,r.Title,r['Content Type'],r.Designer&&'Designer: '+r.Designer,r.Status==='Publish Failed'&&'⚠ Publish failed'].filter(Boolean).join('\n');return `<div class="chip ${r.Status==='Publish Failed'?'bad':''} ${d===todayISO?'today':''}" data-id="${esc(r.ID)}" style="--c:${platColor(r.Platform)}" title="${esc(tip)}">${dt?`<span class="dw">${DW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mo">${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getMonth()]}</span>`:'<span class="dn">?</span>'}</div>`}
+function postCard(r){const th=thumb(r,300);return `<div class="task" data-id="${esc(r.ID)}" style="border-left:3px solid ${platColor(r.Platform)}">${th?`<img class="thumb" src="${th}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<b>${esc(r.Title||'Untitled')}</b>${esc(r.Platform)} · ${esc(r['Content Type']||'')}<br><span class="muted">${postDay(r)}${r.Designer?' · '+esc(r.Designer):''}</span>${r.Status==='Publish Failed'?'<br><span class="pill p-bad">Publish failed</span>':''}</div>`}
+function renderSocial(){
+  const mo=document.getElementById('dMonth').value,plat=document.getElementById('dPlatform').value;
+  renderPostSheet(document.getElementById('dUpload').value);
+  const upSel=document.getElementById('dUpload').value;
+  const all=(DB['Social Posts']||[]).filter(r=>!upSel||r['Import Batch']===upSel); const t=all.filter(r=>monthOf(postDay(r))===mo&&(!plat||String(r.Platform).includes(plat)));
+  const cnt=st=>t.filter(r=>r.Status===st).length; const pub=t.filter(r=>r.Status==='Published');
+  document.getElementById('dKpis').innerHTML=kpi('Planned this month',t.length,`${cnt('Brief')} briefs not started`)+kpi('In design',cnt('In Design')+cnt('Changes Requested'),`${cnt('Changes Requested')} need changes`)+
+    kpi('Waiting approval',all.filter(r=>r.Status==='Waiting Approval').length,'all months')+kpi('Approved / scheduled',cnt('Approved')+cnt('Scheduled'),`${cnt('Scheduled')} scheduled`)+
+    kpi('Published',pub.length,`<div class="progress"><div style="width:${pct(pub.length/Math.max(1,t.length))};background:var(--good)"></div></div>`)+kpi('Reach',kfmt(sum(pub,r=>num(r.Reach))),`${kfmt(sum(pub,r=>num(r.Engagements)))} engagements`);
+  document.getElementById('dLegend').innerHTML='<span><i class="dot" style="background:#257de0"></i>Facebook</span><span><i class="dot" style="background:#f47230"></i>Instagram</span><span><i class="dot" style="background:#6a4ce2"></i>Facebook + Instagram</span>'+POST_STATUSES.map(s=>`<span class="pill ${STATUS_PILL[s]}">${s}</span>`).join('');
+  if(mo){const [y,m]=mo.split('-').map(Number);const offset=(new Date(y,m-1,1).getDay()+1)%7;const dim=new Date(y,m,0).getDate();
+    let h=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'].map(d=>`<div class="dow">${d}</div>`).join('');
+    for(let i=0;i<offset;i++)h+='<div class="day out"></div>';
+    for(let d=1;d<=dim;d++){const ds=`${mo}-${String(d).padStart(2,'0')}`;const evs=t.filter(c=>postDay(c)===ds);
+      h+=`<div class="day ${ds===todayISO?'today':''}"><div class="num">${d}</div>${evs.map(c=>{const th=thumb(c,200);const tm=localDT(c['Scheduled Time']).slice(11,16);return `<div class="ev" style="border-color:${platColor(c.Platform)}" data-id="${esc(c.ID)}" title="${esc(c.Concept||c.Caption||'')}"><b>${esc(c.Title||'Untitled')}</b>${tm?' · '+tm:''}<br>${th?`<img src="${th}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span class="pill ${STATUS_PILL[c.Status]||'p-neutral'}">${esc(c.Status)}</span></div>`}).join('')}</div>`}
+    document.getElementById('dCal').innerHTML=h;
+    document.querySelectorAll('#dCal .ev').forEach(el=>el.onclick=()=>openPost(all.find(r=>r.ID===el.dataset.id)));
+  }
+  const cols=POST_STATUSES.map(s=>[s,t.filter(r=>r.Status===s||(s==='Approved'&&r.Status==='Publish Failed')).sort((a,b)=>postDay(a).localeCompare(postDay(b)))]);
+  document.getElementById('dKanban').innerHTML=cols.map(([s,items])=>`<div class="col" style="--w:${1+Math.min(items.length,40)/8}"><h4>${s}<span>${items.length}</span></h4><div class="chips">${items.map(postChip).join('')||'<span class="muted" style="font-size:12px">–</span>'}</div></div>`).join('');
+  document.querySelectorAll('#dKanban .chip').forEach(el=>el.onclick=()=>openPost(all.find(r=>r.ID===el.dataset.id)));
+  const pl=['Facebook','Instagram','Facebook + Instagram'];
+  chart('dChart',{type:'bar',data:{labels:pl,datasets:[{label:'Reach',data:pl.map(p=>sum(pub.filter(r=>r.Platform===p),r=>num(r.Reach))),backgroundColor:pl.map(platColor),...BAR},{label:'Engagements',data:pl.map(p=>sum(pub.filter(r=>r.Platform===p),r=>num(r.Engagements))),backgroundColor:'#8a919e',...BAR}]},options:{plugins:{legend:{display:true,position:'top',align:'start',labels:{boxWidth:10,boxHeight:10}}}}});
+  document.getElementById('dInsights').innerHTML=socialInsights(mo,plat).join('');
+}
+function openPost(p){
+  const r=ROLE(), lead=isLead(), des=r==='designer', st=p?p.Status:'Brief';
+  current={sheet:'Social Posts',row:p||null};
+  const done=['Scheduled','Published'].includes(st); const can=lead||des;
+  const th=p?thumb(p,800):''; const fid=p&&p['Design File ID'];
+  const preview=`<div class="pv"><div class="img">${fid?(p['Design Type']==='video'?`<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(fid)}/view">▶ Open video</a>`:`<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(fid)}/view"><img src="${th}" alt="design" referrerpolicy="no-referrer"></a>`):'<span class="muted">No design uploaded yet</span>'}</div>
+    <div class="meta">${p?`<div>Status: <span class="pill ${STATUS_PILL[st]||'p-neutral'}">${esc(st)}</span></div>`:''}
+    ${p&&p['Scheduled Time']&&st!=='Published'?`<div>Scheduled: <b>${esc(fmtDT(p['Scheduled Time']))}</b></div>`:''}
+    ${p&&st==='Published'?`<div>Published ${esc(fmtDT(p['Published At']))}${p['FB Post ID']?` · <a target="_blank" rel="noopener" href="https://www.facebook.com/${encodeURIComponent(p['FB Post ID'])}">View on Facebook</a>`:''}${p['IG Post ID']?' · Instagram ✓':''}</div>`:''}
+    ${p&&p['Publish Error']?`<div class="hint" style="color:var(--bad)"><b>Publishing error:</b> ${esc(p['Publish Error'])}</div>`:''}
+    ${p&&p.Feedback&&!lead?`<div class="hint"><b>Feedback:</b> ${esc(p.Feedback)}</div>`:''}
+    ${p&&can&&!done?`<label class="btn primary" style="display:inline-block;width:max-content">⬆ ${fid?'Upload new version':'Upload design'}<input type="file" id="designFile" accept="image/jpeg,image/png,image/webp,video/mp4" hidden></label><span class="muted">${lead?'JPG/PNG image or MP4 video.':'Uploading sends it to Admin/Managers for approval automatically.'}</span>`:''}
+    ${!p&&can?'<span class="muted">Save the post first, then open it to upload the design.</span>':''}
+    ${lead&&p&&['Approved','Scheduled','Publish Failed'].includes(st)?`<label style="font-size:12px;font-weight:600;color:var(--text-2);display:flex;flex-direction:column;gap:4px">Publish date &amp; time<input type="datetime-local" id="schedAt" value="${esc(localDT(p['Scheduled Time']))}"></label>`:''}
+    </div></div>`;
+  const F=[['Post Date','date',null,{ro:!can||done}],['Platform','select',PLATFORM_OPTS,{ro:!can||done}],['Title','text',null,{ro:!can||done}],['Content Type','select',['Post','Reel','Story','Carousel','Video'],{ro:!can||done}],
+    ['Concept','textarea',null,{ro:!lead}],['Caption','textarea',null,{ro:!lead||st==='Published'}],['Hashtags','text',null,{ro:!lead||st==='Published'}]];
+  if(lead||(p&&p.Designer)) F.push(['Designer','select',()=>['',...teamNames('designer',[])],{ro:!lead}]);
+  if(lead&&p) F.push(['Feedback','textarea',null,{}]);
+  if(st==='Published') F.push(['Reach','number',null,{ro:!can}],['Engagements','number',null,{ro:!can}]);
+  openModal(p?(p.Title||'Post'):(des?'New design':'New post brief'),preview+buildForm(F,p,false,{'Post Date':todayISO,Platform:'Facebook + Instagram','Content Type':'Post'}),'Save',true);
+  const btns=[];
+  if(p&&can&&['Brief','Changes Requested'].includes(st)) btns.push(['▶ Start design','',()=>saveForm({Status:'In Design'})]);
+  if(p&&can&&['Brief','In Design','Changes Requested'].includes(st)) btns.push(['✓ Design done – send for approval','ok',()=>{if(!fid){toast('Upload the design first (⬆ Upload design above)',5000);return}saveForm({Status:'Waiting Approval'})}]);
+  if(p&&lead&&st==='Waiting Approval'){btns.push(['Request changes','warn',()=>{const fb=document.querySelector('#mForm [name="Feedback"]');if(!fb.value.trim()){toast('Write the feedback for the designer first');fb.focus();return}saveForm({Status:'Changes Requested'})}]);btns.push(['✓ Approve','ok',()=>saveForm({Status:'Approved'})])}
+  if(p&&lead&&['Approved','Scheduled','Publish Failed'].includes(st)){btns.push([st==='Scheduled'?'Reschedule':'Schedule','',schedulePost]);btns.push(['Publish now','ok',publishNow])}
+  setActions(btns,can&&!(des&&done),'Save',!!(p&&lead));
+  const f=document.getElementById('designFile'); if(f) f.onchange=uploadDesign;
+}
+async function uploadDesign(e){
+  const f=e.target.files[0]; if(!f) return;
+  if(f.size>40*1024*1024){toast('File is too large (max 40 MB)');return}
+  const b64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=rej;rd.readAsDataURL(f)});
+  toast('Uploading design…');
+  const j=await api({action:'uploadDesign',id:current.row.ID,fileName:f.name,mimeType:f.type,base64:b64}); if(!j) return;
+  closeModal(); toast('Design uploaded – sent for approval'); await reload();
+}
+async function schedulePost(){
+  const v=document.getElementById('schedAt').value; if(!v){toast('Pick the publish date and time');document.getElementById('schedAt').focus();return}
+  const j=await api({action:'schedule',id:current.row.ID,time:new Date(v).toISOString()}); if(!j) return;
+  closeModal(); toast((current.row.Status==='Scheduled'?'Rescheduled':'Scheduled')+(j.facebook?' – Facebook post is in Meta Business Suite › Planner':' – it will be posted automatically')+(j.note&&!j.facebook?' ('+j.note+')':''),6000); await reload();
+}
+async function publishNow(){
+  if(!confirm('Publish this post to '+current.row.Platform+' now?')) return;
+  toast('Publishing… this can take up to a minute');
+  const j=await api({action:'publish',id:current.row.ID}); closeModal(); if(j) toast('Published to '+current.row.Platform); await reload();
+}
+/* content calendar Excel import */
+const BRIEF_ALIASES={'Post Date':['post date','date','publish date','posting date'],Platform:['platform','channel','platforms'],Title:['title','theme','topic','post title'],Concept:['concept','idea','design concept','brief','design brief'],Caption:['caption','copy','text','post caption'],Hashtags:['hashtags','hashtag','tags'],'Content Type':['content type','type','format'],Designer:['designer']};
+document.getElementById('briefInput').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return; e.target.value='';
+  const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+  const sheets=wb.SheetNames.map(n=>({name:n,rows:parseCalendarSheet(wb.Sheets[n])})).filter(x=>x.rows.length);
+  if(!sheets.length){toast('No posts found – the sheet needs a header row with Date and Caption (or use the Calendar template)',6000);return}
+  const pname=(PROJECTS.find(p=>p.id===PROJECT)||{}).name||'this project';
+  const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,'');
+  const score=n=>{const k=norm(n),pn=norm(pname);let sc=0;if(pn.includes('beauty')===/beauty|3abs/.test(k))sc+=2;return sc};
+  const pick=sheets.slice().sort((x,y)=>score(y.name)-score(x.name))[0];
+  current={sheet:'__briefimport',row:null};
+  openModal('Import content calendar',`<div class="full"><p>File: <b>${esc(f.name)}</b> → project <b>${esc(pname)}</b></p>
+    <label>Sheet to import<select id="biSheet">${sheets.map(x=>`<option value="${esc(x.name)}" ${x===pick?'selected':''}>${esc(x.name)} – ${x.rows.length} posts</option>`).join('')}</select></label>
+    <p class="hint">Each upload is kept separately and listed in the dropdown at the top of this page, so you can view it as a sheet, delete single posts, or delete the whole Excel later. Uploading the same calendar twice is refused.</p><button class="btn primary" id="biGo" type="button">Import</button></div>`);
+  setActions([],false,'',false);
+  document.getElementById('biGo').onclick=async()=>{
+    const sh=sheets.find(x=>x.name===document.getElementById('biSheet').value); if(!sh) return;
+    const j=await api({action:'importBriefs',rows:sh.rows,fileName:f.name,sheet:sh.name}); if(!j) return; closeModal();
+    if(j.unchanged){toast(`Not imported – this calendar was already uploaded (${j.duplicateOf}, ${fmtDT(j.duplicateAt)})`,7000);return}
+    toast(`${j.count} posts imported from ${sh.name} – designers have been notified`,5000); POST_UP_PICK=j.batch||''; await reload();
+  };
+});
+const CAL_COLS={date:['post date','date','publish date','posting date'],platform:['platform','channel','platforms'],title:['title','theme','topic','post title'],product:['product(s) featured','products featured','product featured','product','products'],brand:['brand(s)','brands','brand'],code:['item code(s)','item codes','item code'],concept:['content / visual idea','content/visual idea','visual idea','concept','idea','design concept','brief','design brief'],caption:['caption','copy','text','post caption'],hashtags:['hashtags','hashtag','tags'],type:['content type','type','format'],designer:['designer']};
+function parseCalendarSheet(ws){
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+  const nk=v=>String(v).toLowerCase().replace(/\s+/g,' ').trim();
+  let hr=-1; for(let i=0;i<Math.min(aoa.length,15);i++){const r=aoa[i].map(nk); if(r.some(c=>CAL_COLS.date.includes(c))&&r.some(c=>CAL_COLS.caption.includes(c)||CAL_COLS.concept.includes(c)||CAL_COLS.title.includes(c))){hr=i;break}}
+  if(hr<0) return [];
+  const hd=aoa[hr].map(nk); const col={}; for(const k in CAL_COLS) col[k]=hd.findIndex(c=>CAL_COLS[k].includes(c));
+  const g=(r,k)=>col[k]<0?'':r[col[k]];
+  const S=v=>(v instanceof Date?'':String(v)).trim();
+  return aoa.slice(hr+1).map(r=>{
+    const date=toISO(g(r,'date')), caption=S(g(r,'caption')), idea=S(g(r,'concept')), prod=S(g(r,'product')), brand=S(g(r,'brand')), code=S(g(r,'code')), type=S(g(r,'type')), title=S(g(r,'title'));
+    if(!date||!(caption||idea||prod||title)) return null;
+    const pl=S(g(r,'platform')).toLowerCase();
+    const platform=pl.includes('face')&&pl.includes('insta')||pl.includes('both')||!pl?'Facebook + Instagram':pl.includes('insta')?'Instagram':'Facebook';
+    const ctype=/story/.test(pl)&&!/story/i.test(type)?(type?type+' · ':'')+'Story':type;
+    return {'Post Date':date,Platform:platform,Title:title||prod||brand||type||'Post','Content Type':ctype||'Post',
+      Concept:[idea,brand&&'Brand: '+brand,code&&'Item code: '+code].filter(Boolean).join('\n'),Caption:caption,Hashtags:S(g(r,'hashtags')),Designer:S(g(r,'designer'))};
+  }).filter(Boolean);
+}
+let POST_UPLOADS=[], POST_UP_PICK='';
+async function loadPostUploads(){
+  const sel=document.getElementById('dUpload'), del=document.getElementById('dDelUpload'); if(!sel) return;
+  if(!CFG.API_URL||!SESSION||!hasTab('design')){sel.classList.add('hidden');del.classList.add('hidden');return}
+  const j=await post({action:'uploads',type:'Social Posts',project:PROJECT,token:SESSION.token}).catch(()=>null);
+  if(!j||!j.ok){sel.classList.add('hidden');del.classList.add('hidden');return}
+  POST_UPLOADS=j.uploads||[]; const prev=POST_UP_PICK||sel.value; POST_UP_PICK='';
+  const d=x=>{const t=localDT(x.at);return t?t.slice(0,10)+' '+t.slice(11,16):''};
+  sel.innerHTML='<option value="">📅 All posts (every upload)</option>'+POST_UPLOADS.map((x,i)=>`<option value="${esc(x.id)}">${i===0?'📄 Latest: ':'🗂 '}${esc(x.name)} · ${esc(d(x))} (${esc(x.rows)} posts)</option>`).join('');
+  sel.value=POST_UPLOADS.some(x=>x.id===prev)?prev:''; sel.classList.toggle('hidden',!POST_UPLOADS.length);
+  if(sel.value) sel.onchange(); else renderSocial();
+}
+function renderPostSheet(b){
+  const card=document.getElementById('dSheetCard'), del=document.getElementById('dDelUpload');
+  del.classList.toggle('hidden',!b||!isLead()); if(!b){card.classList.add('hidden');return}
+  const up=POST_UPLOADS.find(x=>x.id===b)||{}; const rows=(DB['Social Posts']||[]).filter(r=>r['Import Batch']===b).sort((x,y)=>postDay(x).localeCompare(postDay(y)));
+  const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat']; const lead=isLead();
+  document.getElementById('dSheetTitle').innerHTML=`${esc(up.name||'Uploaded calendar')} <small>${rows.length} posts · uploaded ${esc(fmtDT(up.at))}${up.by?' by '+esc(up.by):''}${lead?' · 🗑 deletes one post':''}</small>`;
+  document.getElementById('dSheet').innerHTML='<thead><tr><th>Date</th><th>Day</th><th>Platform</th><th>Title</th><th>Content type</th><th>Caption</th><th>Content / visual idea</th><th>Hashtags</th><th>Status</th>'+(lead?'<th></th>':'')+'</tr></thead><tbody>'+
+    rows.map(r=>{const d=postDay(r);return `<tr data-id="${esc(r.ID)}" style="cursor:pointer"><td style="white-space:nowrap">${esc(d)}</td><td>${d?DAYS[new Date(d+'T12:00').getDay()]:''}</td><td>${esc(r.Platform)}</td><td>${esc(r.Title)}</td><td>${esc(r['Content Type'])}</td><td style="min-width:220px;white-space:pre-wrap">${esc(r.Caption)}</td><td style="min-width:200px;white-space:pre-wrap">${esc(r.Concept)}</td><td>${esc(r.Hashtags)}</td><td><span class="pill ${STATUS_PILL[r.Status]||'p-neutral'}">${esc(r.Status)}</span></td>${lead?`<td><button class="btn" data-del="${esc(r.ID)}" title="Delete this post" style="color:var(--bad)">🗑</button></td>`:''}</tr>`}).join('')+'</tbody>';
+  card.classList.remove('hidden');
+  document.querySelectorAll('#dSheet tr[data-id]').forEach(tr=>tr.onclick=ev=>{if(ev.target.closest('[data-del]'))return;openPost((DB['Social Posts']||[]).find(r=>r.ID===tr.dataset.id))});
+  document.querySelectorAll('#dSheet [data-del]').forEach(bt=>bt.onclick=async()=>{
+    const r=(DB['Social Posts']||[]).find(x=>x.ID===bt.dataset.del); if(!r) return;
+    if(!confirm(`Delete this post?\n\n${postDay(r)} – ${r.Title}${['Scheduled','Published'].includes(r.Status)?'\n\nNote: it is '+r.Status+' – this only removes it from the dashboard, not from Facebook/Instagram.':''}`)) return;
+    const res=await api({action:'delete',sheet:'Social Posts',id:r.ID}); if(!res) return;
+    DB['Social Posts']=DB['Social Posts'].filter(x=>x!==r); renderSocial(); toast('Post deleted');
+  });
+}
+async function deletePostUpload(){
+  const b=document.getElementById('dUpload').value; const up=POST_UPLOADS.find(x=>x.id===b); if(!up) return;
+  const n=(DB['Social Posts']||[]).filter(r=>r['Import Batch']===b).length;
+  if(!confirm(`Delete the whole Excel "${up.name}" (uploaded ${fmtDT(up.at)})?\n\nAll ${n} posts from it will be removed from the dashboard (a copy is kept in the "Posts Backup" tab of the Google Sheet).`)) return;
+  const j=await api({action:'deletePostUpload',batch:b}); if(!j) return;
+  toast(`Deleted – ${j.removed} posts removed${j.live?` (${j.live} were already scheduled/published – remove those in Meta Business Suite if needed)`:''}`,7000);
+  document.getElementById('dUpload').value=''; await reload();
+}
+function downloadBriefTemplate(){
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Post Date','Platform','Title','Content Type','Concept','Caption','Hashtags','Designer'],['2026-12-05','Facebook + Instagram','Weekend offer','Post','Red background, product photo centre, 20% OFF badge','This weekend only – 20% off everything! Visit us today.','#3AStore #WeekendSale',''],['2026-12-07','Instagram','New arrivals','Carousel','3 slides of new products, clean white background','Fresh stock just landed 🛍️','#NewArrivals','']]),'Content Calendar');
+  XLSX.writeFile(wb,'3A_content_calendar_template.xlsx');
+}
+
+/* ---------- SALES PERFORMANCE (customer × item × month report) ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MON_FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let SALES={}, SALES_LOADING={}, SALES_FILLED='', SALES_METRIC='a';
+let SALES_OLD=null, SUPLOADS=[], SUPL_P='';
+async function loadSalesUploads(force){
+  const sel=document.getElementById('sUpload'); if(!sel||!CFG.API_URL||!SESSION) return;
+  if(SUPL_P===PROJECT&&!force) return; SUPL_P=PROJECT;
+  const j=await post({action:'salesUploads',project:PROJECT,token:SESSION.token}).catch(()=>null);
+  SUPLOADS=(j&&j.ok&&j.uploads)||[];
+  const d=x=>(localDT(x.at)||'').replace('T',' ');
+  sel.innerHTML=SUPLOADS.map((x,i)=>`<option value="${esc(x.id)}">${i===0?'📄 Latest: ':'🗂 '}${esc(x.name)} · ${esc(d(x))}</option>`).join('');
+  sel.value=SALES_OLD&&SALES_OLD.P===PROJECT?SALES_OLD.id:(SUPLOADS[0]||{}).id||'';
+  sel.classList.toggle('hidden',!SUPLOADS.length);
+  document.getElementById('sDelUpload').classList.toggle('hidden',!(SUPLOADS.length&&isLead()));
+}
+async function pickSalesUpload(id){
+  if(!SUPLOADS.length||id===SUPLOADS[0].id){SALES_OLD=null;SALES_FILLED='';renderSales();return}
+  const u=SUPLOADS.find(x=>x.id===id); toast('Loading '+(u?u.name:'upload')+'…');
+  const j=await api({action:'salesData',upload:id}); if(!j||!j.data){document.getElementById('sUpload').value=SUPLOADS[0].id;return}
+  SALES_OLD={P:PROJECT,id,data:prepSales(j.data,j.updated)}; SALES_FILLED=''; renderSales();
+}
+async function deleteSalesUpload(){
+  const id=document.getElementById('sUpload').value; const u=SUPLOADS.find(x=>x.id===id); if(!u) return;
+  const latest=id===SUPLOADS[0].id, prev=SUPLOADS[1];
+  if(!confirm(`Delete the sales upload "${u.name}" (${(localDT(u.at)||'').replace('T',' ')})?\n\n`+(latest?(prev?`The previous upload "${prev.name}" will be shown again.`:'There is no earlier upload, so Sales Performance will be empty.'):'It will be removed from the list of earlier uploads.')+'\n\nThe file goes to the Google Drive trash (recoverable for 30 days).')) return;
+  const j=await api({action:'deleteSalesUpload',upload:id}); if(!j) return;
+  toast('Sales upload deleted'+(j.restored?` – now showing "${j.restored}"`:''),6000);
+  SALES_OLD=null; delete SALES[PROJECT]; SALES_FILLED=''; await loadSales(true); await loadSalesUploads(true); renderSales();
+}
+function lbl(v,fb){v=String(v??'').trim();return (!v||v==='0'||v==='#N/A'||v==='-'||v==='—')?fb:v}
+function fmtM(v){const a=Math.abs(v);return (v<0?'-':'')+(a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e3?(a/1e3).toFixed(1)+'K':Math.round(a).toLocaleString())}
+function mvr(v){return 'MVR '+fmtM(v)}
+function chg(cur,prev){if(!prev)return cur?'<span class="up">new</span>':'';const d=(cur-prev)/Math.abs(prev);return `<span class="${d>=0?'up':'down'}">${d>=0?'▲':'▼'} ${pct(Math.abs(d))}</span>`}
+function prepSales(d,updated){
+  const C=d.customers.map(c=>({name:lbl(c[0],'Unknown customer'),group:lbl(c[1],'Not set'),segment:lbl(c[2],'Not set'),area:lbl(c[3],'Not set')}));
+  const I=d.items.map(i=>({code:i[0],name:lbl(i[1],'Item '+i[0]),type:lbl(i[2],'Other'),brand:lbl(i[3],'Other brands'),unit:lbl(i[4],'')}));
+  const tot=new Array(12).fill(0); d.rec.forEach(r=>tot[r[0]]+=r[4]);
+  let last=0; tot.forEach((v,i)=>{if(v>0)last=i});
+  const first={}; d.rec.forEach(r=>{if(r[4]>0&&(first[r[1]]===undefined||r[0]<first[r[1]]))first[r[1]]=r[0]});
+  return {C,I,rec:d.rec,tot,last,first,year:d.year||TODAY.getFullYear(),updated,source:d.source,by:d.uploadedBy,at:d.uploadedAt};
+}
+async function loadSales(force){
+  if(!CFG.API_URL||!SESSION||!(hasTab('sales')||hasTab('overview'))) return null;
+  const P=PROJECT; if(SALES[P]&&!force) return SALES[P];
+  if(SALES_LOADING[P]) return SALES_LOADING[P];
+  SALES_LOADING[P]=(async()=>{const j=await api({action:'salesData'}); delete SALES_LOADING[P]; if(!j) return null; SALES[P]=j.data?prepSales(j.data,j.updated):{empty:true}; return SALES[P]})();
+  return SALES_LOADING[P];
+}
+const inProg=(S,m)=>S.year===TODAY.getFullYear()&&m===TODAY.getMonth()&&m===S.last;   // current month, not finished yet
+const lastFull=S=>inProg(S,S.last)&&S.last>0?S.last-1:S.last;                              // last complete month
+function targetFor(S,m){const t=(DB.Targets||[]).find(t=>String(t.Month).slice(0,7)===`${S.year}-${String(m+1).padStart(2,'0')}`);return t?num(t['Target (MVR)']):0}
+function grp(S,f,months,key){const o={};const ms=new Set(months);for(const r of S.rec){if(!ms.has(r[0])||!f(r))continue;const k=key(r);const x=o[k]||(o[k]={a:0,q:0});x.a+=r[4];x.q+=r[3]}return o}
+function monthTotals(S,f){const a=new Array(12).fill(0),q=new Array(12).fill(0);for(const r of S.rec){if(!f(r))continue;a[r[0]]+=r[4];q[r[0]]+=r[3]}return {a,q}}
+function topN(o,n){return Object.entries(o).filter(([,x])=>x.a>0).sort((x,y)=>y[1].a-x[1].a).slice(0,n)}
+/* plain-language insights */
+function salesStory(S,{m,single,f}){
+  const out=[]; const T=monthTotals(S,f); const months=single?[m]:[...Array(S.last+1).keys()];
+  const cur=sum(months,i=>T.a[i]); if(!cur) return [insight('info','No sales for this selection.')];
+  if(single&&inProg(S,m)){out.push(insight('info',`So far in <b>${MON_FULL[m]}</b>: <b>${mvr(cur)}</b>. The month is still in progress, so it is not compared with ${MON_FULL[m-1]||'the previous month'} yet.`));
+    const tg=targetFor(S,m); if(tg) out.push(insight('info',`${pct(cur/tg)} of the ${mvr(tg)} target reached so far.`));
+  } else if(single){const p=m>0?T.a[m-1]:0;
+    out.push(insight(!p||cur>=p?'good':'bad',`In <b>${MON_FULL[m]}</b> sales were <b>${mvr(cur)}</b>${p?` – ${cur>=p?'up':'down'} <b>${pct(Math.abs(cur-p)/p)}</b> from ${MON_FULL[m-1]} (${mvr(p)})`:''}.`));
+    const tg=targetFor(S,m); if(tg) out.push(insight(cur>=tg?'good':cur>=tg*.9?'warn':'bad',cur>=tg?`Target reached: <b>${pct(cur/tg)}</b> of the ${mvr(tg)} target.`:`<b>${pct(cur/tg)}</b> of the ${mvr(tg)} target – <b>${mvr(tg-cur)}</b> short.`));
+  } else {const L=lastFull(S); out.push(insight('info',`From January to ${MON_FULL[S.last]} ${S.year} total sales are <b>${mvr(cur)}</b> – about <b>${mvr(sum(T.a.slice(0,L+1),x=>x)/(L+1))}</b> per complete month${L<S.last?` (${MON_FULL[S.last]} is still in progress)`:''}.`))}
+  const LF=lastFull(S); const act=T.a.slice(0,LF+1); const best=act.indexOf(Math.max(...act)); const nz=act.map((v,i)=>[v,i]).filter(x=>x[0]>0); const worst=nz.length?nz.sort((x,y)=>x[0]-y[0])[0][1]:best;
+  if(!single||m===best) out.push(insight('good',`Best month so far is <b>${MON_FULL[best]}</b> (${mvr(T.a[best])}); the weakest was <b>${MON_FULL[worst]}</b> (${mvr(T.a[worst])}).`));
+  if(LF<11&&LF>=2){const avg3=(T.a[LF]+T.a[LF-1]+T.a[LF-2])/3;const ytd=sum(act,x=>x);out.push(insight('info',`At the pace of the last 3 complete months, ${S.year} will finish at around <b>${mvr(ytd+avg3*(11-LF))}</b>.`))}
+  const byC=grp(S,f,months,r=>r[1]); const tc=topN(byC,10); const t10=sum(tc,x=>x[1].a);
+  if(tc.length){out.push(insight(t10/cur>.5?'warn':'info',`The top 10 customers bring in <b>${pct(t10/cur)}</b> of sales. Biggest: <b>${esc(S.C[tc[0][0]].name)}</b> (${mvr(tc[0][1].a)}, ${pct(tc[0][1].a/cur)}).${t10/cur>.5?' Sales depend heavily on a few customers.':''}`))}
+  const byA=topN(grp(S,f,months,r=>S.C[r[1]].area),20); if(byA.length>1) out.push(insight('info',`<b>${esc(byA[0][0])}</b> is the biggest area with ${pct(byA[0][1].a/cur)} of sales, followed by ${esc(byA[1][0])} (${pct(byA[1][1].a/cur)}).`));
+  const byB=grp(S,f,months,r=>S.I[r[2]].brand); const ex=sum(Object.entries(byB).filter(([k])=>k!=='Other brands'),x=>x[1].a); const tb=topN(Object.fromEntries(Object.entries(byB).filter(([k])=>k!=='Other brands')),1);
+  if(ex>0&&tb.length) out.push(insight('info',`Our own brands make up <b>${pct(ex/cur)}</b> of sales. Strongest brand: <b>${esc(tb[0][0])}</b> (${mvr(tb[0][1].a)}).`));
+  if(single&&m>0&&!inProg(S,m)){const pB=grp(S,f,[m-1],r=>S.I[r[2]].brand);const ch=Object.keys({...byB,...pB}).filter(k=>k!=='Other brands').map(k=>[k,(byB[k]?.a||0)-(pB[k]?.a||0)]).sort((x,y)=>y[1]-x[1]);
+    if(ch.length&&ch[0][1]>0) out.push(insight('good',`Fastest-growing brand: <b>${esc(ch[0][0])}</b> (+${mvr(ch[0][1])} vs ${MON[m-1]}).`));
+    if(ch.length&&ch[ch.length-1][1]<0) out.push(insight('warn',`<b>${esc(ch[ch.length-1][0])}</b> dropped the most (${mvr(ch[ch.length-1][1])} vs ${MON[m-1]}) – worth a promotion or a social post.`));
+    const pC=grp(S,f,[m-1],r=>r[1]); const lost=Object.keys(pC).filter(c=>pC[c].a>0&&!(byC[c]&&byC[c].a>0)).sort((x,y)=>pC[y].a-pC[x].a);
+    const nw=Object.keys(byC).filter(c=>byC[c].a>0&&S.first[c]===m);
+    if(lost.length) out.push(insight('warn',`<b>${lost.length}</b> customers who bought in ${MON[m-1]} did not buy in ${MON[m]} (worth ${mvr(sum(lost,c=>pC[c].a))}). Biggest: ${lost.slice(0,3).map(c=>esc(S.C[c].name)).join(', ')} – a sales visit could win them back.`));
+    if(nw.length) out.push(insight('good',`<b>${nw.length}</b> new customers bought for the first time in ${MON_FULL[m]} (${mvr(sum(nw,c=>byC[c].a))}).`));
+  }
+  const byI=topN(grp(S,f,months,r=>r[2]),1); if(byI.length) out.push(insight('info',`Best-selling product: <b>${esc(S.I[byI[0][0]].name)}</b> – ${mvr(byI[0][1].a)} (${Math.round(byI[0][1].q).toLocaleString()} ${esc(S.I[byI[0][0]].unit||'units')}).`));
+  return out;
+}
+function barList(o,total,prev,n,color){
+  const e=topN(o,99); const shown=e.slice(0,n); const rest=e.slice(n); if(rest.length) shown.push([`Other (${rest.length})`,{a:sum(rest,x=>x[1].a),q:0,rest:true}]);
+  const max=Math.max(...shown.map(x=>x[1].a),1);
+  return `<div class="blist">${shown.map(([k,x])=>`<div class="r"><div class="nm" title="${esc(k)}">${esc(k)}</div><div class="bar"><div style="width:${(x.a/max*100).toFixed(1)}%;background:${color||'var(--s1)'}"></div></div><div class="v">${mvr(x.a)}<small>${pct(x.a/total)}${prev&&!x.rest?' · '+chg(x.a,prev[k]?.a||0):''}</small></div></div>`).join('')||'<div class="empty">No data</div>'}</div>`;
+}
+function fillSalesFilters(S){
+  const key=PROJECT+'|'+S.at; if(SALES_FILLED===key) return; SALES_FILLED=key;
+  const per=document.getElementById('sPeriod');
+  per.innerHTML=[...Array(S.last+1).keys()].reverse().map(m=>`<option value="m${m}">${MON_FULL[m]} ${S.year}${inProg(S,m)?' (so far)':''}</option>`).join('')+`<option value="year">Whole year (Jan–${MON[S.last]} ${S.year})</option>`;
+  per.value='m'+lastFull(S);
+  const uniq=f=>[...new Set(f)].filter(Boolean).sort();
+  fillSelect('sArea',uniq(S.C.map(c=>c.area)),'All areas',false);
+  fillSelect('sGroup',uniq(S.C.map(c=>c.group)),'All customer groups',false);
+  fillSelect('sSeg',uniq(S.C.map(c=>c.segment)),'All customer types',false);
+  fillSelect('sBrand',uniq(S.I.map(i=>i.brand)).sort((a,b)=>a==='Other brands'?1:b==='Other brands'?-1:a.localeCompare(b)),'All brands',false);
+}
+async function renderSales(){
+  const body=document.getElementById('sBody'), src=document.getElementById('sSource');
+  if(!CFG.API_URL){body.innerHTML='<div class="card empty">Connect Apps Script to see sales.</div>';return}
+  if(!SALES[PROJECT]){body.innerHTML='<div class="card empty" style="padding:40px">Loading sales data…</div>'; await loadSales(); if(document.querySelector('.page.active').id!=='page-sales') return}
+  loadSalesUploads();
+  const S=(SALES_OLD&&SALES_OLD.P===PROJECT)?SALES_OLD.data:SALES[PROJECT];
+  if(!S||S.empty){src.textContent='';['sPeriod','sArea','sGroup','sSeg','sBrand'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+    body.innerHTML=`<div class="card empty" style="padding:48px;line-height:1.7"><div style="font-size:40px">📊</div><b>No sales report uploaded yet for this project.</b><br>${isLead()?'Click <b>⬆ Upload sales Excel</b> above and choose the <i>Customer Sales Itemwise</i> report (Amount + Qty sheets).':'Ask the Admin or a Manager to upload the sales Excel.'}</div>`;return}
+  ['sPeriod','sArea','sGroup','sSeg','sBrand'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
+  fillSalesFilters(S);
+  src.innerHTML=(SALES_OLD&&SALES_OLD.P===PROJECT?`<span class="pill p-warn">Earlier upload (read-only)</span> <a href="#" onclick="pickSalesUpload(SUPLOADS[0].id);document.getElementById('sUpload').value=SUPLOADS[0].id;return false">Back to latest</a> · `:'')+`Source: <b>${esc(S.source||'sales report')}</b> · uploaded ${esc(fmtDT(S.at))}${S.by?' by '+esc(S.by):''} · ${S.C.length.toLocaleString()} customers · ${S.I.length.toLocaleString()} products`;
+  const grpF=document.getElementById('sGroup').value, seg=document.getElementById('sSeg').value, area=document.getElementById('sArea').value, brand=document.getElementById('sBrand').value;
+  const f=r=>{const c=S.C[r[1]];return (!grpF||c.group===grpF)&&(!seg||c.segment===seg)&&(!area||c.area===area)&&(!brand||S.I[r[2]].brand===brand)};
+  const pv=document.getElementById('sPeriod').value||('m'+lastFull(S)); const single=pv!=='year'; const m=single?+pv.slice(1):S.last;
+  const cmp=single&&m>0&&!inProg(S,m);   // compare with the previous month only when this month is complete
+  const months=single?[m]:[...Array(S.last+1).keys()]; const prevM=cmp?[m-1]:[];
+  const T=monthTotals(S,f); const cur=sum(months,i=>T.a[i]), curQ=sum(months,i=>T.q[i]); const pA=cmp?T.a[m-1]:0, pQ=cmp?T.q[m-1]:0;
+  const byC=grp(S,f,months,r=>r[1]), pC=grp(S,f,prevM,r=>r[1]); const custN=Object.values(byC).filter(x=>x.a>0).length;
+  const lost=cmp?Object.keys(pC).filter(c=>pC[c].a>0&&!(byC[c]&&byC[c].a>0)).sort((x,y)=>pC[y].a-pC[x].a):[];
+  const nw=single?Object.keys(byC).filter(c=>byC[c].a>0&&S.first[c]===m&&m>0).sort((x,y)=>byC[y].a-byC[x].a):[];
+  const tg=single?targetFor(S,m):sum(months,i=>targetFor(S,i));
+  const act=T.a.slice(0,lastFull(S)+1); const best=act.indexOf(Math.max(...act));
+  const period=single?`${MON_FULL[m]} ${S.year}${inProg(S,m)?' (so far)':''}`:`Jan–${MON[S.last]} ${S.year}`;
+  const kpis=kpi('Total sales',mvr(cur),single?(inProg(S,m)?'month in progress':cmp?`${chg(cur,pA)} vs ${MON_FULL[m-1]}`:''):`about ${mvr(sum(act,x=>x)/act.length)} per complete month`)+
+    kpi('Quantity sold',Math.round(curQ).toLocaleString(),cmp?`${chg(curQ,pQ)} vs ${MON[m-1]}`:'units / packs')+
+    kpi('Customers who bought',custN.toLocaleString(),single?(inProg(S,m)?`<span class="up">${nw.length} new</span> so far`:cmp?`<span class="up">${nw.length} new</span> · <span class="down">${lost.length} stopped</span>`:''):'different customers')+
+    kpi('Average per customer',mvr(cur/Math.max(1,custN)),'sales ÷ customers')+
+    (tg?kpi('Target',pct(cur/tg),`of ${mvr(tg)}<div class="progress"><div style="width:${Math.min(100,cur/tg*100)}%;background:${cur>=tg?'var(--good)':'var(--s1)'}"></div></div>`):kpi('Best month',MON_FULL[best],mvr(T.a[best])+(isLead()?' · <a href="#" onclick="openTargets();return false">set targets</a>':'')));
+  const prevArg=cmp;
+  const pick=(key)=>[grp(S,f,months,key),prevArg?grp(S,f,prevM,key):null];
+  const [ar,arP]=pick(r=>S.C[r[1]].area), [sg,sgP]=pick(r=>S.C[r[1]].segment), [br,brP]=pick(r=>S.I[r[2]].brand), [gr,grP]=pick(r=>S.C[r[1]].group);
+  const byI=grp(S,f,months,r=>r[2]), pI=prevArg?grp(S,f,prevM,r=>r[2]):{};
+  const drops=cmp?Object.keys(byC).filter(c=>pC[c]&&byC[c].a>0&&byC[c].a<pC[c].a).map(c=>[c,byC[c].a-pC[c].a]).sort((x,y)=>x[1]-y[1]).slice(0,10):[];
+  body.innerHTML=`<div class="grid kpis">${kpis}</div>
+  <div class="grid two">
+    <div class="card"><h3>What the numbers say <small>${esc(period)}${grpF||seg||area||brand?' · filtered':''}</small></h3><ul class="insights">${salesStory(S,{m,single,f}).join('')}</ul></div>
+    <div class="card"><h3>Month by month <small>${S.year}</small></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px"><div class="legend" style="margin:0"><span><i class="dot" style="background:var(--s1)"></i>${SALES_METRIC==='a'?'Sales (MVR)':'Quantity'}</span>${SALES_METRIC==='a'&&(DB.Targets||[]).length?'<span><i class="dot" style="background:#8a919e"></i>Target</span>':''}</div>
+      <div class="seg" id="sMetric"><button data-v="a" class="${SALES_METRIC==='a'?'on':''}">Sales</button><button data-v="q" class="${SALES_METRIC==='q'?'on':''}">Quantity</button></div></div>
+      <div class="chart" style="height:330px"><canvas id="sMonthly"></canvas></div><div class="muted" style="font-size:12px;margin-top:6px">Click a bar to open that month.</div></div>
+  </div>
+  <div class="sect">Where the sales come from <small>${esc(period)}${prevArg?' · % change vs '+MON[m-1]:''}</small></div>
+  <div class="grid four">
+    <div class="card"><h3>By area</h3>${barList(ar,cur,arP,6,'#257de0')}</div>
+    <div class="card"><h3>By customer type</h3>${barList(sg,cur,sgP,6,'#00b894')}</div>
+    <div class="card"><h3>By brand</h3>${barList(br,cur,brP,7,'#f47230')}</div>
+    <div class="card"><h3>By customer group</h3>${barList(gr,cur,grP,6,'#6a4ce2')}</div>
+  </div>
+  <div class="grid half" style="margin-top:16px">
+    <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Top customers <input id="sCustQ" placeholder="🔍 Find a customer" style="font-weight:400;font-size:13px;width:200px;padding:6px 10px"></h3><div class="tablewrap" id="sCustT"></div></div>
+    <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px">Top products <input id="sItemQ" placeholder="🔍 Find a product" style="font-weight:400;font-size:13px;width:200px;padding:6px 10px"></h3><div class="tablewrap" id="sItemT"></div></div>
+  </div>
+  ${cmp?`<div class="sect">Needs attention <small>${MON_FULL[m]} compared with ${MON_FULL[m-1]}</small></div>
+  <div class="grid three">
+    <div class="card att"><h3>⚠ Stopped buying <small>${lost.length} customers · ${mvr(sum(lost,c=>pC[c].a))} in ${MON[m-1]}</small></h3><ul>${lost.slice(0,25).map(c=>`<li><span>${esc(S.C[c].name)}<br><small class="muted">${esc(S.C[c].area)}</small></span><span class="down">${mvr(pC[c].a)}</span></li>`).join('')||'<div class="empty">None 🎉</div>'}</ul></div>
+    <div class="card att"><h3>↘ Biggest drops <small>still buying, but less</small></h3><ul>${drops.map(([c,d])=>`<li><span>${esc(S.C[c].name)}<br><small class="muted">${mvr(pC[c].a)} → ${mvr(byC[c].a)}</small></span><span class="down">${mvr(d)}</span></li>`).join('')||'<div class="empty">None</div>'}</ul></div>
+    <div class="card att"><h3>★ New customers <small>${nw.length} first-time buyers</small></h3><ul>${nw.slice(0,25).map(c=>`<li><span>${esc(S.C[c].name)}<br><small class="muted">${esc(S.C[c].area)} · ${esc(S.C[c].segment)}</small></span><span class="up">${mvr(byC[c].a)}</span></li>`).join('')||'<div class="empty">None this month</div>'}</ul></div>
+  </div>`:''}`;
+  const custRows=q=>{const e=Object.entries(byC).filter(([c,x])=>x.a>0&&(!q||S.C[c].name.toLowerCase().includes(q))).sort((a,b)=>b[1].a-a[1].a).slice(0,q?50:15);
+    return `<table><thead><tr><th>#</th><th>Customer</th><th>Area</th><th class="num">Sales</th><th class="num">Share</th>${prevArg?`<th class="num">vs ${MON[m-1]}</th>`:''}</tr></thead><tbody>${e.map(([c,x],i)=>`<tr><td>${i+1}</td><td><b>${esc(S.C[c].name)}</b><br><span class="muted">${esc(S.C[c].segment)}</span></td><td>${esc(S.C[c].area)}</td><td class="num">${fmtM(x.a)}</td><td class="num">${pct(x.a/cur,1)}</td>${prevArg?`<td class="num">${chg(x.a,pC[c]?.a||0)}</td>`:''}</tr>`).join('')||'<tr><td colspan="6" class="empty">No match</td></tr>'}</tbody></table>`};
+  const itemRows=q=>{const e=Object.entries(byI).filter(([i,x])=>x.a>0&&(!q||S.I[i].name.toLowerCase().includes(q)||S.I[i].brand.toLowerCase().includes(q))).sort((a,b)=>b[1].a-a[1].a).slice(0,q?50:15);
+    return `<table><thead><tr><th>#</th><th>Product</th><th class="num">Qty</th><th class="num">Sales</th>${prevArg?`<th class="num">vs ${MON[m-1]}</th>`:''}</tr></thead><tbody>${e.map(([i,x],k)=>`<tr><td>${k+1}</td><td><b>${esc(S.I[i].name)}</b><br><span class="muted">${esc(S.I[i].brand)}</span></td><td class="num">${Math.round(x.q).toLocaleString()}</td><td class="num">${fmtM(x.a)}</td>${prevArg?`<td class="num">${chg(x.a,pI[i]?.a||0)}</td>`:''}</tr>`).join('')||'<tr><td colspan="5" class="empty">No match</td></tr>'}</tbody></table>`};
+  document.getElementById('sCustT').innerHTML=custRows(''); document.getElementById('sItemT').innerHTML=itemRows('');
+  document.getElementById('sCustQ').oninput=e=>document.getElementById('sCustT').innerHTML=custRows(e.target.value.trim().toLowerCase());
+  document.getElementById('sItemQ').oninput=e=>document.getElementById('sItemT').innerHTML=itemRows(e.target.value.trim().toLowerCase());
+  document.querySelectorAll('#sMetric button').forEach(b=>b.onclick=()=>{SALES_METRIC=b.dataset.v;renderSales()});
+  const vals=SALES_METRIC==='a'?T.a:T.q; const labels=MON.map(x=>x);
+  const ds=[{label:SALES_METRIC==='a'?'Sales':'Quantity',data:vals.map((v,i)=>i<=S.last?v:null),backgroundColor:vals.map((v,i)=>months.includes(i)?'#257de0':'#a9c9f1'),...BAR,maxBarThickness:34}];
+  if(SALES_METRIC==='a'){const tl=MON.map((_,i)=>targetFor(S,i)||null);if(tl.some(Boolean))ds.unshift({type:'line',label:'Target',data:tl,borderColor:'#8a919e',borderDash:[5,4],borderWidth:2,pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:'#8a919e',spanGaps:true})}
+  chart('sMonthly',{type:'bar',data:{labels,datasets:ds},options:{onClick:(e,els)=>{const el=els.find(x=>x.datasetIndex===ds.length-1)||els[0];if(el&&el.index<=S.last){document.getElementById('sPeriod').value='m'+el.index;renderSales()}},plugins:{tooltip:{callbacks:{title:c=>MON_FULL[c[0].dataIndex]+' '+S.year,label:c=>`${c.dataset.label}: ${SALES_METRIC==='a'||c.dataset.label==='Target'?'MVR '+Math.round(c.raw||0).toLocaleString():Math.round(c.raw||0).toLocaleString()}`}}},scales:{y:{ticks:{callback:v=>fmtM(v)}}}}});
+}
+/* monthly targets */
+function openTargets(){
+  const S=SALES[PROJECT]; const yr=S&&!S.empty?S.year:TODAY.getFullYear();
+  current={sheet:'__targets'};
+  openModal(`Monthly sales targets ${yr}`,`<div class="hint">Set the sales target (MVR) for each month. Leave a month empty for no target. The dashboard shows progress against these.</div><div class="tgrid">${MON_FULL.map((mn,i)=>{const k=`${yr}-${String(i+1).padStart(2,'0')}`;const t=(DB.Targets||[]).find(t=>String(t.Month).slice(0,7)===k);return `<label style="font-size:12px;font-weight:600;color:var(--text-2);display:flex;flex-direction:column;gap:4px">${mn}<input type="number" min="0" step="1000" class="tgIn" data-m="${k}" value="${t?num(t['Target (MVR)']):''}" placeholder="MVR"></label>`}).join('')}</div>`,'Save targets');
+}
+async function saveTargets(){
+  const targets=[...document.querySelectorAll('.tgIn')].filter(x=>num(x.value)>0).map(x=>({Month:x.dataset.m,'Target (MVR)':num(x.value)}));
+  const j=await api({action:'saveTargets',targets}); if(!j) return; closeModal(); toast('Targets saved'); await reload();
+}
+/* Excel upload: "Customer Sales Itemwise" report (Amount + Qty sheets, Jan–Dec columns) */
+function parseItemwise(wb){
+  const sh=wb.SheetNames.map(n=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''});const h=rows.findIndex(r=>r.some(c=>String(c).trim().toLowerCase()==='customer')&&r.some(c=>/^jan/i.test(String(c).trim())));return {n,rows,h}}).filter(x=>x.h>=0);
+  if(!sh.length) return null;
+  const amt=sh.find(x=>/amount|value|mvr|sales/i.test(x.n))||sh.find(x=>!/qty|quant/i.test(x.n))||sh[0];
+  const qty=sh.find(x=>x!==amt&&/qty|quant/i.test(x.n));
+  const read=x=>{const H=x.rows[x.h].map(c=>String(c).trim().toLowerCase());const c=re=>H.findIndex(h=>re.test(h));
+    const ix={cust:c(/^customer$/),group:c(/^group$/),seg:c(/^segment$/),area:c(/^area$/),code:c(/^(item )?code$/),type:c(/^brand$/),brand:c(/^brand name$/),item:c(/^item( name)?$/),unit:c(/^unit$/)};
+    const mi=MON.map(mn=>H.findIndex(h=>h.startsWith(mn.toLowerCase())));
+    return {ix,mi,rows:x.rows.slice(x.h+1).filter(r=>String(r[ix.cust]??'').trim()&&!/^total/i.test(String(r[ix.cust]).trim()))}};
+  const A=read(amt), Q=qty?read(qty):null; const g=(r,i)=>i>=0?r[i]:'';
+  const key=(r,ix)=>[g(r,ix.cust),g(r,ix.code),g(r,ix.item)].join('|');
+  let qOf=()=>null;
+  if(Q){ if(Q.rows.length===A.rows.length&&Q.rows.every((r,i)=>key(r,Q.ix)===key(A.rows[i],A.ix))) qOf=(r,i)=>Q.rows[i];
+    else {const mp={};Q.rows.forEach(r=>(mp[key(r,Q.ix)]=mp[key(r,Q.ix)]||[]).push(r));qOf=r=>(mp[key(r,A.ix)]||[]).shift()||null} }
+  const cust={},items={},C=[],I=[],rec=[];
+  A.rows.forEach((r,i)=>{
+    const ck=[g(r,A.ix.cust),g(r,A.ix.group),g(r,A.ix.seg),g(r,A.ix.area)].map(v=>String(v).trim()); const ckey=ck.join('|');
+    let ci=cust[ckey]; if(ci===undefined){ci=cust[ckey]=C.length;C.push(ck)}
+    const ik=[g(r,A.ix.code),String(g(r,A.ix.item)).trim(),String(g(r,A.ix.type)).trim(),String(g(r,A.ix.brand)).trim(),String(g(r,A.ix.unit)).trim()]; const ikey=ik[0]+'|'+ik[1];
+    let ii=items[ikey]; if(ii===undefined){ii=items[ikey]=I.length;I.push(ik)}
+    const qr=qOf(r,i);
+    for(let m=0;m<12;m++){const a=A.mi[m]>=0?num(r[A.mi[m]]):0; const q=qr&&Q.mi[m]>=0?num(qr[Q.mi[m]]):0; if(a||q) rec.push([m,ci,ii,Math.round(q*1000)/1000,Math.round(a*100)/100])}
+  });
+  const title=amt.rows.slice(0,amt.h).flat().join(' '); const ym=title.match(/20\d\d/);
+  return {v:1,year:ym?+ym[0]:TODAY.getFullYear(),customers:C,items:I,rec};
+}
+function parseDaily(wb){ // fallback: one row per sale with Date + Revenue
+  const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).map(r=>mapRow(r,ALIASES)).map(r=>({...r,Date:toISO(r.Date),rev:num(r['Revenue (MVR)'])||num(r.Units)*num(r['Unit Price (MVR)'])})).filter(r=>r.Date&&r.rev);
+  if(!rows.length) return null;
+  const cust={},items={},C=[],I=[],acc={};
+  rows.forEach(r=>{const cn=r.Outlet||'All customers';let ci=cust[cn];if(ci===undefined){ci=cust[cn]=C.length;C.push([cn,'','',r.Outlet||''])}
+    const inm=r.Product||r.Category||'Item';let ii=items[inm];if(ii===undefined){ii=items[inm]=I.length;I.push(['',inm,'',r.Category||'',''])}
+    const m=+r.Date.slice(5,7)-1;const k=m+'|'+ci+'|'+ii;const x=acc[k]||(acc[k]=[m,ci,ii,0,0]);x[3]+=num(r.Units);x[4]+=r.rev});
+  return {v:1,year:+rows[0].Date.slice(0,4),customers:C,items:I,rec:Object.values(acc)};
+}
+async function toB64(buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+document.getElementById('xlsxInput').addEventListener('change',async e=>{
+  const f=e.target.files[0]; if(!f) return; e.target.value='';
+  toast('Reading the Excel file…'); await new Promise(r=>setTimeout(r,50));
+  let wb; const buf=await f.arrayBuffer(); try{wb=XLSX.read(buf,{cellDates:true})}catch(_){toast('Could not read this file');return}
+  const d=parseItemwise(wb)||parseDaily(wb);
+  if(!d||!d.rec.length){toast('No sales found – use the "Customer Sales Itemwise" report (Customer … Item Name, Unit, January … December)');return}
+  const total=d.rec.reduce((s,r)=>s+r[4],0);
+  if(!confirm(`Upload "${f.name}"?\n\n${d.customers.length.toLocaleString()} customers · ${d.items.length.toLocaleString()} products · ${d.year}\nTotal sales: MVR ${Math.round(total).toLocaleString()}\n\nThis becomes the current sales data of ${(PROJECTS.find(p=>p.id===PROJECT)||{}).name||'this project'}. The previous upload stays in the upload list.`)) return;
+  toast('Uploading to Google Drive… this can take up to a minute');
+  const j=await api({action:'uploadSalesData',data:d,fileName:f.name,fileBase64:buf.byteLength<20e6?await toB64(buf):undefined}); if(!j) return;
+  if(j.unchanged){toast(`Not uploaded – this file was already uploaded ("${j.duplicateOf}", ${(localDT(j.duplicateAt)||'').replace('T',' ')})`+(j.isLatest?'':'. Pick it from the upload list to view it.'),8000);return}
+  SALES_OLD=null; delete SALES[PROJECT]; SALES_FILLED=''; toast('Sales report saved ✓'); await loadSales(true); await loadSalesUploads(true); renderSales();
+});
+
+/* ---------- PROMOTIONS ---------- */
+function promoMetrics(r){const b=num(r['Budget (MVR)']),rev=num(r['Revenue (MVR)']),imp=num(r.Impressions),cl=num(r.Clicks),en=num(r.Engagements),reach=num(r.Reach),leads=num(r.Leads),ord=num(r['Redemptions / Orders']);
+  return {b,rev,imp,cl,en,reach,leads,ord,roas:b?rev/b:0,ctr:imp?cl/imp:0,er:reach?en/reach:0,cpc:cl?b/cl:0,cpl:leads?b/leads:0,cpo:ord?b/ord:0,aov:ord?rev/ord:0}}
+function promoInsights(list){const out=[];const act=list.filter(r=>r.Status!=='Planned');if(!act.length)return [insight('info','No running or completed promotions yet.')];
+  const m=act.map(r=>({r,...promoMetrics(r)})).sort((a,b)=>b.roas-a.roas);
+  out.push(insight('good',`Best return: <b>${esc(m[0].r.Promotion)}</b> – every ${CUR} 1 spent returned ${CUR} ${m[0].roas.toFixed(1)} (${esc(m[0].r.Channel)}).`));
+  const worst=m[m.length-1];if(m.length>1)out.push(insight(worst.roas<5?'warn':'info',`Lowest return: <b>${esc(worst.r.Promotion)}</b> at ${worst.roas.toFixed(1)}× – review the offer or targeting before repeating it.`));
+  const ch=c=>{const a=m.filter(x=>x.r.Channel===c);return a.length?sum(a,x=>x.rev)/Math.max(1,sum(a,x=>x.b)):null};const sh=ch('Shop'),so=ch('Social Media');
+  if(sh!==null&&so!==null)out.push(insight('info',`Shop promotions return <b>${sh.toFixed(1)}×</b> vs social media <b>${so.toFixed(1)}×</b>${sh>so?' – shop offers convert better; use social to drive footfall to them.':' – social media is your most efficient channel.'}`));
+  const soc=m.filter(x=>x.r.Channel==='Social Media'&&x.imp);if(soc.length){const ctrB=[...soc].sort((a,b)=>b.ctr-a.ctr)[0];out.push(insight('info',`Highest click-through: <b>${esc(ctrB.r.Promotion)}</b> (${pct(ctrB.ctr,2)} CTR, ${money(ctrB.cpc)} per click).`));
+    const erB=[...soc].sort((a,b)=>b.er-a.er)[0];out.push(insight('good',`Most engaging: <b>${esc(erB.r.Promotion)}</b> – ${pct(erB.er,1)} of people reached engaged.`));
+    const ld=soc.filter(x=>x.leads).sort((a,b)=>a.cpl-b.cpl)[0];if(ld)out.push(insight('info',`Cheapest leads: <b>${esc(ld.r.Promotion)}</b> at ${money(ld.cpl)} per lead.`))}
+  const running=list.filter(r=>r.Status==='Running');if(running.length)out.push(insight('info',`${running.length} promotion(s) running now: ${running.map(r=>esc(r.Promotion)).join(', ')}.`));
+  const planned=list.filter(r=>r.Status==='Planned');if(planned.length)out.push(insight('info',`Coming up: ${planned.map(r=>`${esc(r.Promotion)} (${toISO(r.Start)})`).join(', ')}.`));
+  return out}
+function renderPromos(){
+  const ch=document.querySelector('#pChan .on').dataset.v;const list=DB.Promotions.filter(r=>!ch||r.Channel===ch);const act=list.filter(r=>r.Status!=='Planned');
+  const M=act.map(promoMetrics);const b=sum(M,x=>x.b),rev=sum(M,x=>x.rev),ord=sum(M,x=>x.ord),imp=sum(M,x=>x.imp),cl=sum(M,x=>x.cl),reach=sum(M,x=>x.reach),en=sum(M,x=>x.en),leads=sum(M,x=>x.leads);
+  let k=kpi('Promotion spend',money(b),`${act.length} promotions · ${list.filter(r=>r.Status==='Running').length} running`)+kpi('Revenue generated',money(rev),`ROAS ${(rev/Math.max(1,b)).toFixed(1)}×`)+kpi('Orders / redemptions',ord.toLocaleString(),`${money(b/Math.max(1,ord))} cost per order`);
+  if(ch!=='Shop')k+=kpi('Reach',kfmt(reach),`${kfmt(imp)} impressions`)+kpi('CTR · Engagement',`${pct(cl/Math.max(1,imp),2)}`,`${pct(en/Math.max(1,reach),1)} engagement rate · ${leads} leads`);
+  else k+=kpi('Avg order value',money(rev/Math.max(1,ord)),'revenue ÷ orders');
+  document.getElementById('pKpis').innerHTML=k;
+  const sorted=act.map(r=>({r,...promoMetrics(r)})).sort((a,b)=>b.roas-a.roas);
+  chart('pChart',{type:'bar',data:{labels:sorted.map(x=>x.r.Promotion),datasets:[{label:'ROAS',data:sorted.map(x=>+x.roas.toFixed(2)),backgroundColor:sorted.map(x=>x.r.Channel==='Shop'?'#257de0':'#f47230'),borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',maxBarThickness:22}]},options:{indexAxis:'y',scales:{x:{grid:{color:'#eef0f3'},ticks:{callback:v=>v+'×'}},y:{grid:{display:false}}},plugins:{tooltip:{callbacks:{label:c=>`${c.raw}× · ${sorted[c.dataIndex].r.Channel} · ${money(sorted[c.dataIndex].rev)} from ${money(sorted[c.dataIndex].b)}`}}}}});
+  document.getElementById('pInsights').innerHTML=`<div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Shop</span><span><i class="dot" style="background:var(--s2)"></i>Social Media</span></div>`+promoInsights(list).join('');
+  document.getElementById('pTable').innerHTML=`<table><thead><tr><th>Promotion</th><th>Channel</th><th>Dates</th><th>Status</th><th class="num">Budget</th><th class="num">Revenue</th><th class="num">ROAS</th><th class="num">Orders</th><th class="num">Cost/order</th><th class="num">Reach</th><th class="num">CTR</th><th class="num">Eng. rate</th><th class="num">CPC</th><th class="num">Leads</th><th class="num">Cost/lead</th><th></th></tr></thead><tbody>${list.map(r=>{const x=promoMetrics(r);const d=v=>v?v:'–';
+    return `<tr><td><b>${esc(r.Promotion)}</b><br><span class="muted">${esc(r['Platform / Outlet'])}</span></td><td>${esc(r.Channel)}</td><td>${toISO(r.Start)}<br>${toISO(r.End)}</td><td><span class="pill ${{Running:'p-info',Completed:'p-good',Planned:'p-neutral'}[r.Status]||'p-neutral'}">${esc(r.Status)}</span></td><td class="num">${kfmt(x.b)}</td><td class="num">${d(x.rev&&kfmt(x.rev))}</td><td class="num"><b>${x.roas?x.roas.toFixed(1)+'×':'–'}</b></td><td class="num">${d(x.ord)}</td><td class="num">${x.cpo?x.cpo.toFixed(0):'–'}</td><td class="num">${d(x.reach&&kfmt(x.reach))}</td><td class="num">${x.ctr?pct(x.ctr,2):'–'}</td><td class="num">${x.er?pct(x.er,1):'–'}</td><td class="num">${x.cpc?x.cpc.toFixed(2):'–'}</td><td class="num">${d(x.leads)}</td><td class="num">${x.cpl?x.cpl.toFixed(1):'–'}</td><td><button class="btn sm" data-id="${esc(r.ID)}">${canWrite('Promotions')?'Edit':'View'}</button></td></tr>`}).join('')}</tbody></table>`;
+  document.querySelectorAll('#pTable button').forEach(bt=>bt.onclick=()=>openForm('Promotions',DB.Promotions.find(r=>String(r.ID)===bt.dataset.id)));
+}
+
+function renderAll(){const p=document.querySelector('.page.active').id;
+  if(p==='page-admin')renderAdmin();if(p==='page-overview')renderOverview();if(p==='page-visits')renderVisits();if(p==='page-design')renderSocial();if(p==='page-sales')renderSales();if(p==='page-promos')renderPromos();if(p==='page-messages')renderMessages()}
+if(location.hash){const b=document.querySelector(`#nav button[data-page="${location.hash.slice(1)}"]`);if(b){document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.page));setPageTitle(b)}}
+window.addEventListener('hashchange',()=>{const b=document.querySelector(`#nav button[data-page="${location.hash.slice(1)}"]`);if(b&&!b.classList.contains('active'))b.click()});
+reload();
+setInterval(()=>{if(LIVE&&document.visibilityState==='visible'&&document.getElementById('modalBg').style.display!=='flex')reload()},5*60*1000);
+</script>
+</body>
+</html>
