@@ -1312,7 +1312,7 @@ async function uploadDesign(e){
 }
 async function schedulePost(){
   const v=document.getElementById('schedAt').value; if(!v){toast('Pick the publish date and time');document.getElementById('schedAt').focus();return}
-  const j=await api({action:'schedule',id:current.row.ID,time:new Date(v).toISOString()}); if(!j) return;
+  const ed=collect(); const ch=Object.keys(ed).some(k=>String(ed[k]??'')!==String(current.row[k]??'')); if(ch){ const sv=await api({action:'update',sheet:current.sheet,id:current.row.ID,row:ed}); if(!sv) return; Object.assign(current.row,ed); } const j=await api({action:'schedule',id:current.row.ID,time:new Date(v).toISOString()}); if(!j) return;
   closeModal(); toast((current.row.Status==='Scheduled'?'Rescheduled':'Scheduled')+(j.facebook?' – Facebook post is in Meta Business Suite › Planner':' – it will be posted automatically')+(j.note&&!j.facebook?' ('+j.note+')':''),6000); await reload();
 }
 async function unschedulePost(){ if(!confirm('Remove the schedule for this post? It will be removed from Meta Business Suite Planner and will NOT be posted to Facebook or Instagram. The post goes back to Approved so you can schedule it again later.')) return; const j=await api({action:'unschedule',id:current.row.ID}); if(!j) return; closeModal(); toast('Schedule removed'+(j.note?' ('+j.note+')':' - post is back to Approved'),6000); await reload(); } async function publishNow(){
