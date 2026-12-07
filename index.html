@@ -530,15 +530,29 @@ function showCached(){
   applyRole(); renderProjSel(); initFilters(); renderAll();
   const b=document.getElementById('modeBadge'); b.className='badge demo'; b.textContent='⟳ Updating…';
 }
+// other projects are loaded quietly in the background so switching project is instant
+let PREFETCHED=false;
+async function prefetchProjects(){
+  if(PREFETCHED||!CFG.API_URL||!SESSION) return; PREFETCHED=true;
+  for(const p of PROJECTS.slice()){
+    if(p.id===PROJECT||!SESSION) continue;
+    try{const j=await post({action:'all',token:SESSION.token,project:p.id}); if(!j.ok) continue;
+      j.data.Sales=(j.data.Sales||[]).map(r=>({...r,Date:toISO(r.Date)}));
+      localStorage.setItem('cache3A_'+SESSION.user.username+'_'+p.id,JSON.stringify({at:Date.now(),db:j.data,projects:j.data.projects||PROJECTS}))}catch(_){}
+  }
+}
+let RELOAD_SEQ=0;
 async function reload(){
   if(CFG.API_URL&&!SESSION){DB=emptyDB();showLogin();return}
+  const seq=++RELOAD_SEQ;
   try{ showCached() }catch(_){}
   try{
     if(CFG.API_URL){
       if(!PROJECT){const pj=await post({action:'projects',token:SESSION.token}); if(!pj.ok){ if(/^AUTH/.test(pj.error)){toast(pj.error.replace('AUTH: ',''));logout(true);return} throw new Error(pj.error)} PROJECTS=pj.projects
         if(!PROJECTS.length){DB=emptyDB();LIVE=true;applyRole();renderProjSel();initFilters();renderAll();toast(ROLE()==='admin'?'Create your first project in Admin':'You have not been given access to any project yet');return}
         PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT)}
-      const j=await post({action:'all',token:SESSION.token,project:PROJECT});
+      const P0=PROJECT; const j=await post({action:'all',token:SESSION.token,project:P0});
+      if(seq!==RELOAD_SEQ||P0!==PROJECT) return; // a newer load (or another project) has taken over
       if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return}
         if(/access to this project/i.test(j.error)){PROJECT='';localStorage.removeItem('project3A');PROJECTS=[];return reload()}
         throw new Error(j.error) }
@@ -547,8 +561,9 @@ async function reload(){
       DB.Sales=(DB.Sales||[]).map(r=>({...r,Date:toISO(r.Date)}));
       if(!PROJECTS.some(p=>p.id===PROJECT)&&PROJECTS.length){PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT);return reload()}
       try{localStorage.setItem(cacheKey(),JSON.stringify({at:Date.now(),db:DB,projects:PROJECTS}))}catch(_){}
+      setTimeout(prefetchProjects,4000);
     } else { try{DB=await loadDemo()}catch(_){DB=emptyDB()} LIVE=false; }
-  }catch(e){ console.error(e); toast('Could not reach Google Drive – check your connection'); if(!DB['Sales Visits'])DB=emptyDB(); LIVE=false; }
+  }catch(e){ if(seq!==RELOAD_SEQ) return; console.error(e); toast('Could not reach Google Drive – check your connection'); if(!DB['Sales Visits'])DB=emptyDB(); LIVE=false; }
   applyRole();
   const b=document.getElementById('modeBadge');
   b.className='badge '+(LIVE?'live':'demo'); b.textContent=LIVE?'● Live · Google Drive':'Offline – click Refresh';
@@ -677,7 +692,7 @@ async function saveForm(extra){
       // close at once and show the change straight away; the save to Google finishes in the background
       const row=current.row, sheet=current.sheet, before={...row};
       Object.assign(row,data); closeModal(); renderAll(); toast('✓ '+msg,2500);
-      queued(row.ID,()=>api({action:'update',sheet,id:row.ID,row:data})).then(res=>{ if(res) reload(); else { Object.assign(row,before); renderAll(); toast('⚠ Not saved – '+(document.getElementById('toast').textContent||'please try again'),8000); reload(); } });
+      const P=PROJECT; queued(row.ID,()=>api({project:P,action:'update',sheet,id:row.ID,row:data})).then(res=>{ if(res) reload(); else { Object.assign(row,before); renderAll(); toast('⚠ Not saved – '+(document.getElementById('toast').textContent||'please try again'),8000); reload(); } });
       return;
     }
     const res=current.row?await api({action:'update',sheet:current.sheet,id:current.row.ID,row:data}):await api({action:'add',sheet:current.sheet,row:data});
@@ -692,7 +707,7 @@ document.getElementById('mDelete').onclick=async()=>{
   const sheet=current.sheet, row=current.row;
   if(!CFG.API_URL){const res=await api({action:'delete',sheet,id:row.ID}); if(!res) return; DB[sheet]=DB[sheet].filter(r=>r!==row); closeModal(); renderAll(); return}
   DB[sheet]=DB[sheet].filter(r=>r!==row); closeModal(); renderAll(); toast('✓ Deleted',2500);
-  queued(row.ID,()=>api({action:'delete',sheet,id:row.ID})).then(res=>{ if(!res) toast('⚠ Not deleted – '+lastToast(),9000); reload(); });
+  const P=PROJECT; queued(row.ID,()=>api({project:P,action:'delete',sheet,id:row.ID})).then(res=>{ if(!res) toast('⚠ Not deleted – '+lastToast(),9000); reload(); });
 };
 
 /* ---------- admin: projects & users ---------- */
@@ -817,7 +832,13 @@ function renderProjSel(){
   el.innerHTML=PROJECTS.map(p=>`<option value="${esc(p.id)}" ${p.id===PROJECT?'selected':''}>${esc(p.name)}</option>`).join('');
   el.classList.toggle('hidden',!SESSION||PROJECTS.length<1);
 }
-document.getElementById('projSel').onchange=e=>{PROJECT=e.target.value;localStorage.setItem('project3A',PROJECT);reload()};
+document.getElementById('projSel').onchange=e=>{
+  PROJECT=e.target.value;localStorage.setItem('project3A',PROJECT);
+  // switch the screen straight away: saved copy of this project if there is one, otherwise an empty page while it loads
+  LIVE=false; DB=emptyDB(); OLD_VIEW=null; try{showOldBanner()}catch(_){} try{showCached()}catch(_){}
+  if(document.getElementById('modeBadge').textContent.indexOf('Updating')<0){initFilters();renderAll();const b=document.getElementById('modeBadge');b.className='badge demo';b.textContent='⟳ Loading…'}
+  reload();
+};
 function setBell(n){const b=document.getElementById('bellCount');b.textContent=n>99?'99+':n;b.classList.toggle('hidden',!n)}
 async function pollNotifs(){
   if(!SESSION||!CFG.API_URL) return;
@@ -1375,7 +1396,7 @@ async function schedulePost(){
   const v=document.getElementById('schedAt').value; if(!v){toast('Pick the publish date and time');document.getElementById('schedAt').focus();return}
   const row=current.row, ed=collect(), ch=Object.keys(ed).some(k=>String(ed[k]??'')!==String(row[k]??'')), before={...row}, was=row.Status, when=new Date(v).toISOString();
   Object.assign(row,ed,{Status:'Scheduled','Scheduled Time':when}); closeModal(); renderAll(); toast('⏳ Scheduling… you can keep working',5000);
-  queued(row.ID,async()=>{ if(ch){const sv=await api({action:'update',sheet:'Social Posts',id:row.ID,row:ed}); if(!sv) return null} return api({action:'schedule',id:row.ID,time:when}) }).then(j=>{
+  const P=PROJECT; queued(row.ID,async()=>{ if(ch){const sv=await api({project:P,action:'update',sheet:'Social Posts',id:row.ID,row:ed}); if(!sv) return null} return api({project:P,action:'schedule',id:row.ID,time:when}) }).then(j=>{
     if(!j){const m=lastToast(); Object.assign(row,before); renderAll(); toast('⚠ Not scheduled – '+m,9000); reload(); return}
     toast('✓ '+(was==='Scheduled'?'Rescheduled':'Scheduled')+(j.facebook?' – Facebook post is in Meta Business Suite › Planner':' – it will be posted automatically')+(j.note&&!j.facebook?' ('+j.note+')':''),6000); reload();
   });
@@ -1384,7 +1405,7 @@ async function unschedulePost(){
   if(!confirm('Remove the schedule for this post? It will be removed from Meta Business Suite Planner and will NOT be posted to Facebook or Instagram. The post goes back to Approved so you can schedule it again later.')) return;
   const row=current.row, before={...row};
   Object.assign(row,{Status:'Approved','Scheduled Time':''}); closeModal(); renderAll(); toast('⏳ Removing schedule…',5000);
-  queued(row.ID,()=>api({action:'unschedule',id:row.ID})).then(j=>{
+  const P=PROJECT; queued(row.ID,()=>api({project:P,action:'unschedule',id:row.ID})).then(j=>{
     if(!j){const m=lastToast(); Object.assign(row,before); renderAll(); toast('⚠ Schedule not removed – '+m,9000); reload(); return}
     toast('✓ Schedule removed'+(j.note?' ('+j.note+')':' – post is back to Approved'),6000); reload();
   });
@@ -1392,7 +1413,7 @@ async function unschedulePost(){
 async function publishNow(){
   if(!confirm('Publish this post to '+current.row.Platform+' now?')) return;
   const row=current.row; closeModal(); toast('⏳ Publishing to '+row.Platform+'… you can keep working',60000);
-  queued(row.ID,()=>api({action:'publish',id:row.ID})).then(j=>{ if(j) toast('✓ Published to '+row.Platform,6000); else toast('⚠ Not published – '+lastToast(),9000); reload(); });
+  const P=PROJECT; queued(row.ID,()=>api({project:P,action:'publish',id:row.ID})).then(j=>{ if(j) toast('✓ Published to '+row.Platform,6000); else toast('⚠ Not published – '+lastToast(),9000); reload(); });
 }
 /* content calendar Excel import */
 const BRIEF_ALIASES={'Post Date':['post date','date','publish date','posting date'],Platform:['platform','channel','platforms'],Title:['title','theme','topic','post title'],Concept:['concept','idea','design concept','brief','design brief'],Caption:['caption','copy','text','post caption'],Hashtags:['hashtags','hashtag','tags'],'Content Type':['content type','type','format'],Designer:['designer']};
