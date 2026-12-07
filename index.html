@@ -1284,7 +1284,7 @@ function openPost(p){
     ${p&&st==='Published'?`<div>Published ${esc(fmtDT(p['Published At']))}${p['FB Post ID']?` · <a target="_blank" rel="noopener" href="https://www.facebook.com/${encodeURIComponent(p['FB Post ID'])}">View on Facebook</a>`:''}${p['IG Post ID']?' · Instagram ✓':''}</div>`:''}
     ${p&&p['Publish Error']?`<div class="hint" style="color:var(--bad)"><b>Publishing error:</b> ${esc(p['Publish Error'])}</div>`:''}
     ${p&&p.Feedback&&!lead?`<div class="hint"><b>Feedback:</b> ${esc(p.Feedback)}</div>`:''}
-    ${p&&can&&!done?`<label class="btn primary" style="display:inline-block;width:max-content">⬆ ${fid?'Upload new version':'Upload design'}<input type="file" id="designFile" accept="image/jpeg,image/png,image/webp,video/mp4" hidden></label><span class="muted">${lead?'JPG/PNG image or MP4 video.':'Uploading sends it to Admin/Managers for approval automatically.'}</span>`:''}
+    ${p&&can&&['Brief','In Design','Waiting Approval','Changes Requested'].includes(st)?`<label class="btn primary" style="display:inline-block;width:max-content">⬆ ${fid?'Upload new version':'Upload design'}<input type="file" id="designFile" accept="image/jpeg,image/png,image/webp,video/mp4" hidden></label><span class="muted">${lead?'JPG/PNG image or MP4 video.':'Uploading sends it to Admin/Managers for approval automatically.'}</span>${fid?`<button class="btn" type="button" id="removeDesign" style="width:max-content;color:var(--bad)" title="Delete only the design file – the post itself is kept">🗑 Remove design</button>`:''}`:''}
     ${!p&&can?'<span class="muted">Save the post first, then open it to upload the design.</span>':''}
     ${lead&&p&&['Approved','Scheduled','Publish Failed'].includes(st)?`<label style="font-size:12px;font-weight:600;color:var(--text-2);display:flex;flex-direction:column;gap:4px">Publish date &amp; time<input type="datetime-local" id="schedAt" value="${esc(localDT(p['Scheduled Time']))}"></label>`:''}
     </div></div>`;
@@ -1298,9 +1298,16 @@ function openPost(p){
   if(p&&can&&['Brief','Changes Requested'].includes(st)) btns.push(['▶ Start design','',()=>saveForm({Status:'In Design'})]);
   if(p&&can&&['Brief','In Design','Changes Requested'].includes(st)) btns.push(['✓ Design done – send for approval','ok',()=>{if(!fid){toast('Upload the design first (⬆ Upload design above)',5000);return}saveForm({Status:'Waiting Approval'})}]);
   if(p&&lead&&st==='Waiting Approval'){btns.push(['Request changes','warn',()=>{const fb=document.querySelector('#mForm [name="Feedback"]');if(!fb.value.trim()){toast('Write the feedback for the designer first');fb.focus();return}saveForm({Status:'Changes Requested'})}]);btns.push(['✓ Approve','ok',()=>saveForm({Status:'Approved'})])}
+  if(p&&lead&&['Approved','Publish Failed'].includes(st)) btns.push(['✕ Not approved','warn',()=>{const fb=document.querySelector('#mForm [name="Feedback"]');if(!fb.value.trim()){toast('Write in Feedback what the designer should change first');fb.focus();return}if(!confirm('Take back the approval?\n\nThe post goes back to "Changes Requested" and the designer can upload a new design.'))return;saveForm({Status:'Changes Requested'})}]);
   if(p&&lead&&['Approved','Scheduled','Publish Failed'].includes(st)){btns.push([st==='Scheduled'?'Reschedule':'Schedule','',schedulePost]);if(st==='Scheduled')btns.push(['✕ Unschedule','warn',unschedulePost]);btns.push(['Publish now','ok',publishNow])}
   setActions(btns,can&&!(des&&done),'Save',!!(p&&lead));
   const f=document.getElementById('designFile'); if(f) f.onchange=uploadDesign;
+  const rd=document.getElementById('removeDesign'); if(rd) rd.onclick=removeDesign;
+}
+async function removeDesign(){
+  if(!confirm('Remove only the uploaded design?\n\nThe post (date, title, caption, hashtags) is kept and goes back to "In Design" so a new design can be uploaded. The old file goes to the Google Drive trash.')) return;
+  const j=await api({action:'removeDesign',id:current.row.ID}); if(!j) return;
+  closeModal(); toast('Design removed – you can upload a new one'); await reload();
 }
 async function uploadDesign(e){
   const f=e.target.files[0]; if(!f) return;
