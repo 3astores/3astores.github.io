@@ -516,18 +516,33 @@ async function loadDemo(){
 }
 function emptyDB(){return {'Sales Visits':[],'Social Posts':[],'Promotions':[],'Sales':[],'Targets':[],'Activity Log':[]}}
 async function post(body){const r=await fetch(CFG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
+// last loaded data is kept in this browser so the dashboard shows instantly; fresh data replaces it a few seconds later
+function cacheKey(){return 'cache3A_'+((SESSION&&SESSION.user&&SESSION.user.username)||'')+'_'+PROJECT}
+function showCached(){
+  if(!CFG.API_URL||!SESSION||!PROJECT||LIVE||(DB['Social Posts']||[]).length) return;
+  let c=null; try{c=JSON.parse(localStorage.getItem(cacheKey())||'null')}catch(_){}
+  if(!c||!c.db) return;
+  DB=c.db; TEAM=DB.team||[]; if(c.projects&&c.projects.length) PROJECTS=c.projects;
+  applyRole(); renderProjSel(); initFilters(); renderAll();
+  const b=document.getElementById('modeBadge'); b.className='badge demo'; b.textContent='⟳ Updating…';
+}
 async function reload(){
   if(CFG.API_URL&&!SESSION){DB=emptyDB();showLogin();return}
+  try{ showCached() }catch(_){}
   try{
     if(CFG.API_URL){
-      if(!PROJECTS.length){const pj=await post({action:'projects',token:SESSION.token}); if(!pj.ok){ if(/^AUTH/.test(pj.error)){toast(pj.error.replace('AUTH: ',''));logout(true);return} throw new Error(pj.error)} PROJECTS=pj.projects}
-      if(!PROJECTS.length){DB=emptyDB();LIVE=true;applyRole();renderProjSel();initFilters();renderAll();toast(ROLE()==='admin'?'Create your first project in Admin':'You have not been given access to any project yet');return}
-      if(!PROJECTS.some(p=>p.id===PROJECT)){PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT)}
+      if(!PROJECT){const pj=await post({action:'projects',token:SESSION.token}); if(!pj.ok){ if(/^AUTH/.test(pj.error)){toast(pj.error.replace('AUTH: ',''));logout(true);return} throw new Error(pj.error)} PROJECTS=pj.projects
+        if(!PROJECTS.length){DB=emptyDB();LIVE=true;applyRole();renderProjSel();initFilters();renderAll();toast(ROLE()==='admin'?'Create your first project in Admin':'You have not been given access to any project yet');return}
+        PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT)}
       const j=await post({action:'all',token:SESSION.token,project:PROJECT});
-      if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return} throw new Error(j.error) }
+      if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return}
+        if(/access to this project/i.test(j.error)){PROJECT='';localStorage.removeItem('project3A');PROJECTS=[];return reload()}
+        throw new Error(j.error) }
       DB=j.data; LIVE=true; TEAM=j.data.team||[]; PROJECTS=j.data.projects||PROJECTS; setBell(j.data.unread||0); renderProjSel();
       if(j.data.me){SESSION.user=j.data.me;localStorage.setItem('session3A',JSON.stringify(SESSION))}
       DB.Sales=(DB.Sales||[]).map(r=>({...r,Date:toISO(r.Date)}));
+      if(!PROJECTS.some(p=>p.id===PROJECT)&&PROJECTS.length){PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT);return reload()}
+      try{localStorage.setItem(cacheKey(),JSON.stringify({at:Date.now(),db:DB,projects:PROJECTS}))}catch(_){}
     } else { try{DB=await loadDemo()}catch(_){DB=emptyDB()} LIVE=false; }
   }catch(e){ console.error(e); toast('Could not reach Google Drive – check your connection'); if(!DB['Sales Visits'])DB=emptyDB(); LIVE=false; }
   applyRole();
@@ -583,7 +598,7 @@ document.getElementById('lgBtn').onclick=doLogin;
 ['lgUser','lgPass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()}));
 function logout(silent){
   if(SESSION&&!silent) post({action:'logout',token:SESSION.token}).catch(()=>{});
-  SESSION=null; localStorage.removeItem('session3A'); DB=emptyDB(); LIVE=false; TEAM=[]; PROJECTS=[];
+  SESSION=null; localStorage.removeItem('session3A'); try{Object.keys(localStorage).filter(k=>k.indexOf('cache3A_')===0).forEach(k=>localStorage.removeItem(k))}catch(_){} DB=emptyDB(); LIVE=false; TEAM=[]; PROJECTS=[];
   SEEN_NOTIFS=new Set(); NOTIFS_SEEDED=false; MSGS=[]; MSG_MEMBERS=[]; MSG_OPEN=null;
   ['userChip','bellBtn','projSel','bellPanel'].forEach(id=>document.getElementById(id).classList.add('hidden')); showLogin();
 }
