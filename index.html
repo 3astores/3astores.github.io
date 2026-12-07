@@ -187,6 +187,12 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px}
 .pv{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .pv .img{width:280px;min-height:180px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;background:var(--surface-2);overflow:hidden}
 .pv .img img{width:100%;display:block}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(10,15,25,.9);display:none;align-items:center;justify-content:center;padding:56px 24px 24px}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
+.lightbox iframe{width:min(1000px,94vw);height:min(82vh,720px);border:0;border-radius:10px;background:#000}
+.lightbox .lb-x{position:absolute;top:12px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lightbox .lb-x:hover{background:#f1f1f1}
+.lightbox .lb-load{position:absolute;color:#fff;font-size:14px;opacity:.8}
 .pv .meta{flex:1;min-width:220px;display:grid;gap:8px;font-size:13px}
 .thumb{width:100%;height:90px;object-fit:cover;border-radius:6px;margin:4px 0;background:#eef0f3;display:block}
 .cal .ev img{width:100%;height:46px;object-fit:cover;border-radius:3px;margin-top:2px}
@@ -1328,8 +1334,9 @@ function openPost(p){
   current={sheet:'Social Posts',row:p||null};
   const done=['Scheduled','Published'].includes(st); const can=lead||des;
   const th=p?thumb(p,800):''; const fid=p&&p['Design File ID'];
-  const preview=`<div class="pv"><div class="img">${fid?(p['Design Type']==='video'?`<a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(fid)}/view">▶ Open video</a>`:`<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/${encodeURIComponent(fid)}/view"><img src="${th}" alt="design" referrerpolicy="no-referrer"></a>`):'<span class="muted">No design uploaded yet</span>'}</div>
+  const preview=`<div class="pv"><div class="img">${fid?(p['Design Type']==='video'?`<button class="btn" type="button" onclick="previewDesign()">▶ Play video</button>`:`<img src="${th}" alt="design" referrerpolicy="no-referrer" title="Click to preview" style="cursor:zoom-in" onclick="previewDesign()">`):'<span class="muted">No design uploaded yet</span>'}</div>
     <div class="meta">${p?`<div>Status: <span class="pill ${STATUS_PILL[st]||'p-neutral'}">${esc(st)}</span></div>`:''}
+    ${fid?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" onclick="previewDesign()">👁 Preview</button><a class="btn" href="https://drive.google.com/uc?export=download&id=${encodeURIComponent(fid)}" download title="Download the design file">⬇ Download design</a></div>`:''}
     ${p&&p['Scheduled Time']&&st!=='Published'?`<div>Scheduled: <b>${esc(fmtDT(p['Scheduled Time']))}</b></div>`:''}
     ${p&&st==='Published'?`<div>Published ${esc(fmtDT(p['Published At']))}${p['FB Post ID']?` · <a target="_blank" rel="noopener" href="https://www.facebook.com/${encodeURIComponent(p['FB Post ID'])}">View on Facebook</a>`:''}${p['IG Post ID']?' · Instagram ✓':''}</div>`:''}
     ${p&&p['Publish Error']?`<div class="hint" style="color:var(--bad)"><b>Publishing error:</b> ${esc(p['Publish Error'])}</div>`:''}
@@ -1372,6 +1379,19 @@ async function shrinkImage(f){
     if(!b) throw 0; return {blob:b.size<f.size||f.type!=='image/jpeg'?b:f,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};
   }catch(_){return {blob:f,type:f.type,name:f.name}}
 }
+// full-screen preview of the design inside the dashboard (✕ top-right, Esc, or click outside to close)
+function previewDesign(){
+  const p=current&&current.row; if(!p||!p['Design File ID']) return;
+  const id=encodeURIComponent(p['Design File ID']), vid=p['Design Type']==='video';
+  let lb=document.getElementById('lightbox');
+  if(!lb){lb=document.createElement('div');lb.id='lightbox';lb.className='lightbox';lb.onclick=e=>{if(e.target===lb)closePreview()};document.body.appendChild(lb);
+    document.addEventListener('keydown',e=>{const l=document.getElementById('lightbox');if(e.key==='Escape'&&l&&l.style.display==='flex'){e.stopImmediatePropagation();e.preventDefault();closePreview()}},true)}
+  lb.innerHTML='<button type="button" class="lb-x" onclick="closePreview()" title="Close preview" aria-label="Close preview">✕</button><span class="lb-load">Loading preview…</span>'+
+    (vid?`<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" onload="this.previousElementSibling.remove()"></iframe>`
+        :`<img src="https://drive.google.com/thumbnail?id=${id}&sz=w2400" alt="Design preview" referrerpolicy="no-referrer" onload="this.previousElementSibling.remove()">`);
+  lb.style.display='flex';
+}
+function closePreview(){const lb=document.getElementById('lightbox'); if(lb){lb.style.display='none'; lb.innerHTML=''}}
 async function uploadDesign(e){
   const f=e.target.files[0]; if(!f) return;
   if(f.size>40*1024*1024){toast('File is too large (max 40 MB)');return}
