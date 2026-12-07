@@ -171,6 +171,7 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px}
 .rq .acts .btn{padding:6px 11px;font-size:12.5px}
 .rq.flash{box-shadow:0 0 0 3px #00AEEE}
 .rq .over{color:var(--bad);font-weight:700}
+.rq .plat{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#eef3ff;color:#2d3f8f;border:1px solid #d6defa}
 .rq .redo{font-size:12.5px;background:#fdecea;border:1px solid #f5c2bd;border-radius:8px;padding:7px 9px;color:#7a1f17}
 .rq .redo .c{margin-top:3px;white-space:pre-wrap;color:#3b0f0b}
 .rq details.hist{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);font-size:12.5px}
@@ -493,6 +494,7 @@ img{max-width:100%}
     <h2>Design requests</h2>
     <select id="rqStatus" title="Status"><option value="open">Open (not closed)</option><option value="">All statuses</option><option>Requested</option><option>Redesign</option><option>In Progress</option><option>Done</option><option>Closed</option></select>
     <select id="rqReason" title="Reason"><option value="">All reasons</option></select>
+    <select id="rqPlat" title="Platform"><option value="">All platforms</option><option value="Facebook">Facebook</option><option value="Viber">Viber</option></select>
     <input id="rqSearch" type="search" placeholder="Search product…" style="min-width:160px">
     <button class="btn primary hidden" id="rqNew" type="button" onclick="openRequest()">+ New design request</button>
   </div>
@@ -1532,6 +1534,8 @@ function closePreview(){const lb=document.getElementById('lightbox'); if(lb){lb.
 
 /* ---------- design requests (manager → designer) ---------- */
 const REQ_REASONS=['New Arrival','Overstock','Promotion','Short-dated'];
+const REQ_PLATFORMS=['Facebook','Viber','Facebook + Viber'];
+const REQ_PLAT_IC={Facebook:'📘 Facebook',Viber:'💜 Viber','Facebook + Viber':'📘💜 Facebook + Viber'};
 const REQ_ST_PILL={Requested:'p-warn',Redesign:'p-bad','In Progress':'p-info',Done:'p-good',Closed:'p-neutral'};
 const REQ_COLOR={Requested:'#f2a516',Redesign:'#e8483c','In Progress':'#257de0',Done:'#1e9e57',Closed:'#8a919e'};
 const REQ_ACT_IC={'Requested':'📝','Started':'▶','Started redesign':'▶','Done':'✅','Redesign done':'✅','Change requested':'🔁','Checked & closed':'✔','Request edited':'✏','Set to Requested':'↺'};
@@ -1551,7 +1555,7 @@ function renderRequests(){
   document.getElementById('rqNew').classList.toggle('hidden',!lead);
   const rs=document.getElementById('rqReason'), cur=rs.value, reasons=[...new Set(REQ_REASONS.concat(rows.map(r=>r.Reason).filter(Boolean)))];
   rs.innerHTML='<option value="">All reasons</option>'+reasons.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
-  const st=document.getElementById('rqStatus').value, q=document.getElementById('rqSearch').value.trim().toLowerCase();
+  const st=document.getElementById('rqStatus').value, q=document.getElementById('rqSearch').value.trim().toLowerCase(), pf=document.getElementById('rqPlat').value;
   const mo=todayISO.slice(0,7);
   const done=rows.filter(r=>r['Done At']&&r['Created At']);
   const avgH=done.length?done.reduce((s,r)=>s+(new Date(r['Done At'])-new Date(r['Created At'])),0)/done.length/36e5:0;
@@ -1561,7 +1565,7 @@ function renderRequests(){
     kpi('In progress',rows.filter(r=>r.Status==='In Progress').length,'designer is working on it')+
     kpi('Done – to check',rows.filter(r=>r.Status==='Done').length,'designs ready in the common drive')+
     kpi('Finished this month',rows.filter(r=>['Done','Closed'].includes(r.Status)&&String(r['Done At']||'').slice(0,7)===mo).length,done.length?`avg ${avgH<48?Math.round(avgH)+' h':(avgH/24).toFixed(1)+' days'} to finish`:'');
-  const list=rows.filter(r=>(st==='open'?r.Status!=='Closed':(!st||r.Status===st))&&(!rs.value||r.Reason===rs.value)&&(!q||(String(r.Products)+' '+String(r.Concept)).toLowerCase().includes(q)));
+  const list=rows.filter(r=>(st==='open'?r.Status!=='Closed':(!st||r.Status===st))&&(!rs.value||r.Reason===rs.value)&&(!pf||String(r.Platform||'').includes(pf))&&(!q||(String(r.Products)+' '+String(r.Concept)).toLowerCase().includes(q)));
   document.getElementById('rqCount').textContent=`${list.length} of ${rows.length}`;
   document.getElementById('rqList').innerHTML=list.map(r=>{
     const over=r['Needed By']&&toISO(r['Needed By'])<todayISO&&!['Done','Closed'].includes(r.Status);
@@ -1573,7 +1577,7 @@ function renderRequests(){
     if(lead&&r.Status==='Closed') a.push(`<button class="btn" data-act="reopen" data-id="${esc(r.ID)}">✏ Change request</button>`);
     if(lead) a.push(`<button class="btn" data-act="edit" data-id="${esc(r.ID)}">Edit</button>`,`<button class="btn" style="color:var(--bad)" data-act="del" data-id="${esc(r.ID)}">🗑</button>`);
     return `<div class="rq" id="rq-${esc(r.ID)}" style="--c:${REQ_COLOR[r.Status]||'#8a919e'}">
-      <div class="top"><span class="reason">${esc(r.Reason)}</span><span class="pill ${REQ_ST_PILL[r.Status]||'p-neutral'}">${esc(r.Status)}</span>${over?'<span class="over">⚠ overdue</span>':''}</div>
+      <div class="top"><span class="reason">${esc(r.Reason)}</span>${r.Platform?`<span class="plat">${esc(REQ_PLAT_IC[r.Platform]||r.Platform)}</span>`:''}<span class="pill ${REQ_ST_PILL[r.Status]||'p-neutral'}">${esc(r.Status)}</span>${over?'<span class="over">⚠ overdue</span>':''}</div>
       <div class="prod">${esc(r.Products)}</div>
       ${r.Concept?`<div class="concept">${esc(r.Concept)}</div>`:''}
       <div class="meta"><span>From <b>${esc(r['Requested By'])}</b> · ${esc(fmtDT(r['Created At']))}</span>${r['Needed By']?`<span>Needed by <b>${esc(toISO(r['Needed By']))}</b></span>`:''}<span>Designer: <b>${esc(r.Designer||r['Assigned To']||'any')}</b></span>${r['Done At']?`<span>Done ${esc(fmtDT(r['Done At']))}</span>`:''}</div>
@@ -1584,7 +1588,7 @@ function renderRequests(){
   document.querySelectorAll('#rqList [data-act]').forEach(b=>b.onclick=()=>reqAction(b.dataset.act,reqRows().find(r=>r.ID===b.dataset.id)));
   if(PENDING_REQ){const el=document.getElementById('rq-'+PENDING_REQ); if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500);PENDING_REQ=null}}
 }
-['rqStatus','rqReason'].forEach(id=>document.getElementById(id).onchange=renderRequests);
+['rqStatus','rqReason','rqPlat'].forEach(id=>document.getElementById(id).onchange=renderRequests);
 document.getElementById('rqSearch').oninput=renderRequests;
 function openRequest(r){
   current={sheet:'__request',row:r||null};
@@ -1592,6 +1596,7 @@ function openRequest(r){
   const designers=teamNames('designer',[]);
   openModal(r?'Edit design request':'New design request',`
     <label>Reason<select name="ReasonPick" id="rqPick">${reasons.map(x=>`<option ${r&&r.Reason===x?'selected':''}>${esc(x)}</option>`).join('')}<option value="__other" ${custom?'selected':''}>Other – type your own…</option></select></label>
+    <label>Platform<select name="Platform" id="rqPlatPick"><option value="">– choose –</option>${REQ_PLATFORMS.map(x=>`<option ${r&&r.Platform===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
     <label id="rqOtherWrap" class="${custom?'':'hidden'}">Your reason<input name="ReasonOther" id="rqOther" placeholder="e.g. Ramadan offer, Clearance" value="${custom?esc(r.Reason):''}"></label>
     <label class="full">Product(s)<textarea name="Products" rows="3" placeholder="One product per line, e.g.&#10;Galaxy Jumbo Basmati 20×1kg&#10;Sunchef Sunflower Oil 2L">${esc(r?r.Products:'')}</textarea></label>
     <label class="full">Concept of the post<textarea name="Concept" rows="4" placeholder="What should the design show? Text, offer, colours, size (post / story / reel)…">${esc(r?r.Concept:'')}</textarea></label>
@@ -1603,8 +1608,9 @@ function openRequest(r){
 async function saveRequest(d){
   const reason=(d.ReasonPick==='__other'?String(d.ReasonOther||''):String(d.ReasonPick||'')).trim();
   if(!reason){toast('Type your reason');document.getElementById('rqOther').focus();return}
+  if(!REQ_PLATFORMS.includes(d.Platform)){toast('Choose the platform: Facebook, Viber or both');document.getElementById('rqPlatPick').focus();return}
   if(!String(d.Products||'').trim()){toast('Add the product name(s)');document.querySelector('#mForm [name="Products"]').focus();return}
-  const f={Reason:reason,Products:d.Products.trim(),Concept:(d.Concept||'').trim(),'Needed By':d['Needed By']||'','Assigned To':d['Assigned To']||''};
+  const f={Reason:reason,Platform:d.Platform,Products:d.Products.trim(),Concept:(d.Concept||'').trim(),'Needed By':d['Needed By']||'','Assigned To':d['Assigned To']||''};
   const row=current.row, P=PROJECT;
   if(!CFG.API_URL){ if(row) Object.assign(row,f); else (DB['Design Requests']=reqRows()).push({...f,ID:'local'+Date.now(),'Created At':new Date().toISOString(),'Requested By':'You',Status:'Requested'}); closeModal(); renderAll(); return }
   if(row){
@@ -1613,7 +1619,7 @@ async function saveRequest(d){
   } else {
     const tmp={...f,ID:'tmp'+Date.now(),'Created At':new Date().toISOString(),'Requested By':SESSION.user.name,Status:'Requested'};
     (DB['Design Requests']=reqRows()).push(tmp); closeModal(); renderAll(); toast('⏳ Sending request…',4000);
-    api({project:P,action:'requestAdd',reason:f.Reason,products:f.Products,concept:f.Concept,neededBy:f['Needed By'],assignedTo:f['Assigned To']}).then(j=>{
+    api({project:P,action:'requestAdd',reason:f.Reason,platform:f.Platform,products:f.Products,concept:f.Concept,neededBy:f['Needed By'],assignedTo:f['Assigned To']}).then(j=>{
       if(!j){const m=lastToast(); DB['Design Requests']=reqRows().filter(x=>x!==tmp); renderAll(); toast('⚠ Not sent – '+m,9000); return}
       tmp.ID=j.id; toast('✓ Request sent – the designer has been notified',5000); reload(); });
   }
@@ -1630,7 +1636,7 @@ function reqAction(act,r){
   if(act==='start') return reqSetStatus(r,'In Progress',undefined,'Started');
   if(act==='done'){ current={sheet:'__reqdone',row:r};
     openModal('Design done – notify manager',`<div class="hint">Put the finished design in the <b>common drive</b> first. Admin and Managers get a notification to check it.</div>
-      <div class="full" style="font-size:13px"><b>${esc(r.Reason)}</b> – ${esc(r.Products)}</div>
+      <div class="full" style="font-size:13px"><b>${esc(r.Reason)}</b>${r.Platform?' · '+esc(r.Platform):''} – ${esc(r.Products)}</div>
       <label class="full">Note for the manager (optional)<textarea name="Note" rows="3" placeholder="e.g. File name / folder, 2 sizes: post + story"></textarea></label>`,'✓ Notify manager'); return }
   if(act==='close') return reqSetStatus(r,'Closed',undefined,'Request closed');
   if(act==='reopen'){ current={sheet:'__reqdone',row:r,reopen:true};
