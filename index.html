@@ -159,6 +159,18 @@ footer{text-align:center;color:var(--text-2);font-size:12px;padding:24px}
 #bellPanel .it{padding:10px 14px;border-bottom:1px solid #f0f2f5;cursor:pointer;font-size:13px}
 #bellPanel .it.unread{background:#eef5fd}
 #bellPanel .it small{display:block;color:var(--text-2);margin-top:3px}
+.rqlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.rq{border:1px solid var(--line);border-left:4px solid var(--c,#8a919e);border-radius:12px;padding:13px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.rq .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rq .reason{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:var(--surface-2);color:#0b4f7c;border:1px solid var(--line)}
+.rq .prod{font-weight:700;font-size:14px;white-space:pre-wrap;color:#0b3550}
+.rq .concept{font-size:13px;white-space:pre-wrap;color:var(--text)}
+.rq .meta{font-size:12px;color:var(--text-2);display:flex;flex-wrap:wrap;gap:4px 12px}
+.rq .note{font-size:12.5px;background:#e9f9ef;border:1px solid #bfe9cf;border-radius:8px;padding:6px 9px;white-space:pre-wrap}
+.rq .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.rq .acts .btn{padding:6px 11px;font-size:12.5px}
+.rq.flash{box-shadow:0 0 0 3px #00AEEE}
+.rq .over{color:var(--bad);font-weight:700}
 .navbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:auto;background:#e8483c;color:#fff;border-radius:9px;font-size:11px;font-weight:700}
 .msgwrap{display:flex;gap:14px;height:calc(100vh - 170px);min-height:420px}
 .msgside{width:270px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-y:auto}
@@ -330,6 +342,7 @@ img{max-width:100%}
     <button data-page="overview" class="active"><span class="ic">📊</span><span class="t">Overview</span></button>
     <button data-page="visits"><span class="ic">🚗</span><span class="t">Sales Rep · Visits</span></button>
     <button data-page="design"><span class="ic">🎨</span><span class="t">Social Media</span></button>
+    <button data-page="requests"><span class="ic">📝</span><span class="t">Design Requests</span><span class="navbadge hidden" id="rqNav"></span></button>
     <button data-page="sales"><span class="ic">💰</span><span class="t">Sales Performance</span></button>
     <button data-page="promos"><span class="ic">📣</span><span class="t">Promotions</span></button>
     <button data-page="messages"><span class="ic">💬</span><span class="t">Messages</span><span class="navbadge hidden" id="msgNav"></span></button>
@@ -461,6 +474,17 @@ img{max-width:100%}
 </section>
 
 <!-- MESSAGES -->
+<section class="page" id="page-requests">
+  <div class="toolbar">
+    <h2>Design requests</h2>
+    <select id="rqStatus" title="Status"><option value="open">Open (not closed)</option><option value="">All statuses</option><option>Requested</option><option>In Progress</option><option>Done</option><option>Closed</option></select>
+    <select id="rqReason" title="Reason"><option value="">All reasons</option></select>
+    <input id="rqSearch" type="search" placeholder="Search product…" style="min-width:160px">
+    <button class="btn primary hidden" id="rqNew" type="button" onclick="openRequest()">+ New design request</button>
+  </div>
+  <div class="grid kpis" id="rqKpis"></div>
+  <div class="card"><h3>Requests <small id="rqCount"></small></h3><div id="rqList" class="rqlist"></div></div>
+</section>
 <section class="page" id="page-messages">
   <div class="toolbar">
     <h2>Messages <small>team members in this project</small></h2>
@@ -545,7 +569,7 @@ const POST_STATUSES = ['Brief','In Design','Waiting Approval','Changes Requested
 const STATUS_PILL = {'Brief':'p-neutral','In Design':'p-info','Waiting Approval':'p-warn','Changes Requested':'p-bad','Approved':'p-info','Scheduled':'p-info','Published':'p-good','Publish Failed':'p-bad'};
 const PLATFORM_OPTS = ['Facebook + Instagram','Facebook','Instagram'];
 const ROLE_LABEL = {admin:'Admin',manager:'Manager',boss:'Boss',sales:'Sales Representative',designer:'Graphic Designer'};
-const PAGES = {admin:['overview','visits','design','sales','promos','messages','admin'],manager:['overview','visits','design','sales','promos','messages'],boss:['overview','visits','design','sales','promos','messages'],sales:['visits','messages'],designer:['design','messages']};
+const PAGES = {admin:['overview','visits','design','requests','sales','promos','messages','admin'],manager:['overview','visits','design','requests','sales','promos','messages'],boss:['overview','visits','design','requests','sales','promos','messages'],sales:['visits','messages'],designer:['design','requests','messages']};
 const LEAD = ['Sales Visits','Social Posts','Promotions','__lead'];
 const CAN_WRITE = {admin:LEAD,manager:LEAD,boss:[],sales:['Sales Visits'],designer:['Social Posts']};
 let SESSION=null; try{SESSION=JSON.parse(localStorage.getItem('session3A')||'null')}catch(_){}
@@ -708,7 +732,7 @@ function showPage(page){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
   setPageTitle(b);
 }
-const PAGE_SUB={overview:'Everything at a glance',visits:'Daily itinerary – existing customers & new clients',design:'Content calendar, designs, approvals & publishing',sales:'Monthly sales from the sales Excel, with insights',promos:'Shop & social media promotions and results',messages:'Send a message to anyone in this project',admin:'Projects, users & access'};
+const PAGE_SUB={overview:'Everything at a glance',visits:'Daily itinerary – existing customers & new clients',design:'Content calendar, designs, approvals & publishing',sales:'Monthly sales from the sales Excel, with insights',promos:'Shop & social media promotions and results',requests:'Ask the designer for a design and follow its status',messages:'Send a message to anyone in this project',admin:'Projects, users & access'};
 function setPageTitle(b){b=b||document.querySelector('#nav button.active');if(!b)return;const t=b.querySelector('.t');document.getElementById('pageTitle').textContent=t?t.textContent:b.textContent;document.getElementById('pageSub').textContent=PAGE_SUB[b.dataset.page]||''}
 function applyRole(){
   const r=ROLE(); const pages=CFG.API_URL?myTabs():PAGES.admin.filter(p=>p!=='admin');
@@ -763,6 +787,8 @@ async function saveForm(extra){
   const btns=[...document.querySelectorAll('.modal .actions button')]; btns.forEach(b=>b.disabled=true);
   try{
     const data=Object.assign(collect(),extra||{});
+    if(current.sheet==='__request') return await saveRequest(data);
+    if(current.sheet==='__reqdone') return await saveRequestDone(data);
     if(current.sheet==='__user') return await saveUser(data);
     if(current.sheet==='__pw') return await savePw(data);
     if(current.sheet==='__project') return await saveProject(data);
@@ -881,7 +907,7 @@ async function saveProject(d){
   if(!j) return; closeModal(); toast(p?'Project saved':'Project created'); PROJECTS=[]; await reload(); renderAdmin();
 }
 const ROLE_OPTS=['manager','boss','sales','designer'].map(k=>({v:k,l:ROLE_LABEL[k]}));
-const TAB_LABELS={overview:'📊 Overview',visits:'🚗 Sales Rep · Visits',design:'🎨 Social Media',sales:'💰 Sales Performance',promos:'📣 Promotions',messages:'💬 Messages'};
+const TAB_LABELS={overview:'📊 Overview',visits:'🚗 Sales Rep · Visits',design:'🎨 Social Media',requests:'📝 Design Requests',sales:'💰 Sales Performance',promos:'📣 Promotions',messages:'💬 Messages'};
 function tabChks(sel){return `<div class="chks" id="tabChks"><b style="width:100%;font-size:12px;color:var(--text-2)">Tabs this person can see – tick to give access</b>${Object.keys(TAB_LABELS).map(t=>`<label><input type="checkbox" class="tabChk" value="${t}" ${sel.includes(t)?'checked':''}> ${TAB_LABELS[t]}</label>`).join('')}<span class="muted" style="width:100%;font-size:12px">The role still decides what they can change inside a tab (e.g. Boss = view only).</span></div>`}
 async function openUserA(u){
   if(!ADMIN.projects.length){const j=await api({action:'admin'});if(j)ADMIN=j}
@@ -1021,6 +1047,7 @@ function renderNotifs(){
     if(!n.read) post({action:'markRead',token:SESSION.token,ids:[n.id]}).then(pollNotifs);
     if(n.project&&n.project!==PROJECT){PROJECT=n.project;localStorage.setItem('project3A',PROJECT);await reload();}
     if(/^msg:/.test(n.ref||'')){ showPage('messages'); location.hash='messages'; await renderMessages(); openThread(n.ref.slice(4)); return; }
+    if(/^req:/.test(n.ref||'')){ PENDING_REQ=n.ref.slice(4); showPage('requests'); location.hash='requests'; renderAll(); await reload(); return; }
     if(n.ref){PENDING_OPEN=n.ref}
     await reload();
   });
@@ -1472,6 +1499,113 @@ function previewDesign(){
   lb.style.display='flex';
 }
 function closePreview(){const lb=document.getElementById('lightbox'); if(lb){lb.style.display='none'; lb.innerHTML=''}}
+
+/* ---------- design requests (manager → designer) ---------- */
+const REQ_REASONS=['New Arrival','Overstock','Promotion','Short-dated'];
+const REQ_ST_PILL={Requested:'p-warn','In Progress':'p-info',Done:'p-good',Closed:'p-neutral'};
+const REQ_COLOR={Requested:'#f2a516','In Progress':'#257de0',Done:'#1e9e57',Closed:'#8a919e'};
+let PENDING_REQ=null;
+function reqRows(){return DB['Design Requests']||[]}
+function reqBadge(){
+  const el=document.getElementById('rqNav'); if(!el) return; const r=ROLE(), rows=reqRows();
+  const n=r==='designer'?rows.filter(x=>x.Status==='Requested').length:(isLead()?rows.filter(x=>x.Status==='Done').length:0);
+  el.textContent=n; el.classList.toggle('hidden',!n);
+}
+function renderRequests(){
+  const rows=reqRows().slice().sort((a,b)=>String(b['Created At']).localeCompare(String(a['Created At'])));
+  const lead=isLead(), des=ROLE()==='designer';
+  document.getElementById('rqNew').classList.toggle('hidden',!lead);
+  const rs=document.getElementById('rqReason'), cur=rs.value, reasons=[...new Set(REQ_REASONS.concat(rows.map(r=>r.Reason).filter(Boolean)))];
+  rs.innerHTML='<option value="">All reasons</option>'+reasons.map(x=>`<option ${x===cur?'selected':''}>${esc(x)}</option>`).join('');
+  const st=document.getElementById('rqStatus').value, q=document.getElementById('rqSearch').value.trim().toLowerCase();
+  const mo=todayISO.slice(0,7);
+  const done=rows.filter(r=>r['Done At']&&r['Created At']);
+  const avgH=done.length?done.reduce((s,r)=>s+(new Date(r['Done At'])-new Date(r['Created At'])),0)/done.length/36e5:0;
+  document.getElementById('rqKpis').innerHTML=
+    kpi('New requests',rows.filter(r=>r.Status==='Requested').length,'waiting for the designer')+
+    kpi('In progress',rows.filter(r=>r.Status==='In Progress').length,'designer is working on it')+
+    kpi('Done – to check',rows.filter(r=>r.Status==='Done').length,'designs ready in the common drive')+
+    kpi('Finished this month',rows.filter(r=>['Done','Closed'].includes(r.Status)&&String(r['Done At']||'').slice(0,7)===mo).length,done.length?`avg ${avgH<48?Math.round(avgH)+' h':(avgH/24).toFixed(1)+' days'} to finish`:'');
+  const list=rows.filter(r=>(st==='open'?r.Status!=='Closed':(!st||r.Status===st))&&(!rs.value||r.Reason===rs.value)&&(!q||(String(r.Products)+' '+String(r.Concept)).toLowerCase().includes(q)));
+  document.getElementById('rqCount').textContent=`${list.length} of ${rows.length}`;
+  document.getElementById('rqList').innerHTML=list.map(r=>{
+    const over=r['Needed By']&&toISO(r['Needed By'])<todayISO&&!['Done','Closed'].includes(r.Status);
+    const a=[];
+    if(des&&r.Status==='Requested') a.push(`<button class="btn" data-act="start" data-id="${esc(r.ID)}">▶ Start</button>`);
+    if(des&&['Requested','In Progress'].includes(r.Status)) a.push(`<button class="btn ok" style="background:var(--good);border-color:var(--good);color:#fff" data-act="done" data-id="${esc(r.ID)}">✓ Done – notify manager</button>`);
+    if(lead&&r.Status==='Done') a.push(`<button class="btn ok" style="background:var(--good);border-color:var(--good);color:#fff" data-act="close" data-id="${esc(r.ID)}">✓ Checked – close</button>`,`<button class="btn warn" style="background:#fff4d6;border-color:#f2c94c;color:#7a5200" data-act="reopen" data-id="${esc(r.ID)}">↺ Needs changes</button>`);
+    if(lead&&r.Status==='Closed') a.push(`<button class="btn" data-act="reopen" data-id="${esc(r.ID)}">↺ Re-open</button>`);
+    if(lead) a.push(`<button class="btn" data-act="edit" data-id="${esc(r.ID)}">Edit</button>`,`<button class="btn" style="color:var(--bad)" data-act="del" data-id="${esc(r.ID)}">🗑</button>`);
+    return `<div class="rq" id="rq-${esc(r.ID)}" style="--c:${REQ_COLOR[r.Status]||'#8a919e'}">
+      <div class="top"><span class="reason">${esc(r.Reason)}</span><span class="pill ${REQ_ST_PILL[r.Status]||'p-neutral'}">${esc(r.Status)}</span>${over?'<span class="over">⚠ overdue</span>':''}</div>
+      <div class="prod">${esc(r.Products)}</div>
+      ${r.Concept?`<div class="concept">${esc(r.Concept)}</div>`:''}
+      <div class="meta"><span>From <b>${esc(r['Requested By'])}</b> · ${esc(fmtDT(r['Created At']))}</span>${r['Needed By']?`<span>Needed by <b>${esc(toISO(r['Needed By']))}</b></span>`:''}<span>Designer: <b>${esc(r.Designer||r['Assigned To']||'any')}</b></span>${r['Done At']?`<span>Done ${esc(fmtDT(r['Done At']))}</span>`:''}</div>
+      ${r.Status==='Done'||r.Status==='Closed'?`<div class="note">📁 Design is in the common drive${r['Designer Note']?' – '+esc(r['Designer Note']):''}</div>`:''}
+      ${a.length?`<div class="acts">${a.join('')}</div>`:''}</div>`}).join('')||`<div class="muted" style="padding:10px">${rows.length?'No requests match the filters.':(lead?'No design requests yet – click “+ New design request”.':'No design requests yet.')}</div>`;
+  document.querySelectorAll('#rqList [data-act]').forEach(b=>b.onclick=()=>reqAction(b.dataset.act,reqRows().find(r=>r.ID===b.dataset.id)));
+  if(PENDING_REQ){const el=document.getElementById('rq-'+PENDING_REQ); if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500);PENDING_REQ=null}}
+}
+['rqStatus','rqReason'].forEach(id=>document.getElementById(id).onchange=renderRequests);
+document.getElementById('rqSearch').oninput=renderRequests;
+function openRequest(r){
+  current={sheet:'__request',row:r||null};
+  const reasons=REQ_REASONS.slice(); const custom=r&&r.Reason&&!reasons.includes(r.Reason);
+  const designers=teamNames('designer',[]);
+  openModal(r?'Edit design request':'New design request',`
+    <label>Reason<select name="ReasonPick" id="rqPick">${reasons.map(x=>`<option ${r&&r.Reason===x?'selected':''}>${esc(x)}</option>`).join('')}<option value="__other" ${custom?'selected':''}>Other – type your own…</option></select></label>
+    <label id="rqOtherWrap" class="${custom?'':'hidden'}">Your reason<input name="ReasonOther" id="rqOther" placeholder="e.g. Ramadan offer, Clearance" value="${custom?esc(r.Reason):''}"></label>
+    <label class="full">Product(s)<textarea name="Products" rows="3" placeholder="One product per line, e.g.&#10;Galaxy Jumbo Basmati 20×1kg&#10;Sunchef Sunflower Oil 2L">${esc(r?r.Products:'')}</textarea></label>
+    <label class="full">Concept of the post<textarea name="Concept" rows="4" placeholder="What should the design show? Text, offer, colours, size (post / story / reel)…">${esc(r?r.Concept:'')}</textarea></label>
+    <label>Needed by (optional)<input type="date" name="Needed By" value="${esc(r?toISO(r['Needed By']):'')}"></label>
+    <label>Designer<select name="Assigned To"><option value="">Any designer (notify all)</option>${designers.map(n=>`<option ${r&&r['Assigned To']===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+    <div class="hint">${r?'Changes are saved to the request.':'When you send it, the designer gets a notification straight away.'}</div>`,r?'Save':'Send request');
+  const pick=document.getElementById('rqPick'); pick.onchange=()=>{const o=pick.value==='__other';document.getElementById('rqOtherWrap').classList.toggle('hidden',!o);if(o)document.getElementById('rqOther').focus()};
+}
+async function saveRequest(d){
+  const reason=(d.ReasonPick==='__other'?String(d.ReasonOther||''):String(d.ReasonPick||'')).trim();
+  if(!reason){toast('Type your reason');document.getElementById('rqOther').focus();return}
+  if(!String(d.Products||'').trim()){toast('Add the product name(s)');document.querySelector('#mForm [name="Products"]').focus();return}
+  const f={Reason:reason,Products:d.Products.trim(),Concept:(d.Concept||'').trim(),'Needed By':d['Needed By']||'','Assigned To':d['Assigned To']||''};
+  const row=current.row, P=PROJECT;
+  if(!CFG.API_URL){ if(row) Object.assign(row,f); else (DB['Design Requests']=reqRows()).push({...f,ID:'local'+Date.now(),'Created At':new Date().toISOString(),'Requested By':'You',Status:'Requested'}); closeModal(); renderAll(); return }
+  if(row){
+    const before={...row}; Object.assign(row,f); closeModal(); renderAll(); toast('✓ Saved',2500);
+    queued(row.ID,()=>api({project:P,action:'requestUpdate',id:row.ID,fields:f})).then(j=>{ if(!j){const m=lastToast(); Object.assign(row,before); renderAll(); toast('⚠ Not saved – '+m,9000)} reload(); });
+  } else {
+    const tmp={...f,ID:'tmp'+Date.now(),'Created At':new Date().toISOString(),'Requested By':SESSION.user.name,Status:'Requested'};
+    (DB['Design Requests']=reqRows()).push(tmp); closeModal(); renderAll(); toast('⏳ Sending request…',4000);
+    api({project:P,action:'requestAdd',reason:f.Reason,products:f.Products,concept:f.Concept,neededBy:f['Needed By'],assignedTo:f['Assigned To']}).then(j=>{
+      if(!j){const m=lastToast(); DB['Design Requests']=reqRows().filter(x=>x!==tmp); renderAll(); toast('⚠ Not sent – '+m,9000); return}
+      tmp.ID=j.id; toast('✓ Request sent – the designer has been notified',5000); reload(); });
+  }
+}
+function reqSetStatus(r,status,note,msg){
+  const P=PROJECT, before={...r};
+  Object.assign(r,{Status:status},status==='Done'?{'Done At':new Date().toISOString(),'Designer Note':note||'',Designer:r.Designer||SESSION.user.name}:{} ,status==='In Progress'?{Designer:r.Designer||SESSION.user.name}:{});
+  renderAll(); toast('✓ '+msg,4000);
+  queued(r.ID,()=>api({project:P,action:'requestUpdate',id:r.ID,status,note})).then(j=>{ if(!j){const m=lastToast(); Object.assign(r,before); renderAll(); toast('⚠ Not saved – '+m,9000)} reload(); });
+}
+function reqAction(act,r){
+  if(!r) return;
+  if(act==='start') return reqSetStatus(r,'In Progress',undefined,'Started');
+  if(act==='done'){ current={sheet:'__reqdone',row:r};
+    openModal('Design done – notify manager',`<div class="hint">Put the finished design in the <b>common drive</b> first. Admin and Managers get a notification to check it.</div>
+      <div class="full" style="font-size:13px"><b>${esc(r.Reason)}</b> – ${esc(r.Products)}</div>
+      <label class="full">Note for the manager (optional)<textarea name="Note" rows="3" placeholder="e.g. File name / folder, 2 sizes: post + story"></textarea></label>`,'✓ Notify manager'); return }
+  if(act==='close') return reqSetStatus(r,'Closed',undefined,'Request closed');
+  if(act==='reopen'){ current={sheet:'__reqdone',row:r,reopen:true};
+    openModal('Send back to the designer',`<label class="full">What needs to change? (optional)<textarea name="Note" rows="3" placeholder="e.g. Use the new price, make the logo bigger"></textarea></label><div class="hint">The designer gets a notification and the request goes back to “Requested”.</div>`,'↺ Send back'); return }
+  if(act==='edit') return openRequest(r);
+  if(act==='del'){ if(!confirm('Delete this design request?')) return; const P=PROJECT;
+    DB['Design Requests']=reqRows().filter(x=>x!==r); renderAll(); toast('✓ Deleted',2500);
+    queued(r.ID,()=>api({project:P,action:'requestDelete',id:r.ID})).then(j=>{ if(!j) toast('⚠ Not deleted – '+lastToast(),9000); reload(); }); }
+}
+async function saveRequestDone(d){
+  const r=current.row, note=String(d.Note||'').trim(), reopen=current.reopen; closeModal();
+  if(reopen) reqSetStatus(r,'Requested',note,'Sent back to the designer');
+  else reqSetStatus(r,'Done',note,'Done – Admin and Managers have been notified');
+}
 async function uploadDesign(e){
   const f=e.target.files[0]; if(!f) return;
   if(f.size>40*1024*1024){toast('File is too large (max 40 MB)');return}
@@ -1863,7 +1997,7 @@ function renderPromos(){
 }
 
 function renderAll(){const p=document.querySelector('.page.active').id;
-  if(p==='page-admin')renderAdmin();if(p==='page-overview')renderOverview();if(p==='page-visits')renderVisits();if(p==='page-design')renderSocial();if(p==='page-sales')renderSales();if(p==='page-promos')renderPromos();if(p==='page-messages')renderMessages()}
+  if(p==='page-admin')renderAdmin();if(p==='page-overview')renderOverview();if(p==='page-visits')renderVisits();if(p==='page-design')renderSocial();if(p==='page-sales')renderSales();if(p==='page-promos')renderPromos();if(p==='page-messages')renderMessages();if(p==='page-requests')renderRequests();try{reqBadge()}catch(_){}}
 if(location.hash){const b=document.querySelector(`#nav button[data-page="${location.hash.slice(1)}"]`);if(b){document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.page));setPageTitle(b)}}
 window.addEventListener('hashchange',()=>{const b=document.querySelector(`#nav button[data-page="${location.hash.slice(1)}"]`);if(b&&!b.classList.contains('active'))b.click()});
 reload();
