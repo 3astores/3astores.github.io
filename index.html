@@ -653,6 +653,14 @@ async function saveForm(extra){
     if(current.sheet==='__project') return await saveProject(data);
     if(current.sheet==='__meta') return await saveMetaConnect();
     if(current.sheet==='__targets') return await saveTargets();
+    const msg=extra&&extra.Status?({'In Design':'Design started',Approved:'Approved','Changes Requested':'Sent back to the designer','Waiting Approval':'Sent for approval',Completed:'Visit report submitted'}[extra.Status]||'Saved'):'Saved';
+    if(current.row&&CFG.API_URL&&current.sheet==='Social Posts'){
+      // close at once and show the change straight away; the save to Google finishes in the background
+      const row=current.row, sheet=current.sheet, before={...row};
+      Object.assign(row,data); closeModal(); renderAll(); toast('✓ '+msg,2500);
+      api({action:'update',sheet,id:row.ID,row:data}).then(res=>{ if(res) reload(); else { Object.assign(row,before); renderAll(); toast('⚠ Not saved – '+(document.getElementById('toast').textContent||'please try again'),8000); reload(); } });
+      return;
+    }
     const res=current.row?await api({action:'update',sheet:current.sheet,id:current.row.ID,row:data}):await api({action:'add',sheet:current.sheet,row:data});
     if(!res) return;
     if(res.demo){const list=DB[current.sheet]; if(current.row) Object.assign(current.row,data); else list.push({...data,ID:'local'+Date.now()}); closeModal(); initFilters(); renderAll(); return}
@@ -1306,16 +1314,41 @@ function openPost(p){
 }
 async function removeDesign(){
   if(!confirm('Remove only the uploaded design?\n\nThe post (date, title, caption, hashtags) is kept and goes back to "In Design" so a new design can be uploaded. The old file goes to the Google Drive trash.')) return;
-  const j=await api({action:'removeDesign',id:current.row.ID}); if(!j) return;
-  closeModal(); toast('Design removed – you can upload a new one'); await reload();
+  const row=current.row; toast('Removing design…',30000);
+  const j=await api({action:'removeDesign',id:row.ID}); if(!j) return;
+  Object.assign(row,{'Design File ID':'','Design Type':'',Status:'In Design'});
+  closeModal(); renderAll(); toast('Design removed – you can upload a new one'); reload();
+}
+// shrink photos in the browser before sending (big phone/PSD exports take minutes to upload through Apps Script)
+async function shrinkImage(f){
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)) return {blob:f,type:f.type,name:f.name};
+  try{
+    const bmp=await createImageBitmap(f); const MAX=2048; const k=Math.min(1,MAX/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.9));
+    if(!b) throw 0; return {blob:b.size<f.size||f.type!=='image/jpeg'?b:f,type:'image/jpeg',name:f.name.replace(/\.\w+$/,'')+'.jpg'};
+  }catch(_){return {blob:f,type:f.type,name:f.name}}
 }
 async function uploadDesign(e){
   const f=e.target.files[0]; if(!f) return;
   if(f.size>40*1024*1024){toast('File is too large (max 40 MB)');return}
-  const b64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=rej;rd.readAsDataURL(f)});
-  toast('Uploading design…');
-  const j=await api({action:'uploadDesign',id:current.row.ID,fileName:f.name,mimeType:f.type,base64:b64}); if(!j) return;
-  closeModal(); toast('Design uploaded – sent for approval'); await reload();
+  const row=current.row, lbl=e.target.closest('label'), btns=[...document.querySelectorAll('.modal .actions button')];
+  e.target.disabled=true; btns.forEach(b=>b.disabled=true); const lt=lbl&&lbl.firstChild.textContent; if(lbl){lbl.style.opacity='.6';lbl.firstChild.textContent='⏳ Uploading… '}
+  toast('Uploading design… please keep this window open',60000);
+  try{
+    const img=await shrinkImage(f);
+    const b64=await new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>res(String(rd.result).split(',')[1]);rd.onerror=rej;rd.readAsDataURL(img.blob)});
+    // save any edits made in the form at the same time, so nothing typed is lost
+    const ed=collect(); const changed=Object.keys(ed).some(k=>String(ed[k]??'')!==String(row[k]??''));
+    const [j]=await Promise.all([api({action:'uploadDesign',id:row.ID,fileName:img.name,mimeType:img.type,base64:b64}),changed?api({action:'update',sheet:'Social Posts',id:row.ID,row:ed}):null]);
+    if(!j) return;
+    if(changed) Object.assign(row,ed);
+    Object.assign(row,{'Design File ID':j.fileId,'Design Type':img.type.indexOf('video/')===0?'video':'image',Status:'Waiting Approval','Publish Error':''});
+    if(ROLE()==='designer'&&SESSION&&SESSION.user) row.Designer=SESSION.user.name;
+    closeModal(); renderAll(); toast('✓ Design uploaded and saved – status: Waiting Approval',4000);
+    reload(); // refresh the rest quietly in the background
+  } finally { e.target.disabled=false; btns.forEach(b=>b.disabled=false); if(lbl){lbl.style.opacity='';lbl.firstChild.textContent=lt} e.target.value=''; }
 }
 async function schedulePost(){
   const v=document.getElementById('schedAt').value; if(!v){toast('Pick the publish date and time');document.getElementById('schedAt').focus();return}
