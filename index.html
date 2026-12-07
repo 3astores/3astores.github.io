@@ -660,7 +660,23 @@ async function prefetchProjects(){
       localStorage.setItem('cache3A_'+SESSION.user.username+'_'+p.id,JSON.stringify({at:Date.now(),db:j.data,projects:j.data.projects||PROJECTS}))}catch(_){}
   }
 }
-let RELOAD_SEQ=0;
+let RELOAD_SEQ=0, LAST_SIG='', SOFT_BUSY=false;
+// background check for changes made by other people (designer / manager): redraws only when the data changed
+async function softRefresh(force){
+  if(!CFG.API_URL||!SESSION||!LIVE||!PROJECT||SOFT_BUSY) return;
+  if(document.visibilityState!=='visible') return;
+  if(document.getElementById('modalBg').style.display==='flex'||Object.keys(PENDING).length||document.body.classList.contains('menu-open')) { if(force) setTimeout(()=>softRefresh(true),4000); return; }
+  SOFT_BUSY=true; const P0=PROJECT, seq=RELOAD_SEQ;
+  try{ const j=await post({action:'all',token:SESSION.token,project:P0});
+    if(!j.ok||P0!==PROJECT||seq!==RELOAD_SEQ) return;
+    if(JSON.stringify(j.data)===LAST_SIG) return;
+    if(document.getElementById('modalBg').style.display==='flex'||Object.keys(PENDING).length) return;
+    await reload();
+  }catch(_){} finally{ SOFT_BUSY=false; }
+}
+setInterval(()=>softRefresh(),20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')softRefresh()});
+window.addEventListener('focus',()=>softRefresh());
 async function reload(){
   if(CFG.API_URL&&!SESSION){DB=emptyDB();showLogin();return}
   const seq=++RELOAD_SEQ;
@@ -675,7 +691,7 @@ async function reload(){
       if(!j.ok){ if(/^AUTH/.test(j.error)){toast(j.error.replace('AUTH: ',''));logout(true);return}
         if(/access to this project/i.test(j.error)){PROJECT='';localStorage.removeItem('project3A');PROJECTS=[];return reload()}
         throw new Error(j.error) }
-      DB=j.data; LIVE=true; TEAM=j.data.team||[]; PROJECTS=j.data.projects||PROJECTS; setBell(j.data.unread||0); renderProjSel();
+      LAST_SIG=JSON.stringify(j.data); DB=j.data; LIVE=true; TEAM=j.data.team||[]; PROJECTS=j.data.projects||PROJECTS; setBell(j.data.unread||0); renderProjSel();
       if(j.data.me){SESSION.user=j.data.me;localStorage.setItem('session3A',JSON.stringify(SESSION))}
       DB.Sales=(DB.Sales||[]).map(r=>({...r,Date:toISO(r.Date)}));
       if(!PROJECTS.some(p=>p.id===PROJECT)&&PROJECTS.length){PROJECT=PROJECTS[0].id;localStorage.setItem('project3A',PROJECT);return reload()}
@@ -972,7 +988,7 @@ async function pollNotifs(){
     const prevSeeded=NOTIFS_SEEDED; NOTIFS=j.items; setBell(j.unread);
     const unread=NOTIFS.filter(n=>!n.read);
     if(!prevSeeded){ unread.forEach(n=>SEEN_NOTIFS.add(n.id)); NOTIFS_SEEDED=true; }
-    else { unread.forEach(n=>{ if(!SEEN_NOTIFS.has(n.id)){ SEEN_NOTIFS.add(n.id); popupNotif(n); } }); }
+    else { let fresh=false; unread.forEach(n=>{ if(!SEEN_NOTIFS.has(n.id)){ SEEN_NOTIFS.add(n.id); popupNotif(n); if(!/^msg:/.test(n.ref||'')) fresh=true; } }); if(fresh) softRefresh(true); }
     setBell(j.unread);
     if(!document.getElementById('bellPanel').classList.contains('hidden'))renderNotifs();
     const mUnread=NOTIFS.filter(n=>!n.read&&/^msg:/.test(n.ref||'')).length;
@@ -1069,7 +1085,7 @@ function renderNotifs(){
 document.getElementById('bellBtn').onclick=async e=>{e.stopPropagation();const pn=document.getElementById('bellPanel');pn.classList.toggle('hidden');if(!pn.classList.contains('hidden')){renderNotifs();await pollNotifs()}};
 document.addEventListener('click',e=>{const pn=document.getElementById('bellPanel');if(!pn.contains(e.target)&&e.target.id!=='bellBtn')pn.classList.add('hidden')});
 async function markAllRead(){await post({action:'markRead',token:SESSION.token});await pollNotifs()}
-setInterval(pollNotifs,25000);
+setInterval(pollNotifs,15000);
 
 function openPw(){
   current={sheet:'__pw'}; document.getElementById('mTitle').textContent='Change your password';
